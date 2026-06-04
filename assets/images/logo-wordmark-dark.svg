@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 60" width="320" height="60" role="img" aria-label="MG Digital Studio">
+  <style>
+    .word { font-family: 'Fraunces', 'Iowan Old Style', Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
+    .sub  { font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace; font-weight: 500; letter-spacing: 0.22em; }
+  </style>
+  <text class="word" x="0" y="32" font-size="28" fill="#FDFCFA">MG Digital Studio</text>
+  <text class="sub" x="2" y="52" font-size="9" fill="#D9D5CD">MED SPA · META ADS</text>
+</svg>

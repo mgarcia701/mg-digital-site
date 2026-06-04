@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="MG Digital Studio — Booked solid. Every week.">
+  <style>
+    .word     { font-family: 'Fraunces', 'Iowan Old Style', Georgia, serif; font-weight: 400; }
+    .headline { font-family: 'Fraunces', 'Iowan Old Style', Georgia, serif; font-weight: 400; letter-spacing: -0.025em; }
+    .sub      { font-family: 'Outfit', -apple-system, 'Helvetica Neue', sans-serif; font-weight: 300; }
+    .sub-b    { font-family: 'Outfit', -apple-system, 'Helvetica Neue', sans-serif; font-weight: 400; }
+    .mono     { font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace; font-weight: 500; letter-spacing: 0.25em; }
+  </style>
+
+  <!-- background -->
+  <rect width="1200" height="630" fill="#F3F0EB"/>
+
+  <!-- top-left wordmark -->
+  <text class="word" x="80" y="108" font-size="30" fill="#2C2C2C">MG Digital Studio</text>
+
+  <!-- terracotta accent rule -->
+  <rect x="80" y="232" width="72" height="4" fill="#E08B4C"/>
+
+  <!-- center headline -->
+  <text class="headline" x="80" y="358" font-size="108" fill="#2C2C2C">Booked solid.</text>
+  <text class="headline" x="80" y="462" font-size="108" fill="#2C2C2C">Every week.</text>
+
+  <!-- subline -->
+  <text class="sub" x="80" y="528" font-size="28" fill="#5E5A52">Meta ads built for med spas. <tspan class="sub-b" fill="#2C2C2C">Names on your calendar, not impressions.</tspan></text>
+
+  <!-- mono footer -->
+  <text class="mono" x="80" y="582" font-size="14" fill="#E08B4C">MGDIGITALSTUDIO.COM</text>
+</svg>

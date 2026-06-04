@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="MG Digital Studio">
+  <style>
+    .mark { font-family: 'Fraunces', 'Iowan Old Style', Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
+  </style>
+  <rect width="64" height="64" rx="12" ry="12" fill="#E08B4C"/>
+  <text class="mark" x="32" y="44" font-size="36" text-anchor="middle" fill="#FDFCFA">MG</text>
+</svg>

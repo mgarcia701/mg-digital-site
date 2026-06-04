@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Vercel
+.vercel
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Editor
+.vscode/
+.idea/
+*.swp
