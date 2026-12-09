@@ -57,7 +57,7 @@
     select.form-field option { color: var(--text-primary, #2b2622); }
     .apply__price { margin-top: var(--space-4); font-size: 0.975rem; color: var(--text-primary, inherit); }
     .field--other { margin-top: var(--space-3) !important; }
-    .result .btn + .btn { margin-left: var(--space-3); }
+    .result__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-6); }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -150,7 +150,7 @@
         <span class="apply__eyebrow">Thank you for applying</span>
         <h2>Thanks, <span data-name>there</span>. This call works best with whoever makes the marketing decisions.</h2>
         <p>Feel free to send them this page, or apply again together, so we can make a real plan in 30 minutes.</p>
-        <p style="margin-top:var(--space-6);"><button type="button" class="btn btn-primary" data-share>Copy the link to this page</button><a class="btn btn-secondary" href="/">Back to the homepage</a></p>
+        <p class="result__actions"><button type="button" class="btn btn-primary" data-share>Copy the link to this page</button><a class="btn btn-secondary" href="/">Back to the homepage</a></p>
       </section>
 
       <!-- RESULT: BUDGET NO -->
