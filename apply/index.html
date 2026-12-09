@@ -52,6 +52,12 @@
     .result h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); margin-bottom: var(--space-4); }
     .result p { color: var(--text-muted); max-width: 32rem; margin-inline: auto; }
     .calendly-inline-widget { min-width: 300px; height: 720px; margin-top: var(--space-5); }
+    select.form-field { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23e08b4c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+    select.form-field:invalid { color: var(--text-muted); }
+    select.form-field option { color: var(--text-primary, #2b2622); }
+    .apply__price { margin-top: var(--space-4); font-size: 0.975rem; color: var(--text-primary, inherit); }
+    .field--other { margin-top: var(--space-3) !important; }
+    .result .btn + .btn { margin-left: var(--space-3); }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -70,6 +76,7 @@
         <span class="apply__eyebrow">Free Strategy Call</span>
         <h1>Let's see if we're a <em>good fit</em>.</h1>
         <p class="apply__lede">A few quick questions so I can prepare for our call and make sure it's worth your 30 minutes. It takes about 2 minutes.</p>
+        <p class="apply__lede apply__price">Just so you know up front: my done-for-you service starts at <strong>$1,800 a month</strong>, plus your ad spend.</p>
         <span class="apply__me"><img src="/assets/images/mariana-headshot-avatar.jpg" alt="" />I read every application myself. Mariana</span>
       </div>
 
@@ -87,76 +94,31 @@
             <div class="field"><label class="form-label" for="f-biz">Business name <span class="req">*</span></label><input class="form-field" id="f-biz" name="business" autocomplete="organization" required /></div>
             <div class="field"><label class="form-label" for="f-site">Website or Instagram <span class="req">*</span></label><input class="form-field" id="f-site" name="website" placeholder="yourbusiness.com or @handle" required /></div>
           </div>
-          <div class="field" style="margin-top:var(--space-5);"><label class="form-label" for="f-type">What kind of business is it? <span class="req">*</span></label><input class="form-field" id="f-type" name="businessType" placeholder="e.g. med spa, dental office, kitchen remodeling, real estate" required /></div>
-
-          <fieldset class="field">
-            <legend class="form-label">Are you the owner, or the person who decides on marketing? <span class="req">*</span></legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="decision" value="yes" required />Yes, I make the decision</label>
-              <label class="choice"><input type="radio" name="decision" value="shared" />I decide together with a partner</label>
-              <label class="choice"><input type="radio" name="decision" value="no" />No, someone else decides</label>
-            </div>
-          </fieldset>
+          <div style="margin-top:var(--space-6);">
+<div class="field"><label class="form-label" for="f-type">What kind of business is it? <span class="req">*</span></label><select class="form-field" id="f-type" name="businessTypeChoice" required><option value="" disabled selected>Choose one</option><option value="Med spa or aesthetics">Med spa or aesthetics</option><option value="Dental office">Dental office</option><option value="HVAC">HVAC</option><option value="Home services">Home services (plumbing, roofing, remodeling, cleaning)</option><option value="Gym or fitness studio">Gym or fitness studio</option><option value="Real estate">Real estate</option><option value="Other">Something else</option></select></div>
+            <div class="field field--other" data-other hidden><label class="form-label" for="f-type-other">What kind of business? <span class="req">*</span></label><input class="form-field" id="f-type-other" name="businessTypeOther" placeholder="e.g. chiropractor, law firm" /></div>
+          </div>
+          <div class="field" style="margin-top:var(--space-6);"><label class="form-label" for="f-decision">Are you the owner, or the person who decides on marketing? <span class="req">*</span></label><select class="form-field" id="f-decision" name="decision" required><option value="" disabled selected>Choose one</option><option value="yes">Yes, I make the decision</option><option value="shared">I decide together with a partner</option><option value="no">No, someone else decides</option></select></div>
         </section>
 
         <!-- STEP 2 -->
         <section class="step" data-step="2" hidden>
           <h2>Your marketing right now</h2>
 
-          <fieldset class="field">
-            <legend class="form-label">About how much do you spend on ads each month right now? <span class="req">*</span></legend>
-            <div class="choices choices--2">
-              <label class="choice"><input type="radio" name="adSpend" value="none" required />Nothing right now</label>
-              <label class="choice"><input type="radio" name="adSpend" value="under-1k" />Under $1,000</label>
-              <label class="choice"><input type="radio" name="adSpend" value="1k-3k" />$1,000 to $3,000</label>
-              <label class="choice"><input type="radio" name="adSpend" value="3k-plus" />More than $3,000</label>
-            </div>
-          </fieldset>
-
-          <fieldset class="field">
-            <legend class="form-label">Who runs your ads today? <span class="req">*</span></legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="whoRunsAds" value="me" required />I do it myself</label>
-              <label class="choice"><input type="radio" name="whoRunsAds" value="agency" />An agency or freelancer</label>
-              <label class="choice"><input type="radio" name="whoRunsAds" value="nobody" />No one, we're not running ads</label>
-            </div>
-          </fieldset>
-
-          <fieldset class="field">
-            <legend class="form-label">If your booked appointments doubled next month, could you take them on? <span class="req">*</span></legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="capacity" value="yes" required />Yes, easily</label>
-              <label class="choice"><input type="radio" name="capacity" value="with-changes" />Yes, with a few changes</label>
-              <label class="choice"><input type="radio" name="capacity" value="no" />Not right now, we're already full</label>
-            </div>
-          </fieldset>
+          <p class="price-note">My done-for-you service starts at <strong>$1,800 a month</strong>, plus your ad spend (at least $1,000 a month, paid directly to Meta).</p>
+          <div class="field"><label class="form-label" for="f-budget">Does this fit your budget right now? <span class="req">*</span></label><select class="form-field" id="f-budget" name="budget" required><option value="" disabled selected>Choose one</option><option value="yes">Yes, that works</option><option value="not-yet">Not yet, but soon</option><option value="no">No, that's not in my budget</option></select></div>
+          <div class="field"><label class="form-label" for="f-timing">If we're a good fit, when would you want to start? <span class="req">*</span></label><select class="form-field" id="f-timing" name="timing" required><option value="" disabled selected>Choose one</option><option value="this-month">This month</option><option value="1-3-months">In the next 1 to 3 months</option><option value="exploring">I'm just exploring for now</option></select></div>
+          <div class="field"><label class="form-label" for="f-spend">About how much do you spend on ads each month right now? <span class="req">*</span></label><select class="form-field" id="f-spend" name="adSpend" required><option value="" disabled selected>Choose one</option><option value="none">Nothing right now</option><option value="under-1k">Under $1,000</option><option value="1k-3k">$1,000 to $3,000</option><option value="3k-plus">More than $3,000</option></select></div>
+          <div class="field"><label class="form-label" for="f-who">Who runs your ads today? <span class="req">*</span></label><select class="form-field" id="f-who" name="whoRunsAds" required><option value="" disabled selected>Choose one</option><option value="me">I do it myself</option><option value="agency">An agency or freelancer</option><option value="nobody">Nobody yet</option></select></div>
+          <div class="field"><label class="form-label" for="f-capacity">If your booked appointments doubled next month, could you take them on? <span class="req">*</span></label><select class="form-field" id="f-capacity" name="capacity" required><option value="" disabled selected>Choose one</option><option value="yes">Yes, easily</option><option value="with-changes">Yes, with a few changes</option><option value="no">Not right now, we're already full</option></select></div>
 
           <div class="field">
             <label class="form-label" for="f-frustration">What's the most frustrating part of your marketing right now? <span class="req">*</span><span class="hint">A couple of sentences is perfect. It helps me prepare for our call.</span></label>
             <textarea class="form-field" id="f-frustration" name="frustration" rows="4" required minlength="15"></textarea>
           </div>
-
-          <fieldset class="field">
-            <legend class="form-label">Does this fit your budget right now? <span class="req">*</span></legend>
-            <p class="price-note" data-price-note>My done-for-you service starts at <strong data-price>$1,800 a month</strong>, plus your ad spend (at least $1,000 a month, paid directly to Meta).</p>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="budget" value="yes" required />Yes, that works</label>
-              <label class="choice"><input type="radio" name="budget" value="not-yet" />Not yet, but soon</label>
-              <label class="choice"><input type="radio" name="budget" value="no" />No, that's not in my budget</label>
-            </div>
-          </fieldset>
-
-          <fieldset class="field">
-            <legend class="form-label">If we're a good fit, when would you want to start? <span class="req">*</span></legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="timing" value="this-month" required />This month</label>
-              <label class="choice"><input type="radio" name="timing" value="1-3-months" />In the next 1 to 3 months</label>
-              <label class="choice"><input type="radio" name="timing" value="exploring" />I'm just exploring for now</label>
-            </div>
-          </fieldset>
         </section>
 
-        <p class="form-error" data-error hidden>Please answer the questions marked with *.</p>
+        <p class="form-error" data-error role="alert" hidden></p>
 
         <div class="actions">
           <button type="button" class="link-back" data-back hidden>&larr; Back</button>
@@ -169,18 +131,33 @@
 
       <!-- RESULT: GOOD FIT -->
       <section class="card-form result" data-view="fit" hidden>
-        <span class="apply__eyebrow">You're all set</span>
-        <h2>Thanks, <span data-name>there</span>. Pick a time that works for you.</h2>
-        <p>Grab a 30-minute slot below. I'll look at your ads and website before we talk, so we can spend the call on what will move your calendar.</p>
+        <span class="apply__eyebrow">One last step</span>
+        <h2><span data-name>Thanks</span>, pick a time for our call.</h2>
+        <p>Choose a 30-minute slot below. Before we talk, I'll look at your ads and website, so we can spend the call on what will actually fill your calendar. You'll get an email with the details as soon as you book.</p>
         <div class="calendly-inline-widget" data-calendly></div>
       </section>
 
-      <!-- RESULT: NOT YET -->
-      <section class="card-form result" data-view="not-yet" hidden>
+      <!-- RESULT: NOT YET (timing) -->
+      <section class="card-form result" data-view="timing" hidden>
         <span class="apply__eyebrow">Thank you for applying</span>
-        <h2>Thanks, <span data-name>there</span>. I don't think the timing is right just yet.</h2>
-        <p>From your answers, it sounds like this isn't the right moment for done-for-you ads. That's completely okay, and it's better to know now than after a call.</p>
-        <p style="margin-top:var(--space-4);">When your budget or timing changes, come back and apply again, and I'll be happy to take a look.</p>
+        <h2>Thanks, <span data-name>there</span>. It sounds like the timing isn't quite here yet, and that's okay.</h2>
+        <p>I'd rather we talk when you're ready to start, so the call is actually useful for you. When things shift, come back here and apply again.</p>
+        <p style="margin-top:var(--space-6);"><a class="btn btn-secondary" href="/">Back to the homepage</a></p>
+      </section>
+
+      <!-- RESULT: NOT THE DECISION MAKER -->
+      <section class="card-form result" data-view="decider" hidden>
+        <span class="apply__eyebrow">Thank you for applying</span>
+        <h2>Thanks, <span data-name>there</span>. This call works best with whoever makes the marketing decisions.</h2>
+        <p>Feel free to send them this page, or apply again together, so we can make a real plan in 30 minutes.</p>
+        <p style="margin-top:var(--space-6);"><button type="button" class="btn btn-primary" data-share>Copy the link to this page</button><a class="btn btn-secondary" href="/">Back to the homepage</a></p>
+      </section>
+
+      <!-- RESULT: BUDGET NO -->
+      <section class="card-form result" data-view="budget" hidden>
+        <span class="apply__eyebrow">Thank you for applying</span>
+        <h2>Thanks for being honest, <span data-name>there</span>.</h2>
+        <p>Done-for-you ads probably aren't the right fit right now, and it's better to know that before a call than after. If that changes, I'd love to hear from you.</p>
         <p style="margin-top:var(--space-6);"><a class="btn btn-secondary" href="/">Back to the homepage</a></p>
       </section>
 
@@ -214,17 +191,30 @@
       form.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
+    var typeSel = $("#f-type"), otherWrap = $("[data-other]"), otherInput = $("#f-type-other");
+    typeSel.addEventListener("change", function () {
+      var on = typeSel.value === "Other";
+      otherWrap.hidden = !on;
+      otherInput.required = on;
+      if (on) otherInput.focus();
+    });
+
     function stepValid(n) {
       var step = form.querySelector("[data-step='" + n + "']");
-      var fields = step.querySelectorAll("input, textarea");
+      var fields = step.querySelectorAll("input, textarea, select");
+      var missing = [];
       for (var i = 0; i < fields.length; i++) {
-        if (!fields[i].checkValidity()) {
-          $("[data-error]").hidden = false;
-          fields[i].focus();
-          return false;
-        }
+        if (!fields[i].closest("[hidden]") && !fields[i].checkValidity()) missing.push(fields[i]);
       }
-      return true;
+      var err = $("[data-error]");
+      if (!missing.length) { err.hidden = true; return true; }
+      err.textContent = missing.length === 1
+        ? "Looks like 1 answer is missing. I've taken you to it."
+        : "Looks like " + missing.length + " answers are missing. I've taken you to the first one.";
+      err.hidden = false;
+      missing[0].scrollIntoView({ behavior: "smooth", block: "center" });
+      missing[0].focus({ preventScroll: true });
+      return false;
     }
 
     function summary(d) {
@@ -248,11 +238,19 @@
 
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = String(v).trim(); });
+      data.businessType = data.businessTypeChoice === "Other"
+        ? "Other: " + (data.businessTypeOther || "")
+        : data.businessTypeChoice;
+      delete data.businessTypeChoice; delete data.businessTypeOther;
 
       var fit = data.budget === "yes" &&
                 (data.decision === "yes" || data.decision === "shared") &&
                 (data.timing === "this-month" || data.timing === "1-3-months");
-      data.result = fit ? "fit" : "not-yet";
+      var reason = fit ? "fit"
+        : data.budget === "no" ? "budget"
+        : data.decision === "no" ? "decider"
+        : "timing";
+      data.result = fit ? "fit" : "not-yet (" + reason + ")";
       data.submittedAt = new Date().toISOString();
       data.page = location.href;
 
@@ -284,9 +282,15 @@
         s.async = true;
         document.body.appendChild(s);
       } else {
-        $("[data-view='not-yet']").hidden = false;
+        $("[data-view='" + reason + "']").hidden = false;
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    var share = $("[data-share]");
+    if (share) share.addEventListener("click", function () {
+      var link = location.origin + location.pathname;
+      if (navigator.share) { navigator.share({ title: "Apply for a free strategy call", url: link }).catch(function () {}); return; }
+      if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { share.textContent = "Link copied"; });
     });
   })();
   </script>
