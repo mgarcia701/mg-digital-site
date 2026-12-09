@@ -14,7 +14,7 @@ window.MG_CONFIG = {
   },
 
   links: {
-    calendly: "https://calendly.com/marianagarcia0701/discovery-call-45-mins",
+    calendly: "https://calendly.com/marianagarcia0701/30min",
     leadMagnetPdf: "",
     proposalSignUrl: "",   /* Stripe / PandaDoc / onboarding link sent post-call */
     yesNoCallUrl:    "",   /* 15-min yes/no decision call (Calendly URL, distinct from strategy call) */
