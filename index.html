@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Get Fully Booked with Facebook + Instagram Ads · MG Digital Studio</title>
-  <meta name="description" content="More booked consults from your med spa's Facebook and Instagram ad spend. Measured in names on your calendar, not impressions. Free 30-minute strategy call. Written 90-day roadmap within 24 hours." />
+  <title>Booked Solid Landing Page (General, v1)</title>
+  <meta name="description" content="Done-for-you Facebook ads and lead generation for owners who want more booked appointments. High-quality leads, booked straight onto your calendar. Apply for a free 30-minute strategy call." />
 
+  <link rel="canonical" href="https://marianagarcia.co/" />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,9 +14,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Get Fully Booked with Facebook + Instagram Ads · MG Digital Studio" />
-  <meta property="og:description" content="Meta ads for med spas. Measured in booked consults, not impressions. Free 30-minute strategy call with a written 90-day roadmap." />
-  <meta property="og:image" content="https://mgdigitalstudio.com/assets/images/og-image.png" />
+  <meta property="og:url" content="https://marianagarcia.co/" />
+  <meta property="og:title" content="Done-for-You Facebook Ads + Lead Generation · MG Digital Studio" />
+  <meta property="og:description" content="High-quality leads, booked straight onto your calendar. Apply for a free 30-minute strategy call." />
+  <meta property="og:image" content="https://marianagarcia.co/assets/images/og-booked-solid.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -31,39 +33,25 @@
 
     /* ---------- Hero ---------- */
     .hero {
-      padding-block: var(--space-8) var(--space-8);
+      padding-block: var(--space-8) calc(var(--space-7) + 24vw);
       text-align: center;
       position: relative;
+      background:
+        linear-gradient(180deg, var(--bg-base) 0%, rgb(253 252 250 / 0.85) 35%, rgb(253 252 250 / 0) 65%) center bottom / 100% 56.2vw no-repeat,
+        url('assets/images/hero-horizon.jpg') center bottom / 100% auto no-repeat,
+        var(--bg-base);
     }
-    .hero__accents {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-    .hero__accent {
-      position: absolute;
-      border-radius: 50%;
-      opacity: 0.55;
-      filter: blur(1px);
-    }
-    .hero__accent--peach {
-      top: 6%;
-      left: -120px;
-      width: 360px;
-      height: 360px;
-      background: url('assets/images/abstract-peach.png') center / cover no-repeat;
-    }
-    .hero__accent--champagne {
-      top: 12%;
-      right: -100px;
-      width: 280px;
-      height: 280px;
-      background: url('assets/images/abstract-champagne.png') center / cover no-repeat;
-      opacity: 0.45;
+    @media (max-width: 640px) {
+      .hero { background-size: 100% 78.7vw, 140% auto, auto; }
     }
     .hero > .container { position: relative; z-index: 1; }
+    .lead-panel__opener { display: grid; gap: var(--space-6); align-items: center; }
+    .lead-panel__photo { width: 100%; max-width: 240px; margin-inline: auto; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-2); background: var(--bg-surface); }
+    .lead-panel__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 30%; display: block; }
+    @media (min-width: 760px) {
+      .lead-panel__opener { grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-7); text-align: left; }
+      .lead-panel__opener h2, .lead-panel__opener .lead-panel__rhetorical { text-align: left; margin-inline: 0; }
+    }
     .hero__eyebrow {
       font-family: var(--font-mono);
       font-size: var(--fs-eyebrow);
@@ -239,8 +227,7 @@
     .lead-panel__scene {
       padding: var(--space-7);
       background:
-        linear-gradient(180deg, rgb(243 240 235 / 0.92) 0%, rgb(243 240 235 / 0.96) 100%),
-        url('assets/images/abstract-silk.png') center / cover no-repeat;
+        var(--bg-surface);
       border-radius: var(--radius-lg);
       margin-block: var(--space-7);
       position: relative;
@@ -432,7 +419,11 @@
       display: block;
     }
     .founder-intro__header { padding-top: var(--space-2); }
-    .founder-intro__bottom { /* full width */ }
+    /* Photo + name side by side, text full width below */
+    .founder-intro__top { align-items: center; }
+    .founder-intro__header { padding-top: 0; }
+    .founder-intro__name { margin-bottom: var(--space-5); }
+    .founder-intro__mission { color: var(--text-primary); font-size: 1.125rem; margin-bottom: 0; }
     .founder-intro__eyebrow {
       font-family: var(--font-mono);
       font-size: 11px;
@@ -571,10 +562,7 @@
       right: -120px;
       width: 420px;
       height: 420px;
-      background: url('assets/images/abstract-champagne.png') center / cover no-repeat;
-      opacity: 0.35;
-      border-radius: 50%;
-      filter: blur(2px);
+      display: none;
       pointer-events: none;
     }
     .case-study .container { position: relative; z-index: 1; }
@@ -761,7 +749,8 @@
     }
     .component:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
     .component__visual {
-      height: 88px;
+      height: auto;
+      aspect-ratio: 3 / 2;
       overflow: hidden;
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-subtle);
@@ -1332,14 +1321,24 @@
 
     /* ---------- Final CTA ---------- */
     .final-cta {
-      background:
-        linear-gradient(180deg, rgb(44 44 44 / 0.92) 0%, rgb(44 44 44 / 0.96) 100%),
-        url('assets/images/abstract-palm.png') center / cover no-repeat;
-      background-blend-mode: multiply;
+      background: #2c2c2c;
+      padding-bottom: calc(var(--space-8) + 200px);
       color: var(--text-inverse);
       text-align: center;
       position: relative;
       isolation: isolate;
+    }
+    .final-cta::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 260px;
+      background: url('assets/images/paper-horizon.jpg') center bottom / max(100%, 900px) auto no-repeat;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 65%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 65%);
+      opacity: 0.92;
+      pointer-events: none;
+      z-index: -1;
     }
     .final-cta::before {
       content: '';
@@ -1444,7 +1443,7 @@
       }
 
       /* Hero */
-      .hero { padding-block: var(--space-6) var(--space-7); }
+      .hero { padding-block: var(--space-6) calc(var(--space-6) + 40vw); }
       .hero h1 { font-size: 2.25rem; }
       .hero__eyebrow { font-size: 10px; letter-spacing: 0.18em; }
       .hero__sub { font-size: 1.0625rem; }
@@ -1524,9 +1523,39 @@
         color: var(--text-muted);
         margin-bottom: var(--space-1);
       }
-      .compare-3 tbody td:nth-of-type(1)::before { content: "MG Digital Studio"; color: var(--brand-primary); }
-      .compare-3 tbody td:nth-of-type(2)::before { content: "Vs. Other Agencies"; }
-      .compare-3 tbody td:nth-of-type(3)::before { content: "Vs. DIY"; }
+      .compare-3 tbody td:nth-of-type(1)::before { content: "The usual way"; }
+      .compare-3 tbody td:nth-of-type(2)::before { content: "The Booked Solid System"; color: var(--brand-primary); }
+    }
+  </style>
+
+  <style id="motion-styles">
+    /* ---------- Scroll motion (premium, calm) ---------- */
+    .motion-on [data-rv] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 1.1s cubic-bezier(.16,1,.3,1), transform 1.3s cubic-bezier(.16,1,.3,1);
+      transition-delay: var(--rv-delay, 0ms);
+      will-change: opacity, transform;
+    }
+    .motion-on [data-rv].is-in { opacity: 1; transform: none; }
+    /* Headline mask reveal: slides up from behind an invisible edge */
+    .motion-on [data-rv-mask] { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+    .motion-on [data-rv-mask] > .rv-inner {
+      display: block;
+      transform: translateY(105%);
+      transition: transform 1.4s cubic-bezier(.16,1,.3,1);
+      transition-delay: var(--rv-delay, 0ms);
+    }
+    .motion-on [data-rv-mask].is-in > .rv-inner { transform: none; }
+    /* Word highlight on scroll */
+    [data-word-highlight] .wh { transition: opacity 0.4s ease; }
+    .motion-on [data-word-highlight] .wh { opacity: 0.22; }
+    .motion-on [data-word-highlight] .wh.on { opacity: 1; }
+    /* Growth line waits until it's on screen */
+    .motion-on .growth-line:not(.is-in) * { animation-play-state: paused !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-on [data-rv], .motion-on [data-rv-mask] > .rv-inner { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .motion-on [data-word-highlight] .wh { opacity: 1 !important; }
     }
   </style>
 </head>
@@ -1537,7 +1566,7 @@
   <!-- ============================================================ -->
   <header class="site-nav">
     <div class="container site-nav__inner">
-      <a class="site-nav__brand" href="index.html">MG Digital<span style="color:var(--brand-primary);">.</span></a>
+      <a class="site-nav__brand" href="/">MG Digital<span style="color:var(--brand-primary);">.</span></a>
       <a class="btn btn-secondary" data-cta="calendly" target="_blank" rel="noopener">Apply for a Call</a>
     </div>
   </header>
@@ -1547,14 +1576,17 @@
   <!-- ============================================================ -->
   <section class="hero">
     <div class="container">
-      <span class="hero__eyebrow">Built for Single-Location Med Spas Doing $500K&ndash;$2M</span>
-      <h1>Get fully booked with <em>Facebook + Instagram</em> ads.</h1>
+      <span class="hero__eyebrow">For Owners Who Want More Booked Appointments</span>
+      <h1><em>Done-for-you</em> Facebook ads + lead generation.</h1>
       <p class="hero__sub">
-        More booked consults from your med spa's ad spend. Measured in names on your calendar, not impressions.
+        High-quality leads, booked straight onto your calendar.<br />So you can focus on serving clients, not chasing them.
       </p>
 
-      <a class="btn btn-primary btn-lg" data-cta="calendly" target="_blank" rel="noopener" id="cta-hero">Apply for a Strategy Call &rarr;</a>
-      <span class="hero__cta-meta">30 minutes on your calendar. Bonus 90-day roadmap.</span>
+      <a class="btn btn-primary btn-lg" data-cta="calendly" target="_blank" rel="noopener" id="cta-hero">Apply for a Free Strategy Call &rarr;</a>
+      <div class="hero__rating" style="display:flex; justify-content:center; align-items:center; gap:10px; margin-top:var(--space-4); font-size:var(--fs-small); color:var(--text-muted);">
+        <span role="img" aria-label="5 out of 5 stars" style="color:var(--brand-primary); letter-spacing:2px; font-size:16px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <span>Trusted by founders like you</span>
+      </div>
     </div>
   </section>
 
@@ -1564,32 +1596,36 @@
   <section class="trust-marquee" aria-label="What sets MG Digital Studio apart">
     <div class="trust-marquee__track" aria-hidden="true">
       <div class="trust-marquee__group">
-        <span class="trust-marquee__item"><strong>7+ years</strong> running Meta ads</span>
+        <span class="trust-marquee__item"><strong>10+ years</strong> running ads</span>
         <span class="trust-marquee__sep"></span>
-        <span class="trust-marquee__item"><strong>Trusted by Fortune 500</strong> companies and billion-dollar brands</span>
+        <span class="trust-marquee__item"><strong>Done for you,</strong> from ad to booked call</span>
         <span class="trust-marquee__sep"></span>
-        <span class="trust-marquee__item"><strong>Built for med spas only</strong></span>
+        <span class="trust-marquee__item"><strong>Only qualified leads</strong> reach your calendar</span>
         <span class="trust-marquee__sep"></span>
-        <span class="trust-marquee__item"><strong>Reported in booked consults</strong>, nothing else</span>
+        <span class="trust-marquee__item"><strong>10+ years</strong> running ads</span>
         <span class="trust-marquee__sep"></span>
-        <span class="trust-marquee__item"><strong>Done-for-you</strong> funnel strategy and implementation</span>
+        <span class="trust-marquee__item"><strong>Done for you,</strong> from ad to booked call</span>
+        <span class="trust-marquee__sep"></span>
+        <span class="trust-marquee__item"><strong>Only qualified leads</strong> reach your calendar</span>
         <span class="trust-marquee__sep"></span>
       </div>
       <div class="trust-marquee__group">
-        <span class="trust-marquee__item"><strong>7+ years</strong> running Meta ads</span>
+        <span class="trust-marquee__item"><strong>10+ years</strong> running ads</span>
         <span class="trust-marquee__sep"></span>
-        <span class="trust-marquee__item"><strong>Trusted by Fortune 500</strong> companies and billion-dollar brands</span>
+        <span class="trust-marquee__item"><strong>Done for you,</strong> from ad to booked call</span>
         <span class="trust-marquee__sep"></span>
-        <span class="trust-marquee__item"><strong>Built for med spas only</strong></span>
+        <span class="trust-marquee__item"><strong>Only qualified leads</strong> reach your calendar</span>
         <span class="trust-marquee__sep"></span>
-        <span class="trust-marquee__item"><strong>Reported in booked consults</strong>, nothing else</span>
+        <span class="trust-marquee__item"><strong>10+ years</strong> running ads</span>
         <span class="trust-marquee__sep"></span>
-        <span class="trust-marquee__item"><strong>Done-for-you</strong> funnel strategy and implementation</span>
+        <span class="trust-marquee__item"><strong>Done for you,</strong> from ad to booked call</span>
+        <span class="trust-marquee__sep"></span>
+        <span class="trust-marquee__item"><strong>Only qualified leads</strong> reach your calendar</span>
         <span class="trust-marquee__sep"></span>
       </div>
     </div>
     <span class="visually-hidden" style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;">
-      7+ years running Meta ads. Trusted by Fortune 500 companies and billion-dollar brands. Built for med spas only. Reported in booked consults, nothing else. Done-for-you funnel strategy and implementation.
+      10+ years running ads. Done for you, from ad to booked call. Only qualified leads reach your calendar.
     </span>
   </section>
 
@@ -1598,30 +1634,31 @@
   <!-- ============================================================ -->
   <section class="section lead-panel">
     <div class="container container--narrow">
-      <h2>You're good at what you do. Your patients love you. Your results speak for themselves.</h2>
-      <p class="lead-panel__rhetorical">So why isn't your schedule full?</p>
+      <div class="lead-panel__opener">
+        <div class="lead-panel__photo"><img src="assets/images/mariana-portrait.jpg" alt="Mariana Garcia, founder of MG Digital Studio, smiling" /></div>
+        <div>
+          <h2>You're good at what you do. Your customers love you. Your results speak for themselves.</h2>
+          <p class="lead-panel__rhetorical">So why does next month's revenue still feel like a guess?</p>
+        </div>
+      </div>
 
       <hr class="lead-panel__divider" aria-hidden="true" />
 
       <span class="lead-panel__intro-eyebrow">What We Hear</span>
-      <h3 class="lead-panel__intro-heading">Here's what we hear from med spa owners every week.</h3>
+      <h3 class="lead-panel__intro-heading">Here's what we hear from business owners every week.</h3>
 
       <div class="pain-quotes">
         <div class="pain-quote">
           <p class="pain-quote__q">"I'm spending money on marketing and I have no idea what's working."</p>
-          <p class="pain-quote__a">Month closes. You can name the new patients. You can name the marketing that ran. You can't draw the line between them. That blank is the whole problem.</p>
+          <p class="pain-quote__a">You've been trying to get your marketing right for a few years now. You've boosted posts, hired someone, maybe even tried running the ads yourself, and every time it works for a little while before it fizzles out. The hardest part is that you still can't tell what's actually moving the needle, so every dollar you spend feels like a guess.</p>
         </div>
         <div class="pain-quote">
-          <p class="pain-quote__q">"We get leads. They don't book. Or they book and don't show up."</p>
-          <p class="pain-quote__a">Your front desk is calling numbers from a form filled out three days ago. Half don't pick up. The other half open with "how much is Botox?" and never call back.</p>
+          <p class="pain-quote__q">"We get leads, but they're not the right clients."</p>
+          <p class="pain-quote__a">Your calendar looks busy, but most of the people on it were never really interested in buying. They're curious, they're shopping around, or they just want a free consult, and you're left doing hours of busy work for people who were never going to become clients.</p>
         </div>
         <div class="pain-quote">
-          <p class="pain-quote__q">"The reports were full of metrics that didn't matter."</p>
-          <p class="pain-quote__a">Impressions up. CTR in the green. Engagement trending. Ask which campaign produced the three patients on Tuesday's schedule and the room goes quiet.</p>
-        </div>
-        <div class="pain-quote">
-          <p class="pain-quote__q">"I didn't go to school for marketing."</p>
-          <p class="pain-quote__a">Nursing school. Residency. Advanced injector training. None of it covered Meta Ads Manager. The eight Chrome tabs open right now are why last patient's chart note is still sitting in your drafts.</p>
+          <p class="pain-quote__q">"Marketing has turned into a second full-time job."</p>
+          <p class="pain-quote__a">You're piecing together ads, a website, a booking tool and follow-up emails that were never built to work together, and the moment you stop pushing, everything stalls. You didn't start your business to run marketing all day. What you really want is a system that keeps bringing in clients without needing you to hold it together.</p>
         </div>
       </div>
 
@@ -1634,28 +1671,24 @@
   <!-- ============================================================ -->
   <section class="lead-panel-dark">
     <div class="container container--narrow">
-      <h3 style="font-family:var(--font-heading); font-weight:400; font-size:1.625rem; margin-bottom:var(--space-5); letter-spacing:var(--tracking-tight); line-height:1.3;">You've started believing two things. That filling your calendar requires running discounts. That marketing just doesn't work for med spas like yours.</h3>
+      <h3 data-word-highlight style="font-family:var(--font-heading); font-weight:400; font-size:1.625rem; margin-bottom:var(--space-5); letter-spacing:var(--tracking-tight); line-height:1.3;">Somewhere along the way, you started believing two things. That ads just don't work for a business like yours. And that the only way to get clients is to post every single day.</h3>
 
-      <p>Neither is true. But they both come from the same root: marketing built piece by piece, by different hands, with no single system underneath. Good ads on a broken funnel still don't book consults. Bad ads on a good funnel don't either.</p>
-      <p>The med spas booked solid without specials share one thing. It's the system the ads were running on.</p>
+      <p>Both make sense. You've put money into ads and gotten clicks instead of clients, so you went back to doing it yourself: showing up on social, posting, replying, hoping the right person sees it. But neither one is the real problem. An ad on its own was never going to fill your calendar, and posting every day was never meant to be your sales system. What's missing is the part in between, a system that finds the right people, turns them into booked calls, and keeps working whether you posted today or not.</p>
 
       <h3 style="font-family:var(--font-heading); font-weight:400; font-size:1.5rem; margin-top:var(--space-8); margin-bottom:var(--space-4);">Here's what's actually different</h3>
 
-      <p>The med spa owners who are quietly booked solid, every week, every Thursday, every Friday, share one thing in common.</p>
-      <p>Their ads, landing pages, booking funnels, and reporting were built and refined together, on a 90-day rhythm, around a specific kind of buyer their practice actually wanted more of.</p>
-
-      <p>Here's what changes when marketing is built that way:</p>
+      <p>The businesses that stay fully booked aren't running better ads than you. They're running ads that feed into one connected system: a landing page built around their offer, questions that filter out the people who were never going to buy, and automation that books the right ones straight onto their calendar and follows up so they actually show up. When all of that works together, here's what changes:</p>
 
       <ul class="differentiator-list">
-        <li><strong>Cost per lead drops.</strong> <span>Often by 3x to 5x in the first week. We've seen $30 down to under $6 in seven days using this exact method.</span></li>
-        <li><strong>Lead quality jumps.</strong> <span>Form fills come from people who are pre-aligned with your offer. Not price-shoppers, not tire-kickers, not "$99 Botox" hunters.</span></li>
-        <li><strong>Show rates climb.</strong> <span>Because the messaging matched intent, the calendar doesn't get clogged with no-shows.</span></li>
-        <li><strong>Reporting gets honest.</strong> <span>Every booking on your calendar can be traced back to a specific ad, audience, and creative. Not "your CPL was $14.20 this month, here's a green arrow."</span></li>
+        <li><strong>Your leads get better.</strong> <span>People reach your calendar already knowing what you offer and ready to talk, not just shopping around.</span></li>
+        <li><strong>Your calendar fills without you chasing it.</strong> <span>Follow-ups, reminders and booking all happen in the background while you're doing the work you're actually good at.</span></li>
+        <li><strong>More people show up.</strong> <span>They've heard from you before the call, so they arrive warm and ready instead of forgetting they booked.</span></li>
+        <li><strong>You finally know what's working.</strong> <span>Every booked call traces back to the ad that brought it in, so you stop guessing where your money is going.</span></li>
       </ul>
 
       <p style="text-align:center; margin-top:var(--space-8);">
-        <a class="btn btn-primary btn-lg" data-cta="calendly" target="_blank" rel="noopener">Apply for a Strategy Call &rarr;</a>
-        <span style="display:block; margin-top:var(--space-3); font-size:var(--fs-small); color:rgb(253 252 250 / 0.6);">30 minutes on your calendar. Bonus 90-day roadmap.</span>
+        <a class="btn btn-primary btn-lg" data-cta="calendly" target="_blank" rel="noopener">Apply for a Free Strategy Call &rarr;</a>
+        <span style="display:flex; justify-content:center; align-items:center; gap:10px; margin-top:var(--space-4); font-size:var(--fs-small); color:rgb(253 252 250 / 0.75);"><span role="img" aria-label="5 out of 5 stars" style="color:var(--brand-primary); letter-spacing:2px; font-size:16px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Trusted by founders like you</span></span>
       </p>
     </div>
   </section>
@@ -1668,45 +1701,27 @@
       <div class="founder-intro">
         <div class="founder-intro__top">
           <div class="founder-intro__photo">
-            <img src="assets/images/mariana-headshot.jpg" alt="Mariana Garcia, founder of MG Digital Studio" loading="lazy" />
+            <img src="assets/images/mariana-laptop.jpg" alt="Mariana working on her laptop, smiling" loading="lazy" style="object-position: 55% 30%;" />
           </div>
           <div class="founder-intro__header">
-            <span class="founder-intro__eyebrow">About the Founder</span>
-            <h3 class="founder-intro__name">Hi, I'm <em>Mariana</em>.</h3>
-            <p class="founder-intro__role">Founder of MG Digital Studio. Built for single-location med spas doing $500K&ndash;$2M in revenue.</p>
+            <span class="founder-intro__eyebrow">It's so great to meet you</span>
+            <h3 class="founder-intro__name">Hi, I'm <em>Mariana</em>. <span aria-hidden="true">&#128075;</span></h3>
+            <p class="founder-intro__mission">I've spent 10+ years running ads and building automated systems, so I know how it feels when marketing turns into a second job that never seems to pay off. I started this because so many of my friends and family run businesses they're great at, but they couldn't seem to find the right people to serve.</p>
 
-            <div class="founder-intro__stats">
-              <div class="founder-intro__stat">
-                <span class="founder-intro__stat-num">7+ yrs</span>
-                <span class="founder-intro__stat-label">Meta Ads</span>
-              </div>
-              <div class="founder-intro__stat">
-                <span class="founder-intro__stat-num">10+ yrs</span>
-                <span class="founder-intro__stat-label">AI Architecture</span>
-              </div>
-              <div class="founder-intro__stat">
-                <span class="founder-intro__stat-num">Fortune 500</span>
-                <span class="founder-intro__stat-label">Client Roster</span>
-              </div>
-            </div>
           </div>
         </div>
 
         <div class="founder-intro__bottom">
-          <blockquote class="founder-intro__pull">"I know which numbers move revenue, and which ones are decoration."</blockquote>
-
-          <p class="founder-intro__mission">Med spas ready to work with someone who reports in booked consults, not impressions &mdash; this is the call.</p>
 
           <div class="founder-intro__story">
-            <p>The system has a name: <span class="founder-intro__system">The Med Spa Growth System.</span></p>
-            <p>Strong strategy built around your highest-value treatments. A strong, specific offer that pulls qualified consults instead of bargain hunters. Creative engineered for premium aesthetic buyers. Funnels and landing pages built for the booked appointment, not the click. And reporting that measures one thing: names on your calendar. Not impressions. Not reach. Not "engagement."</p>
-            <p>The strategy call walks you through how the system would apply to your specific practice. The 90-day roadmap gets built live on the call.</p>
-            <p>This is built for established practices, not brand-new ones. If you're at $500K+, running anything on Meta (or paying someone to), and you want to know exactly why your ad spend hasn't been producing consultations, the strategy call is the fastest way to find out.</p>
+            <p>That's why I built <span class="founder-intro__system">The Booked Solid System.</span> It's everything between someone seeing your ad and showing up on your calendar, built and run for you: a landing page around your offer, ads and creative made for the clients you actually want, and automation that qualifies every lead, books them straight onto your calendar, and follows up so they show up. You get to focus on the work you love while your calendar fills in the background.</p>
+            <p>On the free strategy call, we'll look at three things together: what you're doing right now, where good leads are slipping through, and what your version of this system would look like. You'll walk away with a clear next step, whether or not we end up working together.</p>
+            <p>It works best if you already have an offer people love and you're ready to stop relying on referrals, posting and luck to fill your calendar.</p>
           </div>
 
           <p class="founder-intro__cta">
-            <a class="btn btn-primary" data-cta="calendly" target="_blank" rel="noopener">Apply for a Strategy Call &rarr;</a>
-            <span class="founder-intro__cta-meta">30 minutes on your calendar. Bonus 90-day roadmap.</span>
+            <a class="btn btn-primary" data-cta="calendly" target="_blank" rel="noopener">Apply for a Free Strategy Call &rarr;</a>
+            <span style="display:flex; align-items:center; gap:10px; margin-top:var(--space-3); font-size:var(--fs-small); color:var(--text-muted);"><span role="img" aria-label="5 out of 5 stars" style="color:var(--brand-primary); letter-spacing:2px; font-size:16px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Trusted by founders like you</span></span>
           </p>
         </div>
       </div>
@@ -1719,15 +1734,12 @@
   <section class="section case-study">
     <div class="container container--narrow">
       <div class="case-study__header">
-        <span class="eyebrow">Case Study</span>
-        <h2>From $6,000 spent and zero booked consults, to her first booked consult in less than seven days.</h2>
+        <span class="eyebrow">Client Story &middot; Real Estate Advisor</span>
+        <h2>From $6,000 spent with zero booked consults to her first one in under a week.</h2>
 
-        <p class="case-study__lede"><strong>Before working together, Luz had spent $6,000 on Meta ad campaigns with zero booked consultations.</strong></p>
-
-        <p class="case-study__intro">Three weeks after launching the Med Spa Growth System on her account, cost per lead had dropped from $30 to under $6.</p>
+        <p class="case-study__intro"><strong>Before we worked together, Luz had put $6,000 into Meta ads and didn't have a single booked consultation to show for it.</strong> We started by getting really clear on her ideal client, then built her ads, landing page and follow-up around that one person. Her first booked consult came in within a week, and three weeks in, she was paying under $6 for each lead instead of $30.</p>
       </div>
 
-      <p class="case-study__highlight">The first booked consult landed within one week of launch.</p>
 
       <table class="compare-ba">
         <thead>
@@ -1738,37 +1750,35 @@
         </thead>
         <tbody>
           <tr>
-            <td>Spent $6,000 on previous ad campaigns with zero results</td>
+            <td>$6,000 spent on ads with nothing booked</td>
             <td>First booked consult within one week of launch</td>
           </tr>
           <tr>
-            <td>Cost per lead averaging $30 across multiple platforms</td>
-            <td>Cost per lead under $6 in under a week. 5x reduction.</td>
+            <td>Paying about $30 for every lead</td>
+            <td>Under $6 per lead within three weeks, 5x less</td>
           </tr>
           <tr>
-            <td>Leads were unqualified. No fit, no follow-through.</td>
-            <td>Every lead now qualified. She knows exactly who's a fit.</td>
+            <td>Leads that weren't a fit and never followed through</td>
+            <td>Qualified leads, so she knows exactly who's a fit</td>
           </tr>
           <tr>
-            <td>Marketing scattered across ads, Instagram, website, DIY advice. None of it working together.</td>
-            <td>One persona, one system, working as a single funnel.</td>
+            <td>A bunch of marketing pieces that never quite connected</td>
+            <td>One system where every piece works together, from the ad to the booked call</td>
           </tr>
         </tbody>
       </table>
 
       <blockquote class="testimonial-quote">
-        <p>"I was absolutely impressed with how much you could get done in such a short period of time that aligned so well with my ideal client. In the past, I felt like people didn't really get who my ideal client was and weren't messaging to them. The deep dive into my ideal customer was what made the difference most. Everything else &mdash; the setup, the execution &mdash; you took care of it. I only had to fill out the onboarding questionnaire. I wish I'd done this sooner because I know the results are basically just compounding at this point."</p>
-        <cite><strong>Luz</strong>, MG Digital Studio client</cite>
+        <p>"I was absolutely impressed with how much you could get done in such a short period of time that aligned so well with my ideal client. Everything else, the setup, the execution, you took care of it. I only had to fill out the onboarding questionnaire. I wish I'd done this sooner."</p>
+        <cite><strong>Luz</strong>, real estate advisor</cite>
       </blockquote>
 
       <div class="case-study__closing">
-        <p>The system works because the ads, the landing pages, the booking funnel, and the reporting all get built together, around a specific buyer the practice actually wants more of.</p>
+        <p>If you've been putting money into ads without much to show for it, imagine opening your calendar next month and seeing it filled with people who already know what you offer and are ready to buy. That's what changes when every piece of your marketing is built to work together and keeps running without you. On your free strategy call, we'll map out what your version of The Booked Solid System would look like.</p>
 
-        <p>Luz's case shows what the first month produces. The second and third months are where the system compounds: winning creative gets scaled, audiences get refined, cost per booked appointment stabilizes.</p>
-
-        <p>The strategy call is where we map this system to your specific practice and build the 90-day roadmap from there.</p>
-
-        <p class="case-study__closing-cta"><a class="btn btn-primary" data-cta="calendly" target="_blank" rel="noopener">Get My 90-Day Roadmap &rarr;</a></p>
+        <p class="case-study__closing-cta"><a class="btn btn-primary" data-cta="calendly" target="_blank" rel="noopener">Apply for a Free Strategy Call &rarr;</a>
+          <span style="display:flex; justify-content:center; align-items:center; gap:10px; margin-top:var(--space-3); font-size:var(--fs-small); color:var(--text-muted);"><span role="img" aria-label="5 out of 5 stars" style="color:var(--brand-primary); letter-spacing:2px; font-size:16px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Trusted by founders like you</span></span>
+        </p>
       </div>
     </div>
   </section>
@@ -1780,82 +1790,56 @@
     <div class="container">
       <div class="section-head section-head--center">
         <span class="eyebrow">Inside the System</span>
-        <h2>The Med Spa Growth System: five components that turn Meta ad spend into booked consultations.</h2>
-        <p>Five components, built together as a single connected system, measured by one number: the names on your calendar.</p>
+        <h2>The Booked Solid System: five pieces that turn ad spend into booked calls on your calendar.</h2>
+        <p>Each piece is built to work with the others, so nothing falls through the cracks between someone seeing your ad and showing up for the call.</p>
       </div>
 
       <div class="components">
         <article class="component">
-          <div class="component__visual"><img src="assets/images/abstract-terracotta.png" alt="" loading="lazy" /></div>
+          <div class="component__visual"><img src="assets/images/paper-arch.jpg" alt="" loading="lazy" style="object-position: center 20%;" /></div>
           <div class="component__inner">
             <div class="component__num">01</div>
-            <h3>Meta Ads Management</h3>
-            <p>Full campaign strategy, creative direction, ad copy, audience targeting, weekly optimization. Built around one metric: cost per booked appointment. Not clicks. Not impressions. Booked consults.</p>
+            <h3>A Landing Page Built Around Your Offer</h3>
+            <p>Instead of sending people to your homepage to wander around, every ad leads to one page written around your offer and the people you want to serve. It answers their questions, shows them why you're the right fit, and asks a few simple questions so only serious people can book.</p>
           </div>
         </article>
         <article class="component">
-          <div class="component__visual"><img src="assets/images/abstract-honey.png" alt="" loading="lazy" /></div>
+          <div class="component__visual"><img src="assets/images/paper-sunrise.jpg" alt="" loading="lazy" /></div>
           <div class="component__inner">
             <div class="component__num">02</div>
-            <h3>Automated Lead Nurture</h3>
-            <p>The moment a prospect fills out your form, an instant email + SMS goes out, faster than any front desk can. Then a multi-touch nurture sequence that warms them up, answers their questions, and moves them toward booking. Leads stop slipping through the cracks because your front desk was busy.</p>
+            <h3>Ads Management</h3>
+            <p>I set up, run and fine-tune your Meta ads in your own ad account, aimed at the people most likely to become clients. Every week I cut what isn't bringing in booked calls and put more behind what is, so your budget goes where it actually works.</p>
           </div>
         </article>
         <article class="component">
-          <div class="component__visual"><img src="assets/images/abstract-sage-ribbon.png" alt="" loading="lazy" /></div>
+          <div class="component__visual"><img src="assets/images/paper-waves.jpg" alt="" loading="lazy" /></div>
           <div class="component__inner">
             <div class="component__num">03</div>
-            <h3>No-Show Prevention</h3>
-            <p>Automated confirmation and reminder sequences engineered to keep show rates high. The patients who book are the patients who show.</p>
+            <h3>Ad Creative</h3>
+            <p>The images, videos and copy are all made for you, built around your real work and what your best clients care about. I keep your creative updated and optimized based on what the data shows is working, so your ads never go stale and you never have to stop what you're doing to film a Reel.</p>
           </div>
         </article>
         <article class="component">
-          <div class="component__visual"><img src="assets/images/abstract-champagne.png" alt="" loading="lazy" /></div>
+          <div class="component__visual"><img src="assets/images/paper-ledge.jpg" alt="" loading="lazy" /></div>
           <div class="component__inner">
             <div class="component__num">04</div>
-            <h3>Booking Flow Optimization</h3>
-            <p>The treatment-specific landing page built around your highest-revenue services. Mobile-first because 80%+ of your patients browse on their phones. Tested and refined to turn clicks into booked appointments. Plus an audit of your current booking process to find where leads drop off, and front desk scripts written specifically for converting ad leads.</p>
+            <h3>Booking Automation, Synced to Your Calendar</h3>
+            <p>The moment someone fills out your form, they hear from you right away, and the right ones can book straight onto your calendar. Reminders and follow-ups go out on their own, so people show up, and the ones who almost booked get a nudge instead of being forgotten.</p>
           </div>
         </article>
         <article class="component">
-          <div class="component__visual"><img src="assets/images/abstract-silk.png" alt="" loading="lazy" /></div>
+          <div class="component__visual"><img src="assets/images/paper-circles.jpg" alt="" loading="lazy" /></div>
           <div class="component__inner">
             <div class="component__num">05</div>
-            <h3>Full Transparency Reporting</h3>
-            <p>Weekly status reports every Monday. Bi-weekly 30-minute strategy calls. A shared Slack channel for quick questions in between. The number you see every month is the number that pays your bills.</p>
+            <h3>Weekly Check-ins and Support</h3>
+            <p>A weekly call where we look at every lead and what's working, plus Slack access for anything in between. You always know where your bookings are coming from without having to dig through a dashboard.</p>
           </div>
         </article>
       </div>
 
-      <div class="revenue-math">
-        <span class="revenue-math__eyebrow">The Math Most Med Spas Aren't Doing</span>
-        <h3 class="revenue-math__heading">A lead is a fraction of what a patient is worth to you.</h3>
-        <p class="revenue-math__sub">If the funnel keeps them coming back.</p>
-
-        <p class="revenue-math__lede">Most owners measure marketing by cost per lead. They never measure what the lead is worth back.</p>
-
-        <div class="revenue-math__kpis">
-          <div class="revenue-math__kpi">
-            <span class="revenue-math__kpi-num">$25&ndash;$150</span>
-            <span class="revenue-math__kpi-label">Cost per Booked Consult</span>
-            <span class="revenue-math__kpi-note">Where you should sit when the funnel converts</span>
-          </div>
-          <div class="revenue-math__kpi">
-            <span class="revenue-math__kpi-num">$300&ndash;$600</span>
-            <span class="revenue-math__kpi-label">First-Visit Value</span>
-            <span class="revenue-math__kpi-note">What one chair pays on day one</span>
-          </div>
-          <div class="revenue-math__kpi">
-            <span class="revenue-math__kpi-num">$1,500&ndash;$3,000+</span>
-            <span class="revenue-math__kpi-label">12-Month Patient Revenue</span>
-            <span class="revenue-math__kpi-note">When the funnel catches the next eleven visits</span>
-          </div>
-        </div>
-
-        <p class="revenue-math__closing">The first visit pays for the ad. The next eleven build the business.</p>
-      </div>
-
-      <p style="text-align:center; margin-top:var(--space-7);"><a class="btn btn-primary" data-cta="calendly" target="_blank" rel="noopener">Show Me How This Applies to My Practice &rarr;</a></p>
+      <p style="text-align:center; margin-top:var(--space-7);"><a class="btn btn-primary" data-cta="calendly" target="_blank" rel="noopener">Apply for a Free Strategy Call &rarr;</a>
+        <span style="display:flex; justify-content:center; align-items:center; gap:10px; margin-top:var(--space-3); font-size:var(--fs-small); color:var(--text-muted);"><span role="img" aria-label="5 out of 5 stars" style="color:var(--brand-primary); letter-spacing:2px; font-size:16px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Trusted by founders like you</span></span>
+      </p>
     </div>
   </section>
 
@@ -1865,35 +1849,87 @@
   <section class="section section--surface">
     <div class="container">
       <div class="section-head section-head--center">
-        <span class="eyebrow">Inside the 90-Day Engagement</span>
-        <h2>What 90 days inside the Med Spa Growth System looks like.</h2>
-        <p>The roadmap built on the strategy call runs on this rhythm: three months, three phases, with the same strategist start to finish.</p>
+        <span class="eyebrow">Your First 90 Days</span>
+        <h2>Your business can look completely different in 90 days. Here's the plan.</h2>
+        <p>You've been carrying your marketing long enough. Here's how I take it off your plate, one month at a time.</p>
+      </div>
+
+      <style>
+        .growth-line { margin: var(--space-6) auto 0; max-width: 72rem; }
+        .growth-line svg { display: block; width: 100%; height: auto; overflow: visible; }
+        .growth-line__stroke { stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: growth-draw 2.6s ease-out 0.3s forwards; }
+        .growth-line__glow { stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: growth-draw 2.6s ease-out 0.3s forwards; }
+        .growth-line__area, .growth-line__dot { opacity: 0; animation: growth-fade 1.2s ease-out 1.6s forwards; }
+        .growth-line__end { opacity: 0; animation: growth-fade 0.8s ease-out 2.6s forwards, growth-pulse 2.4s ease-in-out 3.4s infinite; transform-origin: 1200px 22px; }
+        @keyframes growth-draw { to { stroke-dashoffset: 0; } }
+        @keyframes growth-fade { to { opacity: 1; } }
+        @keyframes growth-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+        @media (prefers-reduced-motion: reduce) {
+          .growth-line__stroke, .growth-line__glow { animation: none; stroke-dashoffset: 0; }
+          .growth-line__area, .growth-line__dot, .growth-line__end { animation: none; opacity: 1; }
+        }
+      </style>
+      <div class="growth-line" aria-hidden="true">
+        <svg viewBox="0 0 1200 240" focusable="false">
+          <defs>
+            <linearGradient id="growthStroke" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#E08B4C" stop-opacity="0.35" />
+              <stop offset="0.45" stop-color="#E08B4C" stop-opacity="0.8" />
+              <stop offset="1" stop-color="#F0A060" stop-opacity="1" />
+            </linearGradient>
+            <linearGradient id="growthArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#E08B4C" stop-opacity="0.18" />
+              <stop offset="1" stop-color="#E08B4C" stop-opacity="0" />
+            </linearGradient>
+            <filter id="growthGlow" x="-10%" y="-50%" width="120%" height="200%">
+              <feGaussianBlur stdDeviation="9" />
+            </filter>
+            <radialGradient id="growthEndGlow">
+              <stop offset="0" stop-color="#F0A060" stop-opacity="0.6" />
+              <stop offset="1" stop-color="#F0A060" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <line x1="400" y1="10" x2="400" y2="235" stroke="#E6E1D8" stroke-width="1.5" stroke-dasharray="4 8" />
+          <line x1="800" y1="10" x2="800" y2="235" stroke="#E6E1D8" stroke-width="1.5" stroke-dasharray="4 8" />
+          <line x1="0" y1="236" x2="1200" y2="236" stroke="#E6E1D8" stroke-width="1.5" />
+          <path class="growth-line__area" d="M0,205 C150,203 260,194 400,180 C530,166 660,134 800,108 C940,82 1060,52 1200,22 L1200,236 L0,236 Z" fill="url(#growthArea)" />
+          <path class="growth-line__glow" d="M0,205 C150,203 260,194 400,180 C530,166 660,134 800,108 C940,82 1060,52 1200,22" fill="none" stroke="#E08B4C" stroke-opacity="0.55" stroke-width="14" stroke-linecap="round" filter="url(#growthGlow)" />
+          <path class="growth-line__stroke" d="M0,205 C150,203 260,194 400,180 C530,166 660,134 800,108 C940,82 1060,52 1200,22" fill="none" stroke="url(#growthStroke)" stroke-width="4" stroke-linecap="round" />
+          <circle class="growth-line__dot" cx="400" cy="180" r="6" fill="#FDFCFA" stroke="#E08B4C" stroke-width="3" />
+          <circle class="growth-line__dot" cx="800" cy="108" r="6" fill="#FDFCFA" stroke="#E08B4C" stroke-width="3" />
+          <g class="growth-line__end">
+            <circle cx="1200" cy="22" r="22" fill="url(#growthEndGlow)" />
+            <circle cx="1200" cy="22" r="7" fill="#F0A060" />
+          </g>
+        </svg>
       </div>
 
       <div class="engagement-months">
         <article class="engagement-month">
           <span class="engagement-month__label">Month 01</span>
-          <h3 class="engagement-month__phase">The system goes live.</h3>
-          <p class="engagement-month__body">The first two weeks are an audit and a build. We map your highest-revenue treatments, set up the ad creative and treatment-specific landing pages, install your automated nurture and no-show prevention flows, and wire up attribution. Ads go live around day fourteen. Within a few days of launch, your first booked consults start showing up on the dashboard, each one tied to the specific campaign that produced it.</p>
-          <p class="engagement-month__outcome">By day 30, the system is live and the first booked consults trace back to specific campaigns.</p>
+          <h3 class="engagement-month__phase">We build it and go live.</h3>
+          <p class="engagement-month__body">After a quick kickoff call and questionnaire, I study what's working in your competitors' ads and build your landing page, ads and booking automation. You approve everything, and your ads go live in about two to three weeks, with every lead tracked to the ad that brought it in.</p>
+          <p class="engagement-month__outcome">By day 30, your system is live and leads are coming in.</p>
         </article>
         <article class="engagement-month">
           <span class="engagement-month__label">Month 02</span>
-          <h3 class="engagement-month__phase">Optimize against what's actually working.</h3>
-          <p class="engagement-month__body">By the start of Month 2, the system has enough data to make real decisions. We cut the audiences that aren't producing booked consults, scale the creative that is, and refine targeting against lead quality instead of click volume. Cost per booked appointment starts dropping and the lead pool gets cleaner. Decisions happen on a weekly cadence so nothing waits for a monthly meeting.</p>
-          <p class="engagement-month__outcome">By day 60, cost per booked consult is dropping and lead quality is climbing.</p>
+          <h3 class="engagement-month__phase">We double down on what's working.</h3>
+          <p class="engagement-month__body">Now the real data comes in, and we stop guessing. I cut the ads that bring in the wrong people, put more behind the ones bringing in the right ones, and keep your creative fresh based on what the numbers show. Every decision is about the quality of your leads, not how many clicks you get.</p>
+          <p class="engagement-month__outcome">By day 60, your leads are getting better and the guesswork is going away.</p>
         </article>
         <article class="engagement-month">
           <span class="engagement-month__label">Month 03</span>
-          <h3 class="engagement-month__phase">Lock in predictable flow.</h3>
-          <p class="engagement-month__body">By Month 3, the winning creative is locked in and the audiences are dialed. Cost per booked consult stabilizes against a real benchmark. You can see the math in your own account: spend in, booked consults out, revenue generated. The "is this working" question has a permanent answer. At the end of the initial period you decide whether to continue month-to-month with thirty days' notice.</p>
-          <p class="engagement-month__outcome">By day 90, you have a tuned account with predictable cost per booked consult.</p>
+          <h3 class="engagement-month__phase">Your calendar gets predictable.</h3>
+          <p class="engagement-month__body">You can see which ads are working, who's responding and what it costs to get a call on your calendar. Marketing stops feeling like a gamble and starts feeling like something you can plan around. From there, we decide together whether to grow your budget or hold steady.</p>
+          <p class="engagement-month__outcome">By day 90, you know what it takes to fill your calendar.</p>
         </article>
       </div>
 
-      <p class="engagement-closing">By day 90 you stop guessing, because the calendar runs on the data your own account has generated and the math is visible in your dashboard.</p>
+      <p style="text-align:center; margin:var(--space-6) auto 0; max-width:42rem; font-size:var(--fs-small); color:var(--text-muted);">Every business is different, so this is the usual shape, not a promise.</p>
 
-      <p style="text-align:center; margin-top:var(--space-5);"><a class="btn btn-primary" data-cta="calendly" target="_blank" rel="noopener">Apply for a Strategy Call &rarr;</a></p>
+      <p style="text-align:center; margin-top:var(--space-5);"><a class="btn btn-primary" data-cta="calendly" target="_blank" rel="noopener">Apply for a Free Strategy Call &rarr;</a>
+        <span style="display:flex; justify-content:center; align-items:center; gap:10px; margin-top:var(--space-3); font-size:var(--fs-small); color:var(--text-muted);"><span role="img" aria-label="5 out of 5 stars" style="color:var(--brand-primary); letter-spacing:2px; font-size:16px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Trusted by founders like you</span></span>
+      </p>
     </div>
   </section>
 
@@ -1904,103 +1940,38 @@
     <div class="container">
       <div class="section-head section-head--center">
         <span class="eyebrow">The Call</span>
-        <h2>What 30 minutes on your calendar gets you.</h2>
-        <p>Two simple steps. Then the roadmap.</p>
+        <h2>What 30 minutes with me gets you.</h2>
+        <p>Three simple steps, and you leave with a clear plan.</p>
       </div>
 
       <div class="process">
         <div class="process__step">
           <div class="process__num">Step 01</div>
-          <h3>Apply for the call and complete the intake</h3>
-          <p>You pick a 30-minute slot on the calendar and answer a short set of questions about your practice: your booking software, monthly ad spend, what you've tried so far on Meta, top-revenue treatments, what your slow weeks look like, and where you want your calendar to be in 90 days.</p>
-          <p>That intake is also the prep work we use to come into the call ready. By the time we're on Zoom, we've already reviewed your current Meta ads (via the Meta Ad Library), your booking funnel, and anything you've shared. The 30 minutes go entirely to the audit, the strategy, and the roadmap.</p>
-          <span class="process__time">About 5 min from you</span>
+          <h3>Apply</h3>
+          <p>Pick a time and answer a few quick questions about your business and your goals. I'll look at your current ads, your competitors and how people book with you before we ever talk.</p>
+          <span class="process__time">About 3 minutes</span>
         </div>
         <div class="process__step">
           <div class="process__num">Step 02</div>
-          <h3>Take the 30-minute strategy call</h3>
-          <p>The call is structured around four questions:</p>
-          <ol class="process__ol-questions">
-            <li>Where your ads and booking funnel are today</li>
-            <li>Where you want your calendar to be in 90 days</li>
-            <li>What's specifically blocking that right now</li>
-            <li>The week-by-week 90-day roadmap to close the gap</li>
-          </ol>
-          <p>On the call, we walk you through the live audit of your current Meta ads and booking flow, then the 90-day roadmap built from it. We answer your questions. If it's a fit, we discuss terms for the Med Spa Growth System engagement on the call.</p>
-          <span class="process__time">30 min from you</span>
+          <h3 style="display:flex; align-items:center; gap:12px;"><img src="assets/images/mariana-headshot-avatar.jpg" alt="" width="44" height="44" loading="lazy" style="width:44px; height:44px; border-radius:50%; object-fit:cover; box-shadow:0 0 0 2px var(--bg-base, #fdfcfa), 0 0 0 3px var(--brand-primary);" />Talk with me</h3>
+          <p>We'll go over where you are, where you want your calendar to be and what I'd do first to get you there. Bring any questions, and if it feels like a fit, we'll talk about working together.</p>
+          <span class="process__time">30 minutes</span>
         </div>
         <div class="process__step">
           <div class="process__num">Step 03</div>
-          <h3>Receive your written 90-day roadmap within 24 hours</h3>
-          <p>The PDF is the deliverable from the call. Week by week, what to change in your ads, your booking funnel, your tracking, and what to project for booked consults over the 90 days. It lands in your inbox within 24 hours so you can review it on your own time.</p>
-          <span class="process__time">5 min to read it</span>
+          <h3>Get your plan</h3>
+          <p>If we're a good fit, I'll send you a written plan and proposal within 48 hours. If not, you'll still walk away with ideas you can use right away.</p>
+          <span class="process__time">5 minutes to read</span>
         </div>
       </div>
 
       <div class="process__total">
-        <strong>Total time on your calendar: about 40 minutes, start to finish.</strong>
-        <br />
-        What you walk away with: a 90-day plan, in writing, built for your specific practice, and a clear read on whether the Med Spa Growth System is the right next move.
+        <strong>About 35 minutes of your time,</strong> and you'll know exactly what's holding your calendar back and what to do about it.
       </div>
 
-      <p style="text-align:center; margin-top:var(--space-7);"><a class="btn btn-primary" data-cta="calendly" target="_blank" rel="noopener">Apply for a Strategy Call &rarr;</a></p>
-    </div>
-  </section>
-
-  <!-- ============================================================ -->
-  <!-- 9. 8 REASONS WHY                                             -->
-  <!-- ============================================================ -->
-  <section class="section section--surface">
-    <div class="container">
-      <div class="section-head section-head--center">
-        <span class="eyebrow">Why Us</span>
-        <h2>8 reasons med spa owners choose MG Digital Studio.</h2>
-      </div>
-
-      <div class="reasons">
-        <div class="reason">
-          <div class="reason__num">Reason 01</div>
-          <h3>Decisions in days, not weeks.</h3>
-          <p>The Med Spa Growth System moves at the speed of data. Weekly reconciliation against your booking calendar means winning campaigns get scaled fast and losing ones get cut fast. No "let me check with the team" delays.</p>
-        </div>
-        <div class="reason">
-          <div class="reason__num">Reason 02</div>
-          <h3>7+ years running Meta ads. 10+ years architecting AI systems for Fortune 500 brands.</h3>
-          <p>The discipline that ships enterprise AI implementations is the same discipline that runs the Med Spa Growth System. Systems thinking at scale, applied to your med spa's calendar.</p>
-        </div>
-        <div class="reason">
-          <div class="reason__num">Reason 03</div>
-          <h3>Med spas are the only vertical we work in.</h3>
-          <p>Not "med spas and a few other practices." Not "aesthetics and adjacent wellness." Med spas. You don't have to explain the Health &amp; Wellness ad restriction or why before-and-afters get flagged. We already know.</p>
-        </div>
-        <div class="reason">
-          <div class="reason__num">Reason 04</div>
-          <h3>Reporting is in booked consults, not impressions.</h3>
-          <p>Every lead gets tagged with the ad that produced it, passed into your booking software, and reconciled weekly. The number we report on is the number you actually care about: names showing up for consultations.</p>
-        </div>
-        <div class="reason">
-          <div class="reason__num">Reason 05</div>
-          <h3>One connected system, not five separate vendors.</h3>
-          <p>Most paid Meta ads setups treat creative, landing pages, follow-up, and tracking as separate problems handled by separate hands. The Med Spa Growth System builds all of them together. Cost per booked appointment becomes something we can actually optimize, not something we report on after the fact.</p>
-        </div>
-        <div class="reason">
-          <div class="reason__num">Reason 06</div>
-          <h3>You don't write copy, record Reels, or send photos.</h3>
-          <p>After the onboarding questionnaire, you're out of the production loop. Creative, funnel, tracking, reporting. We handle all of it.</p>
-        </div>
-        <div class="reason">
-          <div class="reason__num">Reason 07</div>
-          <h3>Month-to-month after a 90-day initial period. Ad spend never marked up.</h3>
-          <p>The 90 days exist because that's how long it takes to test creative, stabilize cost per booked consult, and report a fair number. After that, cancel with 30 days' notice. No annual lock-in. And we never touch your ad spend. It bills directly to your card.</p>
-        </div>
-        <div class="reason">
-          <div class="reason__num">Reason 08</div>
-          <h3>From inconsistent booking weeks to a calendar that fills itself.</h3>
-          <p>That's the transformation the Med Spa Growth System runs toward. Slow Thursdays stop. Discount-cycle scrambles stop. Next month becomes predictable instead of crossed fingers.</p>
-        </div>
-      </div>
-
-      <p style="text-align:center; margin-top:var(--space-8);"><a class="btn btn-primary" data-cta="calendly" target="_blank" rel="noopener">Apply for a Strategy Call &rarr;</a></p>
+      <p style="text-align:center; margin-top:var(--space-7);"><a class="btn btn-primary" data-cta="calendly" target="_blank" rel="noopener">Apply for a Free Strategy Call &rarr;</a>
+        <span style="display:flex; justify-content:center; align-items:center; gap:10px; margin-top:var(--space-3); font-size:var(--fs-small); color:var(--text-muted);"><span role="img" aria-label="5 out of 5 stars" style="color:var(--brand-primary); letter-spacing:2px; font-size:16px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Trusted by founders like you</span></span>
+      </p>
     </div>
   </section>
 
@@ -2011,33 +1982,30 @@
     <div class="container">
       <div class="section-head section-head--center">
         <span class="eyebrow" style="color:var(--brand-primary);">After 90 Days</span>
-        <h2>Here's what's different.</h2>
+        <h2>Here's what feels different.</h2>
       </div>
 
-      <div class="outcomes">
+      <style>
+        @media (min-width: 720px) { .outcomes.outcomes--three { grid-template-columns: repeat(3, 1fr); } }
+      </style>
+      <div class="outcomes outcomes--three">
         <div class="outcome">
-          <h3>Your schedule fills itself.</h3>
-          <p>Word of mouth stops being the only growth lever. New patients are booking consistently every week from a system that runs whether you're thinking about it or not.</p>
+          <h3>You stop worrying about next month.</h3>
+          <p>Instead of wondering where your next client will come from, you open your calendar and see real people who already know what you offer. Referrals become a bonus, not the only plan.</p>
         </div>
         <div class="outcome">
-          <h3>You know exactly where every patient came from.</h3>
-          <p>No more guessing. No more "I think she came from Facebook&hellip; maybe?" The numbers are visible: this many dollars in, this many appointments out, this much revenue generated.</p>
+          <h3>Marketing stops living in your head.</h3>
+          <p>You're not piecing together ads, follow-ups and booking tools at night anymore. You check in with me once a week, and the rest keeps running while you focus on your clients.</p>
         </div>
         <div class="outcome">
-          <h3>Your leads actually show up.</h3>
-          <p>They've been nurtured before they book. They know who you are, what to expect, and why your practice is the right fit. The lead arrives warm and confirmed.</p>
-        </div>
-        <div class="outcome">
-          <h3>Your ad spend gets proven.</h3>
-          <p>Every dollar tracks to a booked consult on your calendar. If something stops working, we see it that week and fix it. The three-months-too-late discovery doesn't happen.</p>
-        </div>
-        <div class="outcome">
-          <h3>You get your job back.</h3>
-          <p>Treating patients. Leading your team. Growing your practice. The Facebook Ads Manager tab stays closed at 10pm.</p>
+          <h3>You get your business back.</h3>
+          <p>You spend your time doing the work you're great at and growing the business you built. The Facebook Ads Manager tab stays closed at 10pm.</p>
         </div>
       </div>
 
-      <div class="cta-wrap"><a class="btn btn-primary btn-lg" data-cta="calendly" target="_blank" rel="noopener">Apply for a Strategy Call &rarr;</a></div>
+      <div class="cta-wrap"><a class="btn btn-primary btn-lg" data-cta="calendly" target="_blank" rel="noopener">Apply for a Free Strategy Call &rarr;</a>
+        <span style="display:flex; justify-content:center; align-items:center; gap:10px; margin-top:var(--space-4); font-size:var(--fs-small); color:rgb(253 252 250 / 0.75);"><span role="img" aria-label="5 out of 5 stars" style="color:var(--brand-primary); letter-spacing:2px; font-size:16px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Trusted by founders like you</span></span>
+      </div>
     </div>
   </section>
 
@@ -2048,8 +2016,8 @@
     <div class="container">
       <div class="section-head section-head--center">
         <span class="eyebrow">Side by Side</span>
-        <h2>Why work with us: 7 differences that decide it.</h2>
-        <p>The way the Med Spa Growth System runs vs. the two ways it usually gets done.</p>
+        <h2>The usual way vs. The Booked Solid System.</h2>
+        <p>What changes when every piece of your marketing is built to work together.</p>
       </div>
 
       <div class="compare-3-wrap">
@@ -2057,60 +2025,44 @@
           <thead>
             <tr>
               <th scope="col"></th>
-              <th scope="col" class="ours">MG Digital Studio</th>
-              <th scope="col">Vs. Other Agencies</th>
-              <th scope="col">Vs. DIY</th>
+              <th scope="col">The usual way</th>
+              <th scope="col" class="ours">The Booked Solid System</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row">What gets measured</th>
-              <td class="yes">&#10003; Booked consults per campaign</td>
-              <td class="no">&#10007; Impressions, reach, engagement</td>
-              <td class="no">&#10007; Whatever Meta's dashboard shows you</td>
+              <td class="no">&#10007; Clicks, likes and reach</td>
+              <td class="yes">&#10003; Booked calls on your calendar</td>
             </tr>
             <tr>
-              <th scope="row">What's built for you</th>
-              <td class="yes">&#10003; Ads, landing pages, nurture, no-show prevention, reporting</td>
-              <td class="no">&#10007; Usually just the ad management</td>
-              <td class="no">&#10007; Whatever you've had time to build</td>
+              <th scope="row">What's built</th>
+              <td class="no">&#10007; Ads on their own, with the rest left to you</td>
+              <td class="yes">&#10003; Landing page, ads, creative and booking automation, all connected</td>
             </tr>
             <tr>
-              <th scope="row">Who builds it</th>
-              <td class="yes">&#10003; One strategist, end to end</td>
-              <td class="no">&#10007; Multiple vendors, handed off</td>
-              <td class="no">&#10007; You, at 9pm</td>
+              <th scope="row">Who you work with</th>
+              <td class="no">&#10007; A handful of people or tools you manage yourself</td>
+              <td class="yes">&#10003; Me, directly, from start to finish</td>
             </tr>
             <tr>
-              <th scope="row">Your time required</th>
-              <td class="yes">&#10003; One onboarding questionnaire</td>
-              <td class="no">&#10007; Weekly content asks, photo requests, "we need a Reel"</td>
-              <td class="no">&#10007; Every night, after the kids are asleep</td>
+              <th scope="row">Your time</th>
+              <td class="no">&#10007; Late nights piecing it all together</td>
+              <td class="yes">&#10003; A weekly check-in, and the rest is handled</td>
             </tr>
             <tr>
-              <th scope="row">What you're locked into</th>
-              <td class="yes">&#10003; Month-to-month after a 90-day initial</td>
-              <td class="no">&#10007; 6- or 12-month retainers</td>
-              <td class="no">&#10007; Nothing (which is why you'll quit)</td>
-            </tr>
-            <tr>
-              <th scope="row">Pace of decisions</th>
-              <td class="yes">&#10003; Days</td>
-              <td class="no">&#10007; Weeks of "let me check with the team"</td>
-              <td class="no">&#10007; Whenever you find time</td>
-            </tr>
-            <tr>
-              <th scope="row">Who you actually talk to</th>
-              <td class="yes">&#10003; The strategist who built your campaigns</td>
-              <td class="no">&#10007; An account manager</td>
-              <td class="no">&#10007; Internet strangers</td>
+              <th scope="row">How fast things change</th>
+              <td class="no">&#10007; Whenever someone gets to it</td>
+              <td class="yes">&#10003; Every week, based on what the data shows</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <p style="text-align:center; margin-top:var(--space-6); color:var(--text-muted);">The strategy call is where you find out which row makes the biggest difference for your specific practice.</p>
-      <p style="text-align:center; margin-top:var(--space-5);"><a class="btn btn-primary" data-cta="calendly" target="_blank" rel="noopener">Apply for a Strategy Call &rarr;</a></p>
+      <p style="text-align:center; margin-top:var(--space-6); color:var(--text-muted);">On your free strategy call, we'll figure out which of these would make the biggest difference for your business.</p>
+      <p style="text-align:center; margin-top:var(--space-5);"><a class="btn btn-primary" data-cta="calendly" target="_blank" rel="noopener">Apply for a Free Strategy Call &rarr;</a>
+        <span style="display:flex; justify-content:center; align-items:center; gap:10px; margin-top:var(--space-3); font-size:var(--fs-small); color:var(--text-muted);"><span role="img" aria-label="5 out of 5 stars" style="color:var(--brand-primary); letter-spacing:2px; font-size:16px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Trusted by founders like you</span></span>
+      </p>
     </div>
   </section>
 
@@ -2126,48 +2078,31 @@
 
       <div class="fit-list">
         <article class="fit-item">
-          <h3>You've tried Meta ads before. The booked consults never followed.</h3>
-          <p>You've spent the money. You've watched the reports. Traffic graphs up. Click-through-rate up. But the booked consults didn't follow.</p>
-          <p>You've tried again. Different creative. Different angle. Maybe better-looking ads. The number on the calendar still didn't change.</p>
-          <p>You're at the point where you assume Meta ads just don't work for your practice. The truth is closer to this: the way Meta ads are usually built doesn't work for med spas. And the way they're usually built is the only way you've seen them built.</p>
-          <p>The Med Spa Growth System exists because the pattern is structural, not random. And the structure can be fixed.</p>
+          <h3>Your business already works, but your calendar doesn't feel predictable.</h3>
+          <p>People love what you do, and most of your clients come from referrals or word of mouth. You're ready for a steady way to bring in new clients that doesn't depend on who happened to mention you this month.</p>
         </article>
         <article class="fit-item">
-          <h3>You're profitable, but you're not booked solid.</h3>
-          <p>Year five should feel like coasting. Instead, every Monday you open your booking software and the second wave of stress hits when Thursday afternoon has three open slots.</p>
-          <p>You've done the discount cycle. You've trained your best clients to wait for deals. You know it's bad, and you do it anyway when you're panicking.</p>
-          <p>You're not looking for another flash promo. You're looking for a system that fills the calendar without you running a sale every six weeks.</p>
+          <h3>You're ready to invest in ads, and you want them to actually pay off.</h3>
+          <p>You're already spending on ads, or you're ready to invest at least $1,000 a month in ad spend, and you want every dollar tied to real calls on your calendar instead of clicks and likes.</p>
         </article>
         <article class="fit-item">
-          <h3>You're spending $2K&ndash;$5K a month on ads (or paying someone else to) and can't tell what's working.</h3>
-          <p>The money is going out. The reports look fine. The booked consults don't trace back to specific ads, audiences, or creatives, so you can't tell which dollars to double down on and which to cut.</p>
-          <p>The Med Spa Growth System ties every dollar back to a booked appointment on your calendar.</p>
-        </article>
-        <article class="fit-item">
-          <h3>You're a clinician, not a marketer. And you'd like to stay that way.</h3>
-          <p>You didn't open a med spa to become the marketing department.</p>
-          <p>You'd rather be injecting, training your team, perfecting your technique. After the onboarding questionnaire, you're out of the production loop on creative, copy, tracking, and reporting.</p>
-          <p>Your evenings come back.</p>
-        </article>
-        <article class="fit-item">
-          <h3>You're the expert on treatments. You want someone who's the expert on the funnel.</h3>
-          <p>The Meta ad is just the first 5% of the journey. The landing page, the booking flow, the form qualifying questions, the attribution from form-fill to consult-booked to show-up. That's the other 95%, and it's where most med spa ad spend gets wasted.</p>
-          <p>You want a specialist who's spent 7+ years building exactly that. Who reads the analytics every week, knows what to test, knows what to cut, and knows how every piece of the system connects to the next.</p>
-          <p>You bring the clinical expertise. The funnel is on us.</p>
+          <h3>You want marketing off your plate.</h3>
+          <p>You'd rather spend your time serving clients and growing your business than learning ad platforms. You're happy to check in once a week and let me handle the rest.</p>
         </article>
       </div>
 
       <div class="not-for-you">
-        <h3>This is not for you if:</h3>
+        <h3>This isn't the right fit if:</h3>
         <ul>
-          <li>You're brand new. No existing client base, no recurring revenue yet, nothing live on Meta. The Med Spa Growth System optimizes against existing signal. You'd be better served by a launch consultant first.</li>
-          <li>You want to learn Meta ads yourself and run them in-house. The whole offer is built around removing you from the production loop.</li>
-          <li>Your practice is outside aesthetics: dental, chiropractic, general wellness, medspa-adjacent. We work with med spas only and aren't the right specialist for any other vertical.</li>
-          <li>You're looking for a "personal brand" or influencer build on TikTok. That's a different strategist for a different goal.</li>
+          <li>You're just starting out and don't have a proven offer or paying clients yet.</li>
+          <li>You want to learn to run ads yourself and keep it in-house.</li>
+          <li>You're looking to grow a personal brand or social following rather than book calls.</li>
         </ul>
       </div>
 
-      <p style="text-align:center; margin-top:var(--space-7);"><a class="btn btn-primary" data-cta="calendly" target="_blank" rel="noopener">Apply for a Strategy Call &rarr;</a></p>
+      <p style="text-align:center; margin-top:var(--space-7);"><a class="btn btn-primary" data-cta="calendly" target="_blank" rel="noopener">Apply for a Free Strategy Call &rarr;</a>
+        <span style="display:flex; justify-content:center; align-items:center; gap:10px; margin-top:var(--space-3); font-size:var(--fs-small); color:var(--text-muted);"><span role="img" aria-label="5 out of 5 stars" style="color:var(--brand-primary); letter-spacing:2px; font-size:16px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Trusted by founders like you</span></span>
+      </p>
     </div>
   </section>
 
@@ -2177,20 +2112,29 @@
   <section class="section capacity">
     <div class="container">
       <div class="section-head section-head--center">
-        <span class="eyebrow">Calendar Cap</span>
-        <h2>We only take 2 new med spa clients each month.</h2>
-        <p>That's not a marketing tactic. It's a delivery math constraint.</p>
+        <span class="eyebrow">Limited Spots</span>
+        <h2>I only take on 2 new clients each month.</h2>
+        <p>That's not a sales tactic. It's just how I make sure the work is done right.</p>
       </div>
 
-      <p>Each Med Spa Growth System engagement gets weekly creative production, weekly campaign optimization, weekly calendar reconciliation, and a monthly strategy review. All done by the same strategist who built the campaigns from day one. Done at that depth, it doesn't scale to 10 simultaneous clients per cohort without someone losing.</p>
+      <style>
+        .capacity .container { max-width: 64rem; }
+        .capacity__body { display: grid; gap: var(--space-7); align-items: center; margin-top: var(--space-7); }
+        @media (min-width: 820px) { .capacity__body { grid-template-columns: 0.9fr 1.1fr; } }
+        .capacity__photo { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-2); aspect-ratio: 4/5; max-width: 420px; margin-inline: auto; width: 100%; }
+        .capacity__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; }
+      </style>
+      <div class="capacity__body">
+        <div class="capacity__photo"><img src="assets/images/paper-ledge.jpg" alt="" loading="lazy" style="object-position: 70% center;" /></div>
+        <div class="capacity__text">
+          <p>Every client works with me directly, from the first build to the weekly check-ins. I'm the one looking at your numbers, updating your creative and making the calls on what to change, so I keep my client list small on purpose.</p>
+          <p>Once 2 new clients start in a month, I close applications until the next month opens. If you want to find out whether The Booked Solid System is right for your business, the free strategy call is the best place to start.</p>
+        </div>
+      </div>
 
-      <p>That's why most paid Meta ads setups feel templated. The strategist running your campaigns is also running 30 other practices' campaigns. The Med Spa Growth System can only take 2 new clients each month because the work each client gets is the work each client needs.</p>
-
-      <p>So the math is simple. Each month, 2 strategy calls turn into Med Spa Growth System engagements. When those 2 sign, the application window closes until the next month opens.</p>
-
-      <p>If your med spa is at $1M+ in revenue and you want to know whether Meta ads can actually produce booked consults for your specific practice, the strategy call is the fastest way to find out.</p>
-
-      <p style="text-align:center; margin-top:var(--space-7);"><a class="btn btn-primary btn-lg" data-cta="calendly" target="_blank" rel="noopener">Apply for a Strategy Call &rarr;</a></p>
+      <p style="text-align:center; margin-top:var(--space-7);"><a class="btn btn-primary btn-lg" data-cta="calendly" target="_blank" rel="noopener">Apply for a Free Strategy Call &rarr;</a>
+        <span style="display:flex; justify-content:center; align-items:center; gap:10px; margin-top:var(--space-3); font-size:var(--fs-small); color:var(--text-muted);"><span role="img" aria-label="5 out of 5 stars" style="color:var(--brand-primary); letter-spacing:2px; font-size:16px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Trusted by founders like you</span></span>
+      </p>
     </div>
   </section>
 
@@ -2201,54 +2145,60 @@
     <div class="container container--narrow">
       <div class="section-head section-head--center">
         <span class="eyebrow">FAQ</span>
-        <h2>9 questions every med spa owner asks before applying.</h2>
+        <h2>The questions owners ask before they apply.</h2>
       </div>
 
       <div class="faq">
         <span class="faq__group-label">Before You Decide</span>
 
         <details>
-          <summary>Do you actually work with med spas only, or is aesthetics one of several verticals?</summary>
-          <p>Med spas only. Every campaign, every dashboard, every reporting layer is built around the premium aesthetic patient. We've turned down dentists, chiropractors, and general wellness clinics to stay focused. The discipline shows up everywhere from how creative gets angled to how cost per booked consult gets modeled against your specific account.</p>
+          <summary>Will this work for my type of business?</summary>
+          <p>That's exactly what I look at when your application comes in. If I don't think The Booked Solid System is the right fit for your business, I'll tell you before we ever get on a call, so you never waste your time.</p>
         </details>
         <details>
-          <summary>How do you handle Meta's restrictions on before-and-after photos and the Health &amp; Wellness category?</summary>
-          <p>We know how to showcase before-and-afters within Meta's Health &amp; Wellness compliance rules, so they actually run instead of getting flagged. Creative also pulls in treatment-room footage, provider voice, testimonial text, and educational hooks. Special Ad Category gets applied where required, and everything goes through a compliance review before launch. Nothing gets surprise-rejected.</p>
+          <summary>I've tried ads before and wasted money. Why would this be different?</summary>
+          <p>I hear this all the time, and it's usually because the ad was doing all the work alone, with no page, follow-up or booking process behind it to turn a click into a call. Luz was in the same spot after spending $6,000 with nothing booked. Once every piece was built to work together, she booked her first consult within a week and was paying under $6 a lead instead of $30.</p>
         </details>
         <details>
-          <summary>I've spent money on Meta ads before and the booked consults never came. Why will this be different?</summary>
-          <p>The system is built differently. Most med spa Meta accounts run on the same template every vertical uses, with no funnel underneath, no nurture wired in, and no reporting that ties spend to booked consults. The Med Spa Growth System builds the ads, the landing pages, the nurture, and the reporting together, around one specific buyer your practice actually wants more of. The fix is structural, and the structure is what most med spa accounts have never had.</p>
+          <summary>Do I need a big ad budget?</summary>
+          <p>No. You can start with as little as $1,000 a month in ad spend. What matters more than budget is having every dollar point toward the right people and a clear way for them to book.</p>
         </details>
         <details>
           <summary>How long before I see results?</summary>
-          <p>First 30 days are about getting the system live and reading the early data. Weeks 4 to 8 are where the winning creative and audiences start surfacing. By day 90 the account is tuned, cost per booked consult is stabilizing, and you have a 90-day case study in your own dashboard. If signals are off at day 60, we tell you and we fix it. You don't discover problems in month four.</p>
+          <p>Your ads go live in about two to three weeks, and you'll see leads coming in from there. The first month is about learning what works, and months two and three are about doing more of it. On your call, I'll give you an honest picture for your business, not a sales pitch.</p>
         </details>
         <details>
-          <summary>How do you keep the calendar from filling with $99 Botox hunters and tire-kickers?</summary>
-          <p>Offer construction. We lead with consultation value, treatment plans, or package credit instead of dollar-off promos, and we gate the form with two or three qualifying questions on budget and goals. Fewer leads come through, but a much higher percentage of the ones who do book actually show up and pay full price.</p>
+          <summary>What if I get leads, but they're the wrong people?</summary>
+          <p>That's the problem this is built to fix. Your ads speak directly to the clients you want, and your form asks qualifying questions before anyone can book. You might see fewer leads, but far more of them are people you actually want on your calendar.</p>
         </details>
 
-        <span class="faq__group-label">How the Engagement Actually Runs</span>
+        <span class="faq__group-label">How It Works</span>
 
         <details>
-          <summary>How do you track whether a lead actually books and shows up, instead of just filling out a form?</summary>
-          <p>Every lead gets tagged at intake, passed into your booking software through UTMs, and reconciled weekly against your actual calendar. The number you see in the weekly report is booked consults per campaign, full stop. Impressions, form fills, and Meta's engagement metrics don't enter the conversation.</p>
+          <summary>I don't have time for another marketing project. How much of my time does this take?</summary>
+          <p>Very little, and that's the point. After a kickoff call and one questionnaire, you approve things before they go live and check in with me once a week. Everything else is on me.</p>
         </details>
         <details>
-          <summary>I'm a clinician, not a marketer. How much Meta ads knowledge do I need to bring to this?</summary>
-          <p>None. After the onboarding questionnaire, you're out of the production loop. Creative, copy, landing pages, attribution, reporting, lead nurture, and no-show prevention are all handled. You review the campaigns before they go live and you read the weekly report. That's the scope of your time in this.</p>
+          <summary>Why work with one person instead of a bigger agency?</summary>
+          <p>Because you'll never get handed off. I build your system, run your ads and look at your numbers myself, so the person you talk to every week is the person doing the work. That's also why I only take on 2 new clients a month.</p>
         </details>
         <details>
-          <summary>Who owns my ad account, my pixel, and my lead data if we stop working together?</summary>
-          <p>You do. Always. Meta Business Manager, ad account, pixel, lead data, and creative library are all under your business, on your card, in your name. We're added as admin and removable in one click. Nothing gets locked up if we part ways.</p>
+          <summary>What if it doesn't work?</summary>
+          <p>That's a fair worry, especially if you've been burned before. I'll keep working with you until we get it right. Every week I'm looking at what's working and what isn't, and if something's off, you'll hear it from me first, along with what I'm changing.</p>
         </details>
         <details>
-          <summary>What's the contract and how do I exit if it isn't working?</summary>
-          <p>90-day initial period, then month-to-month with 30 days' notice. The 90 days exist because that's how long it takes to test creative, stabilize cost per booked consult, and produce a fair number. After that there's no annual lock-in, ever. The engagement fee gets walked through on the strategy call against your specific account.</p>
+          <summary>Who owns my ad account and my leads?</summary>
+          <p>You do. Your ad account and every lead stay in your name, and I'm added as an admin you can remove anytime. I host your landing page while we work together, so there's nothing technical for you to manage.</p>
+        </details>
+        <details>
+          <summary>What does it cost, and is there a contract?</summary>
+          <p>Pricing and terms depend on your business and goals, so we'll walk through both together on your free strategy call. You'll know exactly what you're getting before you decide anything.</p>
         </details>
       </div>
 
-      <p style="text-align:center; margin-top:var(--space-7);"><a class="btn btn-primary" data-cta="calendly" target="_blank" rel="noopener">Apply for a Strategy Call &rarr;</a></p>
+      <p style="text-align:center; margin-top:var(--space-7);"><a class="btn btn-primary" data-cta="calendly" target="_blank" rel="noopener">Apply for a Free Strategy Call &rarr;</a>
+        <span style="display:flex; justify-content:center; align-items:center; gap:10px; margin-top:var(--space-3); font-size:var(--fs-small); color:var(--text-muted);"><span role="img" aria-label="5 out of 5 stars" style="color:var(--brand-primary); letter-spacing:2px; font-size:16px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Trusted by founders like you</span></span>
+      </p>
     </div>
   </section>
 
@@ -2258,34 +2208,31 @@
   <section class="section final-cta" id="book">
     <div class="container container--narrow">
       <span class="eyebrow" style="color:var(--brand-primary);">Picture This</span>
-      <h2>Monday morning, three months from now.</h2>
+      <h2>90 days from now, one of two things is true.</h2>
 
       <div class="scene">
-        <p>You open your booking software.</p>
-        <p>Next week is filling itself. Tuesday is full. Wednesday is full. Thursday afternoon, the slot that used to make your stomach drop at 1pm, has a waitlist.</p>
-        <p>You haven't run a discount in eight weeks. The last marketing decision you made took fifteen minutes on a Friday afternoon. You spent your evening with your kids.</p>
-        <p>You're booked solid every week. The calendar runs itself, and you haven't opened Ads Manager in two months.</p>
+        <p>You open your calendar on a Monday morning and see calls booked with people who found you through your ads, already know what you offer and are ready to talk. You know which ads brought them in and what each one cost. The biggest marketing decision you made all week happened on a quick check-in with me, and the rest of your time went to the work you love.</p>
       </div>
 
-      <p class="final-cta__sub">That's what the Med Spa Growth System produces when it runs from the strategy call &rarr; 90-day roadmap &rarr; execution. The first 40 minutes of that path is the call you're about to apply for.</p>
-
-      <h3 style="font-family:var(--font-heading); font-weight:300; font-size:1.5rem; color:var(--text-inverse); margin-top:var(--space-7);">Skepticism is fair. You've earned it.</h3>
+      <h3 style="font-family:var(--font-heading); font-weight:300; font-size:1.5rem; color:var(--text-inverse); margin-top:var(--space-7);">Or nothing changes.</h3>
 
       <div class="scene">
-        <p>You've probably been here before. Read a marketing page. Thought "this sounds good but so did the last one."</p>
-        <p>The strategy call is 30 minutes. Free. We show you exactly what we'd do for your practice, how we'd track everything, and how the math works against your specific account.</p>
-        <p>If it makes sense, we talk next steps on the call. If it doesn't, you've spent 30 minutes and know exactly what your funnel needs.</p>
-        <p>Keep doing what you've been doing and you already know what happens. Same gaps in the schedule. Same leads that don't convert. Same guessing about what's working. Another quarter passes and nothing moves.</p>
-        <p style="color:var(--text-inverse); font-family:var(--font-heading); font-style:italic; font-size:1.25rem;">You built your practice to grow. Let's make it happen.</p>
+        <p>Another quarter goes by, and you're still waiting on referrals, still boosting posts and hoping, and still not sure what's working. That's three more months of the right clients finding someone else first, and three more months of carrying marketing on your own.</p>
       </div>
 
-      <p><a class="btn btn-primary btn-lg" data-cta="calendly" target="_blank" rel="noopener">Apply for a Strategy Call &rarr;</a></p>
+      <p class="final-cta__sub">The difference between those two versions of your next 90 days starts with one 30-minute call. If it's a fit, we'll map out your plan together. If it's not, you'll still leave knowing exactly what your marketing needs.</p>
 
-      <p class="final-cta__fineprint">Built for single-location med spas doing $500K&ndash;$2M. Med spas only.</p>
+      <p style="color:var(--text-inverse); font-family:var(--font-heading); font-style:italic; font-size:1.25rem;">You built your business to grow. Let's make it happen.</p>
+
+      <p><a class="btn btn-primary btn-lg" data-cta="calendly" target="_blank" rel="noopener">Apply for a Free Strategy Call &rarr;</a>
+        <span style="display:flex; justify-content:center; align-items:center; gap:10px; margin-top:var(--space-4); font-size:var(--fs-small); color:rgb(253 252 250 / 0.75);"><span role="img" aria-label="5 out of 5 stars" style="color:var(--brand-primary); letter-spacing:2px; font-size:16px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>Trusted by founders like you</span></span>
+      </p>
+
+      <p class="final-cta__fineprint">For service businesses ready to invest at least $1,000 a month in ads. I take on 2 new clients each month.</p>
 
       <div class="ps-block">
-        <p><strong>P.S.</strong> Worst case, you walk away from the call with a clear answer to the question you've been sitting with for months: <em>is my ad spend actually producing booked consults, and if not, what's the structural fix?</em> Best case, you have a strategist ready to build the Med Spa Growth System with you.</p>
-        <span class="signature">Mariana</span>
+        <p><strong>P.S.</strong> Worst case, you leave our call with a clear answer to the question you've been sitting with for months: <em>why isn't my marketing bringing in the right clients, and what would actually fix it?</em> Best case, we start building your Booked Solid System together.</p>
+        <span style="display:inline-flex; align-items:center; gap:12px; margin-top:var(--space-4);"><img src="assets/images/mariana-headshot-avatar.jpg" alt="" width="52" height="52" style="width:52px; height:52px; border-radius:50%; object-fit:cover; border:2px solid var(--brand-primary);" loading="lazy" /><span class="signature" style="margin:0;">Mariana</span></span>
       </div>
     </div>
   </section>
@@ -2295,12 +2242,101 @@
   <!-- ============================================================ -->
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; 2026 MG Digital Studio. Meta ads for single-location med spas.</p>
+      <p>&copy; 2026 MG Digital Studio. Done-for-you Facebook ads and lead generation, booked straight onto your calendar.</p>
     </div>
   </footer>
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/init.js"></script>
+
+  <script>
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+
+    function maskify(el) {
+      if (el.hasAttribute('data-rv-mask')) return;
+      var inner = document.createElement('span');
+      inner.className = 'rv-inner';
+      while (el.firstChild) inner.appendChild(el.firstChild);
+      el.appendChild(inner);
+      el.setAttribute('data-rv-mask', '');
+    }
+
+    // Headlines: mask reveal
+    document.querySelectorAll('main h2, section h2, .hero h1, .founder-intro__name').forEach(function (el) {
+      if (el.closest('.trust-marquee')) return;
+      maskify(el);
+    });
+
+    // Fade-up items
+    var fadeSel = [
+      '.hero__eyebrow', '.hero__sub', '.hero .btn', '.hero__rating',
+      '.eyebrow', '.section-head p', '.lead-panel__intro-eyebrow', '.lead-panel__rhetorical', '.lead-panel__pivot', '.lead-panel__intro-heading',
+      '.lead-panel-dark h3:not([data-word-highlight])', '.lead-panel-dark p', '.differentiator-list li',
+      '.founder-intro__photo', '.founder-intro__mission', '.founder-intro__story > *',
+      '.case-study__intro', '.case-study table', '.case-study blockquote', '.case-study figure',
+      '.component__inner', '.engagement-month', '.process__step', '.process__total',
+      '.outcome', '.fit-item', '.not-for-you', '.capacity p', '.faq details', '.faq__group-label',
+      '.compare-3 tbody tr', '.capacity__photo', '.final-cta .scene p', '.final-cta h3', '.final-cta__sub', '.final-cta__fineprint', '.ps-block',
+      '.pain-quote', 'section p > .btn'
+    ].join(',');
+    var items = Array.prototype.slice.call(document.querySelectorAll(fadeSel));
+    items = items.filter(function (el) { return !el.closest('.trust-marquee') && !el.hasAttribute('data-rv-mask'); });
+    items.forEach(function (el) {
+      var target = (el.matches('.btn') && el.parentElement.tagName === 'P') ? el.parentElement : el;
+      target.setAttribute('data-rv', '');
+    });
+
+    // Stagger siblings that share a parent
+    var groups = new Map();
+    document.querySelectorAll('[data-rv], [data-rv-mask]').forEach(function (el) {
+      var p = el.parentElement;
+      if (!groups.has(p)) groups.set(p, []);
+      groups.get(p).push(el);
+    });
+    groups.forEach(function (list) {
+      list.forEach(function (el, i) { el.style.setProperty('--rv-delay', Math.min(i, 6) * 110 + 'ms'); });
+    });
+
+    document.documentElement.classList.add('motion-on');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    document.querySelectorAll('[data-rv], [data-rv-mask], .growth-line').forEach(function (el) { io.observe(el); });
+
+    // Word highlight: words light up as the reader scrolls past
+    document.querySelectorAll('[data-word-highlight]').forEach(function (el) {
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (n) {
+        var frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          var sp = document.createElement('span'); sp.className = 'wh'; sp.textContent = part; frag.appendChild(sp);
+        });
+        n.parentNode.replaceChild(frag, n);
+      });
+      var words = el.querySelectorAll('.wh');
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var r = el.getBoundingClientRect(), vh = window.innerHeight;
+        var start = vh * 0.85, end = vh * 0.35;
+        var progress = (start - r.top) / ((start - end) + r.height * 0.6);
+        progress = Math.max(0, Math.min(1, progress));
+        var lit = Math.round(progress * words.length);
+        for (var i = 0; i < words.length; i++) words[i].classList.toggle('on', i < lit);
+      }
+      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    });
+  })();
+  </script>
 
 </body>
 </html>
