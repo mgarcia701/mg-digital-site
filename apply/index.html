@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply for a Free Strategy Call · MG Digital Studio</title>
+  <meta name="description" content="Apply for a free 30-minute strategy call with Mariana. It takes about 2 minutes." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <style>
+    body { background: var(--bg-surface); }
+    .apply { padding-block: var(--space-8) var(--space-9); }
+    .apply__wrap { max-width: 680px; margin-inline: auto; }
+    .apply__head { text-align: center; margin-bottom: var(--space-7); }
+    .apply__eyebrow { font-family: var(--font-mono); font-size: var(--fs-eyebrow); letter-spacing: var(--tracking-widest); text-transform: uppercase; color: var(--brand-primary); display: inline-block; margin-bottom: var(--space-4); }
+    .apply__head h1 { font-size: clamp(2rem, 4.5vw, 2.75rem); margin-bottom: var(--space-4); }
+    .apply__head h1 em { color: var(--brand-primary); font-weight: 300; }
+    .apply__lede { color: var(--text-muted); font-size: 1.0625rem; max-width: 34rem; margin-inline: auto; }
+    .apply__me { display: inline-flex; align-items: center; gap: 12px; margin-top: var(--space-5); font-size: var(--fs-small); color: var(--text-muted); }
+    .apply__me img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 3px var(--brand-primary); }
+
+    .card-form { background: var(--bg-base); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); padding: clamp(var(--space-6), 5vw, var(--space-8)); }
+    .progress { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-6); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+    .progress__bar { flex: 1; height: 3px; background: var(--border-subtle); border-radius: 99px; overflow: hidden; }
+    .progress__fill { height: 100%; width: 50%; background: var(--brand-primary); transition: width 400ms ease; }
+    .step h2 { font-size: 1.5rem; margin-bottom: var(--space-5); }
+    .grid { display: grid; gap: var(--space-5); }
+    @media (min-width: 640px) { .grid--2 { grid-template-columns: 1fr 1fr; } }
+    .field { margin: 0; border: 0; padding: 0; min-width: 0; }
+    .field + .field { margin-top: var(--space-6); }
+    .grid .field + .field { margin-top: 0; }
+    .req { color: var(--brand-primary); }
+    .hint { display: block; font-size: var(--fs-small); color: var(--text-muted); font-weight: 400; margin-top: 2px; }
+    .choices { display: grid; gap: var(--space-2); }
+    @media (min-width: 640px) { .choices--2 { grid-template-columns: 1fr 1fr; } }
+    .choice { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-base); cursor: pointer; font-size: 0.975rem; transition: border-color 150ms, background 150ms; }
+    .choice:hover { border-color: var(--brand-primary); }
+    .choice input { accent-color: var(--brand-primary); width: 18px; height: 18px; flex: none; margin: 0; }
+    .choice:has(input:checked) { border-color: var(--brand-primary); background: rgb(224 139 76 / 0.08); }
+    .price-note { background: var(--bg-surface); border-radius: var(--radius-md); padding: var(--space-4); font-size: 0.975rem; margin-bottom: var(--space-3); }
+    .actions { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); margin-top: var(--space-7); flex-wrap: wrap; }
+    .actions .btn { flex: none; }
+    .link-back { background: none; border: 0; color: var(--text-muted); font: inherit; cursor: pointer; text-decoration: underline; padding: 0; }
+    .form-error { color: #b4442b; font-size: var(--fs-small); margin-top: var(--space-4); }
+    .privacy { font-size: var(--fs-small); color: var(--text-muted); text-align: center; margin-top: var(--space-5); }
+    .result { text-align: center; }
+    .result h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); margin-bottom: var(--space-4); }
+    .result p { color: var(--text-muted); max-width: 32rem; margin-inline: auto; }
+    .calendly-inline-widget { min-width: 300px; height: 720px; margin-top: var(--space-5); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header class="site-nav">
+    <div class="container site-nav__inner">
+      <a class="site-nav__brand" href="/">MG Digital<span style="color:var(--brand-primary);">.</span></a>
+    </div>
+  </header>
+
+  <main class="apply">
+    <div class="container apply__wrap">
+
+      <div class="apply__head" data-view="intro">
+        <span class="apply__eyebrow">Free Strategy Call</span>
+        <h1>Let's see if we're a <em>good fit</em>.</h1>
+        <p class="apply__lede">A few quick questions so I can prepare for our call and make sure it's worth your 30 minutes. It takes about 2 minutes.</p>
+        <span class="apply__me"><img src="/assets/images/mariana-headshot-avatar.jpg" alt="" />I read every application myself. Mariana</span>
+      </div>
+
+      <form class="card-form" data-form="apply" novalidate>
+        <div class="progress" aria-hidden="true"><span data-progress-label>Step 1 of 2</span><div class="progress__bar"><div class="progress__fill" data-progress></div></div></div>
+
+        <!-- STEP 1 -->
+        <section class="step" data-step="1">
+          <h2>About you and your business</h2>
+          <div class="grid grid--2">
+            <div class="field"><label class="form-label" for="f-first">First name <span class="req">*</span></label><input class="form-field" id="f-first" name="firstName" autocomplete="given-name" required /></div>
+            <div class="field"><label class="form-label" for="f-last">Last name <span class="req">*</span></label><input class="form-field" id="f-last" name="lastName" autocomplete="family-name" required /></div>
+            <div class="field"><label class="form-label" for="f-email">Email <span class="req">*</span></label><input class="form-field" id="f-email" name="email" type="email" autocomplete="email" required /></div>
+            <div class="field"><label class="form-label" for="f-phone">Phone <span class="hint" style="display:inline;">(optional)</span></label><input class="form-field" id="f-phone" name="phone" type="tel" autocomplete="tel" /></div>
+            <div class="field"><label class="form-label" for="f-biz">Business name <span class="req">*</span></label><input class="form-field" id="f-biz" name="business" autocomplete="organization" required /></div>
+            <div class="field"><label class="form-label" for="f-site">Website or Instagram <span class="req">*</span></label><input class="form-field" id="f-site" name="website" placeholder="yourbusiness.com or @handle" required /></div>
+          </div>
+          <div class="field" style="margin-top:var(--space-5);"><label class="form-label" for="f-type">What kind of business is it? <span class="req">*</span></label><input class="form-field" id="f-type" name="businessType" placeholder="e.g. med spa, dental office, kitchen remodeling, real estate" required /></div>
+
+          <fieldset class="field">
+            <legend class="form-label">Are you the owner, or the person who decides on marketing? <span class="req">*</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="decision" value="yes" required />Yes, I make the decision</label>
+              <label class="choice"><input type="radio" name="decision" value="shared" />I decide together with a partner</label>
+              <label class="choice"><input type="radio" name="decision" value="no" />No, someone else decides</label>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="step" data-step="2" hidden>
+          <h2>Your marketing right now</h2>
+
+          <fieldset class="field">
+            <legend class="form-label">About how much do you spend on ads each month right now? <span class="req">*</span></legend>
+            <div class="choices choices--2">
+              <label class="choice"><input type="radio" name="adSpend" value="none" required />Nothing right now</label>
+              <label class="choice"><input type="radio" name="adSpend" value="under-1k" />Under $1,000</label>
+              <label class="choice"><input type="radio" name="adSpend" value="1k-3k" />$1,000 to $3,000</label>
+              <label class="choice"><input type="radio" name="adSpend" value="3k-plus" />More than $3,000</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="form-label">Who runs your ads today? <span class="req">*</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="whoRunsAds" value="me" required />I do it myself</label>
+              <label class="choice"><input type="radio" name="whoRunsAds" value="agency" />An agency or freelancer</label>
+              <label class="choice"><input type="radio" name="whoRunsAds" value="nobody" />No one, we're not running ads</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="form-label">If your booked appointments doubled next month, could you take them on? <span class="req">*</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="capacity" value="yes" required />Yes, easily</label>
+              <label class="choice"><input type="radio" name="capacity" value="with-changes" />Yes, with a few changes</label>
+              <label class="choice"><input type="radio" name="capacity" value="no" />Not right now, we're already full</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="form-label" for="f-frustration">What's the most frustrating part of your marketing right now? <span class="req">*</span><span class="hint">A couple of sentences is perfect. It helps me prepare for our call.</span></label>
+            <textarea class="form-field" id="f-frustration" name="frustration" rows="4" required minlength="15"></textarea>
+          </div>
+
+          <fieldset class="field">
+            <legend class="form-label">Does this fit your budget right now? <span class="req">*</span></legend>
+            <p class="price-note" data-price-note>My done-for-you service starts at <strong data-price>$1,800 a month</strong>, plus your ad spend (at least $1,000 a month, paid directly to Meta).</p>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="budget" value="yes" required />Yes, that works</label>
+              <label class="choice"><input type="radio" name="budget" value="not-yet" />Not yet, but soon</label>
+              <label class="choice"><input type="radio" name="budget" value="no" />No, that's not in my budget</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend class="form-label">If we're a good fit, when would you want to start? <span class="req">*</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="timing" value="this-month" required />This month</label>
+              <label class="choice"><input type="radio" name="timing" value="1-3-months" />In the next 1 to 3 months</label>
+              <label class="choice"><input type="radio" name="timing" value="exploring" />I'm just exploring for now</label>
+            </div>
+          </fieldset>
+        </section>
+
+        <p class="form-error" data-error hidden>Please answer the questions marked with *.</p>
+
+        <div class="actions">
+          <button type="button" class="link-back" data-back hidden>&larr; Back</button>
+          <span></span>
+          <button type="button" class="btn btn-primary btn-lg" data-next>Next &rarr;</button>
+          <button type="submit" class="btn btn-primary btn-lg" data-submit hidden>Submit my application &rarr;</button>
+        </div>
+        <p class="privacy">Your answers stay private and are only used to prepare for our call.</p>
+      </form>
+
+      <!-- RESULT: GOOD FIT -->
+      <section class="card-form result" data-view="fit" hidden>
+        <span class="apply__eyebrow">You're all set</span>
+        <h2>Thanks, <span data-name>there</span>. Pick a time that works for you.</h2>
+        <p>Grab a 30-minute slot below. I'll look at your ads and website before we talk, so we can spend the call on what will move your calendar.</p>
+        <div class="calendly-inline-widget" data-calendly></div>
+      </section>
+
+      <!-- RESULT: NOT YET -->
+      <section class="card-form result" data-view="not-yet" hidden>
+        <span class="apply__eyebrow">Thank you for applying</span>
+        <h2>Thanks, <span data-name>there</span>. I don't think the timing is right just yet.</h2>
+        <p>From your answers, it sounds like this isn't the right moment for done-for-you ads. That's completely okay, and it's better to know now than after a call.</p>
+        <p style="margin-top:var(--space-4);">When your budget or timing changes, come back and apply again, and I'll be happy to take a look.</p>
+        <p style="margin-top:var(--space-6);"><a class="btn btn-secondary" href="/">Back to the homepage</a></p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 MG Digital Studio. Done-for-you Facebook ads and lead generation, booked straight onto your calendar.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/config.js"></script>
+  <script>
+  (function () {
+    var cfg = window.MG_CONFIG || {};
+    var form = document.querySelector("[data-form='apply']");
+    var steps = form.querySelectorAll("[data-step]");
+    var current = 1;
+    var $ = function (s) { return document.querySelector(s); };
+
+    function show(n) {
+      current = n;
+      steps.forEach(function (s) { s.hidden = s.getAttribute("data-step") !== String(n); });
+      $("[data-back]").hidden = n === 1;
+      $("[data-next]").hidden = n === 2;
+      $("[data-submit]").hidden = n !== 2;
+      $("[data-progress]").style.width = n === 1 ? "50%" : "100%";
+      $("[data-progress-label]").textContent = "Step " + n + " of 2";
+      $("[data-error]").hidden = true;
+      form.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function stepValid(n) {
+      var step = form.querySelector("[data-step='" + n + "']");
+      var fields = step.querySelectorAll("input, textarea");
+      for (var i = 0; i < fields.length; i++) {
+        if (!fields[i].checkValidity()) {
+          $("[data-error]").hidden = false;
+          fields[i].focus();
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function summary(d) {
+      return [
+        "Business: " + d.business + " (" + d.businessType + ")",
+        "Website: " + d.website,
+        d.phone ? "Phone: " + d.phone : "",
+        "Ad spend: " + d.adSpend + " · Runs ads: " + d.whoRunsAds,
+        "Decision maker: " + d.decision + " · Capacity: " + d.capacity,
+        "Budget: " + d.budget + " · Timing: " + d.timing,
+        "Frustration: " + d.frustration
+      ].filter(Boolean).join("\n").slice(0, 1500);
+    }
+
+    $("[data-next]").addEventListener("click", function () { if (stepValid(1)) show(2); });
+    $("[data-back]").addEventListener("click", function () { show(1); });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!stepValid(2)) return;
+
+      var data = {};
+      new FormData(form).forEach(function (v, k) { data[k] = String(v).trim(); });
+
+      var fit = data.budget === "yes" &&
+                (data.decision === "yes" || data.decision === "shared") &&
+                (data.timing === "this-month" || data.timing === "1-3-months");
+      data.result = fit ? "fit" : "not-yet";
+      data.submittedAt = new Date().toISOString();
+      data.page = location.href;
+
+      var endpoint = cfg.forms && cfg.forms.applicationSubmit;
+      if (endpoint) {
+        try {
+          fetch(endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+                            body: JSON.stringify(data), keepalive: true }).catch(function () {});
+        } catch (err) {}
+      }
+      if (typeof window.fbq === "function") { try { window.fbq("track", fit ? "SubmitApplication" : "Lead"); } catch (e2) {} }
+
+      document.querySelectorAll("[data-name]").forEach(function (el) { el.textContent = data.firstName || "there"; });
+      form.hidden = true;
+      $("[data-view='intro']").hidden = true;
+
+      if (fit) {
+        $("[data-view='fit']").hidden = false;
+        var base = (cfg.links && cfg.links.calendly) || "";
+        var url = base + (base.indexOf("?") > -1 ? "&" : "?") +
+          "hide_gdpr_banner=1&primary_color=e08b4c" +
+          "&name=" + encodeURIComponent((data.firstName + " " + data.lastName).trim()) +
+          "&email=" + encodeURIComponent(data.email) +
+          "&a1=" + encodeURIComponent(summary(data));
+        var holder = $("[data-calendly]");
+        holder.setAttribute("data-url", url);
+        var s = document.createElement("script");
+        s.src = "https://assets.calendly.com/assets/external/widget.js";
+        s.async = true;
+        document.body.appendChild(s);
+      } else {
+        $("[data-view='not-yet']").hidden = false;
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  })();
+  </script>
+</body>
+</html>
