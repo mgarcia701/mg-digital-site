@@ -32,6 +32,7 @@ window.MG_CONFIG = {
   forms: {
     quizSubmit: "",
     leadMagnetSubmit: "",
+    applicationSubmit: "https://script.google.com/macros/s/AKfycbzUPdHsL1VPBgMM6Ba_rV2SjBG-SBYXeS3VHy2Y5fezY_f2XC8heeSTqeoMy2EJOIjj/exec",
   },
 
   legal: {
