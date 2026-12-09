@@ -1322,23 +1322,10 @@
     /* ---------- Final CTA ---------- */
     .final-cta {
       background: #2c2c2c;
-      padding-bottom: calc(var(--space-8) + 200px);
       color: var(--text-inverse);
       text-align: center;
       position: relative;
       isolation: isolate;
-    }
-    .final-cta::after {
-      content: '';
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 260px;
-      background: url('assets/images/paper-horizon.jpg') center bottom / max(100%, 900px) auto no-repeat;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 65%);
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 65%);
-      opacity: 0.92;
-      pointer-events: none;
-      z-index: -1;
     }
     .final-cta::before {
       content: '';
