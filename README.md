@@ -1,4 +1,4 @@
-# MG Digital Studio — Sales Page
+# MG Digital Studio — marianagarcia.co
 
 Static sales page for [MG Digital Studio](https://mgdigitalstudio.com) — a Meta ads agency built for single-location med spas doing $500K–$2M in revenue.
 
