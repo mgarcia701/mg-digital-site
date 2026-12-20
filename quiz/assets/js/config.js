@@ -10,16 +10,8 @@ window.MG_CONFIG = {
     phone: "",
   },
 
-  /* Founding offer. Lower spotsLeft as clients sign. 0 = "founding spots are full". */
-  offer: {
-    regularPrice: 3000,
-    foundingPrice: 1500,
-    foundingSpots: 4,
-    spotsLeft: 4,
-    lockMonths: 12,
-  },
 
-  /* Lead grading gates (see quiz.js). Booked Solid = $1,500 fee + ad budget. */
+  /* Lead grading gates (see quiz.js). */
   qualify: {
     minBudget: "2-4k",   /* anything below "under-2k" passes */
   },
