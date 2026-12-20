@@ -33,6 +33,8 @@
     .site-nav__link { font-size: var(--fs-small); color: var(--text-primary); text-decoration: none; }
     .site-nav__link:hover { color: var(--brand-primary); }
     .site-nav__brand { white-space: nowrap; text-decoration: none; }
+    .site-nav .btn { padding: 10px 20px; font-size: var(--fs-small); }
+    .home-hero .btn, .home-cta .btn { padding: 14px 28px; font-size: 1rem; white-space: nowrap; }
 
     .home-hero { padding-block: var(--space-9) var(--space-9); }
     .home-hero__grid { display: grid; gap: var(--space-7); align-items: center; }
@@ -102,6 +104,7 @@
     @media (max-width: 720px) {
       .site-nav__link { display: none; }
       .site-nav .btn { padding: 10px 16px; font-size: 0.8125rem; }
+      .home-hero .btn, .home-cta .btn { padding: 13px 22px; font-size: 0.9375rem; }
       .home-hero { padding-block: var(--space-7); }
     }
   </style>
@@ -127,9 +130,9 @@
         <div>
           <span class="eyebrow">For local businesses that run on appointments</span>
           <h1>Bring the <em>right people</em> to your calendar.</h1>
-          <p class="home-hero__sub">If you're already paying for Meta ads and getting tire kickers, piles of DMs or no clear idea what's working, I build and run the system that turns that budget into booked calls with people who are ready to buy.</p>
+          <p class="home-hero__sub">If you're already paying for Meta ads and getting tire kickers, piles of DMs or no clear idea what's working, I run your ads and build the system around them, so that budget turns into booked calls with people who are ready to buy.</p>
           <div class="home-hero__ctas">
-            <a class="btn btn-primary btn-lg" href="/quiz">Take the free 3-minute assessment &rarr;</a>
+            <a class="btn btn-primary" href="/quiz">Take the free 3-minute assessment &rarr;</a>
             <a class="path-card__go" style="align-self:center;text-decoration:none;" href="/booked-solid">Or see the Booked Solid System &rarr;</a>
           </div>
         </div>
@@ -218,8 +221,8 @@
         <h2>Want to talk through your ads with me?</h2>
         <p>Apply for a free 30-minute strategy call. If we're a good fit, you'll get a written plan and proposal within 48 hours.</p>
         <div class="home-cta__row">
-          <a class="btn btn-primary btn-lg" href="/apply">Apply for a free strategy call &rarr;</a>
-          <a class="btn btn-secondary btn-lg" href="/quiz">Start with the assessment</a>
+          <a class="btn btn-primary" href="/apply">Apply for a free strategy call &rarr;</a>
+          <a class="btn btn-secondary" href="/quiz">Start with the assessment</a>
         </div>
       </div>
     </section>
