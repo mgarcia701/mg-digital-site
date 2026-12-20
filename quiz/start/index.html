@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Revenue Leak Assessment · Booked Solid</title>
+  <meta name="description" content="Find where good customers slip away between the ad and the appointment. About 3 minutes." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/quiz/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/quiz/assets/css/main.css" />
+  <link rel="stylesheet" href="/quiz/assets/css/final.css" />
+  <link rel="stylesheet" href="/quiz/assets/css/booked.css" />
+</head>
+<body class="page-quiz">
+
+  <header class="quiz-header">
+    <div class="container quiz-header__row">
+      <a class="quiz-header__brand" href="/quiz"><span data-text="business-name">Booked Solid</span></a>
+      <p class="quiz-header__title eyebrow">The Revenue Leak Assessment</p>
+    </div>
+  </header>
+
+  <main class="quiz-main">
+    <div class="container container--narrow">
+
+      <div class="quiz-meter" aria-label="Overall progress">
+        <span class="quiz-meter__fill" data-quiz-meter-fill></span>
+      </div>
+
+      <div class="quiz-progress">
+        <p class="quiz-stage-label" data-quiz-stage hidden></p>
+        <ol class="quiz-banner" data-quiz-banner aria-label="Quiz sections" hidden>
+          <li class="quiz-chip" data-chip="ads"><span class="quiz-chip__name">Ads</span><span class="quiz-chip__count" data-chip-count></span></li>
+          <li class="quiz-chip" data-chip="quality"><span class="quiz-chip__name">Landing Page</span><span class="quiz-chip__count" data-chip-count></span></li>
+          <li class="quiz-chip" data-chip="booking"><span class="quiz-chip__name">Speed to Lead</span><span class="quiz-chip__count" data-chip-count></span></li>
+          <li class="quiz-chip" data-chip="followup"><span class="quiz-chip__name">Follow-Up</span><span class="quiz-chip__count" data-chip-count></span></li>
+          <li class="quiz-chip" data-chip="visibility"><span class="quiz-chip__name">Numbers</span><span class="quiz-chip__count" data-chip-count></span></li>
+        </ol>
+      </div>
+
+      <form class="quiz" data-form="quiz-submit" method="post" novalidate>
+
+        <fieldset class="quiz-step is-active" data-step="0" data-step-kind="situational" data-stage-label="Getting started">
+          <legend class="visually-hidden">Getting started</legend>
+          <p class="quiz-intro">No right or wrong answers. Pick what's closest to true today, not where you want to be.</p>
+          <h2 class="quiz-step__question">Which of these sounds most like you right now?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="q0" value="inconsistent" /><span>Some months are great, some are scary, and I can't predict which</span></label>
+            <label class="quiz-option"><input type="radio" name="q0" value="leaky" /><span>We get leads, but most never turn into paying customers</span></label>
+            <label class="quiz-option"><input type="radio" name="q0" value="burned" /><span>I've spent money on marketing and couldn't tell what it brought in</span></label>
+            <label class="quiz-option"><input type="radio" name="q0" value="ceiling" /><span>We're steady, but I've hit a ceiling I can't get past</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="1" data-step-kind="situational" data-stage-label="Getting started">
+          <legend class="visually-hidden">Getting started</legend>
+          <h2 class="quiz-step__question">What's the first thing a new customer books with you?</h2>
+          <p class="quiz-intro">So the rest of the quiz uses your words.</p>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="books" value="call" /><span>A call</span></label>
+            <label class="quiz-option"><input type="radio" name="books" value="consult" /><span>A consultation</span></label>
+            <label class="quiz-option"><input type="radio" name="books" value="appointment" /><span>An appointment or first visit</span></label>
+            <label class="quiz-option"><input type="radio" name="books" value="estimate" /><span>An estimate or site visit</span></label>
+            <label class="quiz-option"><input type="radio" name="books" value="meeting" /><span>A showing or meeting</span></label>
+            <label class="quiz-option"><input type="radio" name="books" value="conversation" /><span>Nothing yet. They reach out and we follow up</span></label>
+            <label class="quiz-option"><input type="radio" name="books" value="none" /><span>Nothing. They walk in or buy online</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="2" data-step-kind="scored" data-category="ads" data-q="1">
+          <legend class="visually-hidden">Your Ads, question 1 of 3</legend>
+          <p class="quiz-intro"><strong>Why this matters:</strong> Ads are where most owners look first. They're rarely where the biggest leak is.</p>
+          <h2 class="quiz-step__question">Where do most of your new leads come from right now?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="q1" value="2" /><span>Lead services or directories that sell the same lead to others</span></label>
+            <label class="quiz-option"><input type="radio" name="q1" value="4" /><span>Ads in my own ad account, sending people to a page built to book</span></label>
+            <label class="quiz-option"><input type="radio" name="q1" value="1" /><span>Word of mouth only, or honestly I'm not sure</span></label>
+            <label class="quiz-option"><input type="radio" name="q1" value="3" /><span>Boosted posts or ads, but I can't tell if they turn into revenue</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="3" data-step-kind="scored" data-category="ads" data-q="2">
+          <legend class="visually-hidden">Your Ads, question 2 of 3</legend>
+          <h2 class="quiz-step__question">What do your ads actually show?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="q2" value="1" /><span>We're not running ads, or they use stock photos and generic graphics</span></label>
+            <label class="quiz-option"><input type="radio" name="q2" value="3" /><span>Our real work or team, but the same ads have run for months</span></label>
+            <label class="quiz-option"><input type="radio" name="q2" value="4" /><span>Our real work and real customers, refreshed every few weeks</span></label>
+            <label class="quiz-option"><input type="radio" name="q2" value="2" /><span>A discount or promo, mostly when things are slow</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="4" data-step-kind="scored" data-category="ads" data-q="3">
+          <legend class="visually-hidden">Your Ads, question 3 of 3</legend>
+          <h2 class="quiz-step__question">Who do your ads mostly bring in?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="q3" value="4" /><span>Mostly the customers we want more of, at our prices</span></label>
+            <label class="quiz-option"><input type="radio" name="q3" value="2" /><span>Mostly price shoppers and people who ghost</span></label>
+            <label class="quiz-option"><input type="radio" name="q3" value="3" /><span>A mix: some great customers, a lot of tire kickers</span></label>
+            <label class="quiz-option"><input type="radio" name="q3" value="1" /><span>Honestly, I don't know</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="5" data-step-kind="scored" data-category="quality" data-q="4">
+          <legend class="visually-hidden">Your Landing Page, question 1 of 3</legend>
+          <p class="quiz-intro"><strong>Why this matters:</strong> Picture your page the way a stranger sees it on their phone, not the way you remember building it.</p>
+          <h2 class="quiz-step__question">When someone clicks your ad, where do they land?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="q4" value="3" /><span>A page about that offer, built for browsing, not booking</span></label>
+            <label class="quiz-option"><input type="radio" name="q4" value="1" /><span>We're not running ads, or they go to our homepage</span></label>
+            <label class="quiz-option"><input type="radio" name="q4" value="4" /><span>A page made for that one offer, with a way to book right there</span></label>
+            <label class="quiz-option"><input type="radio" name="q4" value="2" /><span>A general page, and they have to dig to find what they clicked on</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="6" data-step-kind="scored" data-category="quality" data-q="5">
+          <legend class="visually-hidden">Your Landing Page, question 2 of 3</legend>
+          <h2 class="quiz-step__question">Pull up that page on your phone like a stranger would. What do they see in the first 3 seconds?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="q5" value="2" /><span>Our logo and a menu. They'd have to dig to find how to book</span></label>
+            <label class="quiz-option"><input type="radio" name="q5" value="1" /><span>I haven't looked at it like a stranger in a long time</span></label>
+            <label class="quiz-option"><input type="radio" name="q5" value="4" /><span>What we do, proof we're good at it and a Book button, all without scrolling</span></label>
+            <label class="quiz-option"><input type="radio" name="q5" value="3" /><span>Nice photos and a headline. Booking takes a few taps</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="7" data-step-kind="scored" data-category="quality" data-q="6">
+          <legend class="visually-hidden">Your Landing Page, question 3 of 3</legend>
+          <h2 class="quiz-step__question">Before someone gets on your calendar, what do you know about them?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="q6" value="4" /><span>What they need, their budget, their timeline and that they're a fit</span></label>
+            <label class="quiz-option"><input type="radio" name="q6" value="3" /><span>We ask a few questions by phone before we book them</span></label>
+            <label class="quiz-option"><input type="radio" name="q6" value="1" /><span>A name and a number, sometimes not even that</span></label>
+            <label class="quiz-option"><input type="radio" name="q6" value="2" /><span>Whatever they typed into a contact form</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="8" data-step-kind="scored" data-category="booking" data-q="7">
+          <legend class="visually-hidden">Your Speed to Lead, question 1 of 3</legend>
+          <p class="quiz-intro"><strong>Why this matters:</strong> This is where most businesses lose the most money, and most owners don't know it. Answer for a normal week, not your best one.</p>
+          <h2 class="quiz-step__question">Someone ready to book finds you at 9pm on a Sunday. What can they do?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="q7" value="1" /><span>Leave a voicemail or send a message, and wait</span></label>
+            <label class="quiz-option"><input type="radio" name="q7" value="4" /><span>Pick a time and they're booked, right then</span></label>
+            <label class="quiz-option"><input type="radio" name="q7" value="2" /><span>Fill out a form and wait for us to reach out</span></label>
+            <label class="quiz-option"><input type="radio" name="q7" value="3" /><span>Request a time, and we confirm it during business hours</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="9" data-step-kind="scored" data-category="booking" data-q="8">
+          <legend class="visually-hidden">Your Speed to Lead, question 2 of 3</legend>
+          <h2 class="quiz-step__question">Someone fills out your form at 2pm on a Tuesday. When do they hear back?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="q8" value="3" /><span>Within 15 minutes or so, if someone catches it</span></label>
+            <label class="quiz-option"><input type="radio" name="q8" value="4" /><span>Right away, automatically, with a link to book</span></label>
+            <label class="quiz-option"><input type="radio" name="q8" value="1" /><span>Whenever someone notices, often the next day</span></label>
+            <label class="quiz-option"><input type="radio" name="q8" value="2" /><span>Within a few hours, depending on how busy we are</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="10" data-step-kind="scored" data-category="booking" data-q="9">
+          <legend class="visually-hidden">Your Speed to Lead, question 3 of 3</legend>
+          <h2 class="quiz-step__question">Someone comments or sends a message on your ad asking "how much?" What happens?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="q9" value="2" /><span>We reply the same day and ask them to call us</span></label>
+            <label class="quiz-option"><input type="radio" name="q9" value="3" /><span>We reply fast and send them to our booking page</span></label>
+            <label class="quiz-option"><input type="radio" name="q9" value="4" /><span>They get an instant reply with answers and a link to book</span></label>
+            <label class="quiz-option"><input type="radio" name="q9" value="1" /><span>Whoever sees it replies, eventually</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="11" data-step-kind="scored" data-category="followup" data-q="10">
+          <legend class="visually-hidden">Your Follow-Up, question 1 of 3</legend>
+          <p class="quiz-intro"><strong>Why this matters:</strong> A no-show or a "not yet" is a lead you already paid for. Answer for what happens today, not what you plan to set up.</p>
+          <h2 class="quiz-step__question">Someone books a <span data-noun>appointment</span>. What happens before it?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="q10" value="4" /><span>A confirmation, a reminder the day before and another a few hours before</span></label>
+            <label class="quiz-option"><input type="radio" name="q10" value="1" /><span>Nothing, until they show up (or don't)</span></label>
+            <label class="quiz-option"><input type="radio" name="q10" value="3" /><span>A confirmation plus one reminder the day before</span></label>
+            <label class="quiz-option"><input type="radio" name="q10" value="2" /><span>A confirmation email, and that's it</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="12" data-step-kind="scored" data-category="followup" data-q="11">
+          <legend class="visually-hidden">Your Follow-Up, question 2 of 3</legend>
+          <h2 class="quiz-step__question">Someone no-shows. What happens next?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="q11" value="3" /><span>We send one "we missed you" message</span></label>
+            <label class="quiz-option"><input type="radio" name="q11" value="2" /><span>We call once, if someone remembers</span></label>
+            <label class="quiz-option"><input type="radio" name="q11" value="4" /><span>An automatic follow-up reaches out to rebook them</span></label>
+            <label class="quiz-option"><input type="radio" name="q11" value="1" /><span>Nothing. They're gone</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="13" data-step-kind="scored" data-category="followup" data-q="12">
+          <legend class="visually-hidden">Your Follow-Up, question 3 of 3</legend>
+          <h2 class="quiz-step__question">Someone gives you their email or number but doesn't book. What happens over the next few weeks?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="q12" value="1" /><span>Nothing. If they don't reply, we move on</span></label>
+            <label class="quiz-option"><input type="radio" name="q12" value="4" /><span>Automatic emails keep helping them decide and nudge them to book</span></label>
+            <label class="quiz-option"><input type="radio" name="q12" value="3" /><span>They get our newsletter or a couple of follow-ups</span></label>
+            <label class="quiz-option"><input type="radio" name="q12" value="2" /><span>We try once or twice, if someone remembers</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="14" data-step-kind="scored" data-category="visibility" data-q="13">
+          <legend class="visually-hidden">Your Numbers, question 1 of 3</legend>
+          <p class="quiz-intro"><strong>Why this matters:</strong> Last section. Your answers here decide how much you can trust your marketing report.</p>
+          <h2 class="quiz-step__question">Do you know what a new customer from your marketing costs you?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="q13" value="2" /><span>A rough guess, but I haven't checked in a while</span></label>
+            <label class="quiz-option"><input type="radio" name="q13" value="4" /><span>Yes: cost per paying customer, checked every month</span></label>
+            <label class="quiz-option"><input type="radio" name="q13" value="3" /><span>I know my cost per lead, but not per paying customer</span></label>
+            <label class="quiz-option"><input type="radio" name="q13" value="1" /><span>No, and I'm not sure where I'd find that</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="15" data-step-kind="scored" data-category="visibility" data-q="14">
+          <legend class="visually-hidden">Your Numbers, question 2 of 3</legend>
+          <h2 class="quiz-step__question">Do you know where last month's new customers came from?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="q14" value="4" /><span>Yes. Every new customer is tagged with where they came from</span></label>
+            <label class="quiz-option"><input type="radio" name="q14" value="2" /><span>Roughly, from what customers mention</span></label>
+            <label class="quiz-option"><input type="radio" name="q14" value="1" /><span>Not really. "Facebook, I think?"</span></label>
+            <label class="quiz-option"><input type="radio" name="q14" value="3" /><span>We track it, but it's messy and half the fields are blank</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="16" data-step-kind="scored" data-category="visibility" data-q="15">
+          <legend class="visually-hidden">Your Numbers, question 3 of 3</legend>
+          <h2 class="quiz-step__question">What does your marketing report actually tell you?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="q15" value="3" /><span>How many leads came in, but not how many booked or bought</span></label>
+            <label class="quiz-option"><input type="radio" name="q15" value="1" /><span>I don't get one, or I don't look at it</span></label>
+            <label class="quiz-option"><input type="radio" name="q15" value="2" /><span>Impressions, clicks and reach. Not sure what that means for revenue</span></label>
+            <label class="quiz-option"><input type="radio" name="q15" value="4" /><span>Spend, leads, booked <span data-nouns>appointments</span> and sales, every week</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="17" data-step-kind="prequalifier" data-stage-label="About your business · 1 of 8">
+          <legend class="visually-hidden">About your business</legend>
+          <p class="quiz-intro">Almost done. A few quick questions so your dollar estimate is about your business, not a generic one. Your answers stay private.</p>
+          <h2 class="quiz-step__question">Which of these describes you?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="role" value="owner" /><span>I own the business</span></label>
+            <label class="quiz-option"><input type="radio" name="role" value="owner-multi" /><span>I own it, with 2 or more locations or teams</span></label>
+            <label class="quiz-option"><input type="radio" name="role" value="manager" /><span>I manage it, but I'm not the owner</span></label>
+            <label class="quiz-option"><input type="radio" name="role" value="pre-open" /><span>I'm opening soon</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="18" data-step-kind="prequalifier" data-stage-label="About your business · 2 of 8">
+          <legend class="visually-hidden">About your business</legend>
+          <h2 class="quiz-step__question">Are you running paid ads right now?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="ads_status" value="own-ads" /><span>Yes, in my own ad account</span></label>
+            <label class="quiz-option"><input type="radio" name="ads_status" value="lead-service" /><span>Yes, I pay for leads from a lead service or directory</span></label>
+            <label class="quiz-option"><input type="radio" name="ads_status" value="boosting" /><span>Just boosting posts now and then</span></label>
+            <label class="quiz-option"><input type="radio" name="ads_status" value="ready" /><span>Not yet, but I want to start</span></label>
+            <label class="quiz-option"><input type="radio" name="ads_status" value="no-ads" /><span>No, and I'm not planning to</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="19" data-step-kind="prequalifier" data-stage-label="About your business · 3 of 8">
+          <legend class="visually-hidden">About your business</legend>
+          <h2 class="quiz-step__question">About how many new leads do you get a month?</h2>
+          <p class="quiz-intro">Count calls, messages and form fills.</p>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="inquiries" value="12" /><span>Fewer than 20</span></label>
+            <label class="quiz-option"><input type="radio" name="inquiries" value="35" /><span>20 to 50</span></label>
+            <label class="quiz-option"><input type="radio" name="inquiries" value="75" /><span>50 to 100</span></label>
+            <label class="quiz-option"><input type="radio" name="inquiries" value="130" /><span>More than 100</span></label>
+            <label class="quiz-option"><input type="radio" name="inquiries" value="not-sure" /><span>Not sure</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="20" data-step-kind="prequalifier" data-stage-label="About your business · 4 of 8">
+          <legend class="visually-hidden">About your business</legend>
+          <h2 class="quiz-step__question">What's a new customer worth to you on their first sale?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="value" value="350" /><span>Under $500</span></label>
+            <label class="quiz-option"><input type="radio" name="value" value="1200" /><span>$500 to $2,000</span></label>
+            <label class="quiz-option"><input type="radio" name="value" value="3500" /><span>$2,000 to $5,000</span></label>
+            <label class="quiz-option"><input type="radio" name="value" value="9000" /><span>$5,000 to $15,000</span></label>
+            <label class="quiz-option"><input type="radio" name="value" value="18000" /><span>Over $15,000</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="21" data-step-kind="prequalifier" data-stage-label="About your business · 5 of 8">
+          <legend class="visually-hidden">About your business</legend>
+          <h2 class="quiz-step__question">Out of 10 people who show up for a <span data-noun>appointment</span>, how many become paying customers?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="close" value="15" /><span>1 or 2</span></label>
+            <label class="quiz-option"><input type="radio" name="close" value="35" /><span>3 or 4</span></label>
+            <label class="quiz-option"><input type="radio" name="close" value="55" /><span>5 or 6</span></label>
+            <label class="quiz-option"><input type="radio" name="close" value="75" /><span>7 or more</span></label>
+            <label class="quiz-option"><input type="radio" name="close" value="not-sure" /><span>Not sure</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="22" data-step-kind="prequalifier" data-stage-label="About your business · 6 of 8">
+          <legend class="visually-hidden">About your business</legend>
+          <h2 class="quiz-step__question">How much could you put toward getting new customers each month, including ad spend?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="budget" value="under-2k" /><span>Under $2,000</span></label>
+            <label class="quiz-option"><input type="radio" name="budget" value="2-4k" /><span>$2,000 to $4,000</span></label>
+            <label class="quiz-option"><input type="radio" name="budget" value="4-8k" /><span>$4,000 to $8,000</span></label>
+            <label class="quiz-option"><input type="radio" name="budget" value="8k-plus" /><span>More than $8,000</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="23" data-step-kind="prequalifier" data-stage-label="About your business · 7 of 8">
+          <legend class="visually-hidden">About your business</legend>
+          <h2 class="quiz-step__question">If 10 more good-fit customers booked next month, could you take them?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="capacity" value="yes" /><span>Yes, easily. We have room every week</span></label>
+            <label class="quiz-option"><input type="radio" name="capacity" value="stretch" /><span>Yes, with some shuffling</span></label>
+            <label class="quiz-option"><input type="radio" name="capacity" value="full" /><span>Not really. We're close to full</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="24" data-step-kind="prequalifier" data-stage-label="About your business · 8 of 8">
+          <legend class="visually-hidden">About your business</legend>
+          <h2 class="quiz-step__question">When would you want these leaks fixed?</h2>
+          <div class="quiz-options" role="radiogroup">
+            <label class="quiz-option"><input type="radio" name="timeline" value="now" /><span>This month</span></label>
+            <label class="quiz-option"><input type="radio" name="timeline" value="soon" /><span>In the next 1 to 3 months</span></label>
+            <label class="quiz-option"><input type="radio" name="timeline" value="looking" /><span>Just looking for now</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz-step" data-step="25" data-step-kind="email-gate" data-stage-label="Last step">
+          <legend class="visually-hidden">Where to send your results</legend>
+          <h2 class="quiz-step__question">Your results are ready. Where should we send your copy?</h2>
+          <p class="quiz-intro">Your score, your two biggest leaks and what they cost you each month are one tap away.</p>
+          <div class="quiz-email-fields">
+            <div>
+              <label class="form-label" for="firstName">First name</label>
+              <input class="form-field" type="text" id="firstName" name="firstName" autocomplete="given-name" required />
+            </div>
+            <div>
+              <label class="form-label" for="email">Email</label>
+              <input class="form-field" type="email" id="email" name="email" autocomplete="email" required />
+            </div>
+            <div>
+              <label class="form-label" for="phone">Mobile <span class="quiz-optional">(optional)</span></label>
+              <input class="form-field" type="tel" id="phone" name="phone" autocomplete="tel" />
+            </div>
+            <div>
+              <label class="form-label" for="businessName">Business name <span class="quiz-optional">(optional)</span></label>
+              <input class="form-field" type="text" id="businessName" name="businessName" autocomplete="organization" />
+            </div>
+            <label class="sms-consent">
+              <input type="checkbox" name="smsConsent" value="yes" />
+              <span>Text me my results and follow-ups from Booked Solid. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent isn't required to see your results. See our <a href="/privacy" target="_blank">Privacy Policy</a> and <a href="/terms" target="_blank">Terms</a>.</span>
+            </label>
+          </div>
+          <div class="quiz-step__actions">
+            <button type="submit" class="btn btn-primary btn-lg">Show my results &rarr;</button>
+          </div>
+          <p class="microcopy muted">Your results load right away. Your info stays private. No spam, ever.</p>
+        </fieldset>
+
+      </form>
+
+      <div class="quiz-controls">
+        <button type="button" class="quiz-back" data-quiz-back hidden aria-label="Go back to the previous question">
+          <span aria-hidden="true">&larr;</span> Back
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/quiz/assets/js/config.js"></script>
+  <script src="/quiz/assets/js/init.js"></script>
+  <script src="/quiz/assets/js/quiz.js"></script>
+</body>
+</html>

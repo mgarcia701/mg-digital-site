@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Revenue Leak Results · Booked Solid</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/quiz/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/quiz/assets/css/main.css" />
+  <link rel="stylesheet" href="/quiz/assets/css/final.css" />
+  <link rel="stylesheet" href="/quiz/assets/css/booked.css" />
+</head>
+<body class="page-result">
+
+  <header class="quiz-header">
+    <div class="container quiz-header__row">
+      <a class="quiz-header__brand" href="/quiz"><span data-text="business-name">Booked Solid</span></a>
+      <p class="quiz-header__title eyebrow">Your Revenue Leak Results</p>
+    </div>
+  </header>
+
+  <!-- 1. SCORE + TIER -->
+  <section class="result-hero">
+    <div class="container container--narrow">
+      <div class="score-badge" aria-label="Your score">
+        <span class="score-badge__value" data-score>--</span>
+        <span class="score-badge__label">out of 100</span>
+      </div>
+      <div data-tier="critical" hidden>
+        <p class="tier-eyebrow tier-eyebrow--critical">Critical Leakage · 0 to 40</p>
+        <h1 class="display display--l">You suspected something wasn't working. Now you know where.</h1>
+        <p class="lede">At this score, most of the five systems are leaking at once. That's why nothing ever felt like the obvious fix. You'd change the ads, and the follow-up would lose them. You'd fix the follow-up, and the slow reply would. It isn't you, and it isn't your offer. It's a funnel with holes in it, and holes get patched in order.</p>
+      </div>
+      <div data-tier="heavy" hidden>
+        <p class="tier-eyebrow tier-eyebrow--heavy">Heavy Leakage · 41 to 60</p>
+        <h1 class="display display--l">The foundation's there. The leaks are costing you more than you think.</h1>
+        <p class="lede">This is where most businesses land. People find you, some book, and the ones who buy love you. But two or three systems are quietly letting good leads slip away, and because the calendar isn't empty, it's easy to miss what that costs.</p>
+      </div>
+      <div data-tier="moderate" hidden>
+        <p class="tier-eyebrow tier-eyebrow--moderate">Moderate Leakage · 61 to 80</p>
+        <h1 class="display display--l">You've built something real. Now it's about tightening the gaps.</h1>
+        <p class="lede">Most of your funnel works, and that's rare. The leaks left are specific, which is good news: specific leaks have specific fixes. At this level, one or two small changes usually matter more than any new campaign.</p>
+      </div>
+      <div data-tier="sealed" hidden>
+        <p class="tier-eyebrow tier-eyebrow--sealed">Sealed System · 81 to 100</p>
+        <h1 class="display display--l">Your funnel is in the top tier. Here's where your ceiling is.</h1>
+        <p class="lede">People find you, book easily, hear back fast and show up. Your next gains don't come from fixing leaks. They come from putting more of the right people into a system that already works.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. WHAT IT'S COSTING YOU -->
+  <section class="section section--sm" data-est-section hidden>
+    <div class="container">
+      <div class="est-block">
+        <p class="eyebrow">Your Estimated Leak</p>
+        <p class="est-block__big">About <span data-est="monthly"></span> a month</p>
+        <p class="est-block__sub" data-tier="critical heavy moderate">That's roughly <strong data-est="annual"></strong> a year in first sales alone, before a single repeat customer or referral.</p>
+        <p class="est-block__sub" data-tier="sealed">Your leak is small. Your bigger opportunity is putting more of the right customers into the system you already have.</p>
+        <details>
+          <summary>How this number works</summary>
+          <p>You said you get about <span data-est="inquiries"></span> new leads a month<span data-est-notsure hidden> (you picked "not sure," so this uses 30)</span>, about <span data-est="close"></span> of people who show up for a <span data-noun>appointment</span> become customers<span data-est-closenotsure hidden> (you picked "not sure," so this uses 30%)</span>, and a new customer is worth about <span data-est="value"></span>. Based on your Speed to Lead and Follow-Up answers, about <span data-est="pct"></span> of leads are likely slipping away before they book or show.</p>
+          <p><span data-est="inquiries"></span> leads &times; <span data-est="pct"></span> &times; <span data-est="close"></span> &times; <span data-est="value"></span> &asymp; <strong data-est="monthly"></strong> a month.</p>
+          <p>These are conservative assumptions to size the problem, not industry benchmarks and not a promise. Your real number could be higher or lower.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TWO BIGGEST LEAKS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header center">
+        <p class="eyebrow">Where to Start</p>
+        <h2 class="display display--l">Your two biggest leaks, in the order to fix them.</h2>
+        <p class="lede lede--muted"><span data-first-name data-first-name-fallback="Based on your answers"></span><span data-first-name-sep>, </span>the two systems costing you the most right now are <strong data-priority-leak="primary"></strong> and <strong data-priority-leak="secondary"></strong>. Fix them in that order. Each one feeds the next, so plugging the first makes everything after it cheaper and easier.</p>
+      </div>
+      <div class="priority-leak-grid">
+        <article class="priority-leak priority-leak--primary">
+          <p class="priority-leak__rank">Fix first</p>
+          <h3 class="priority-leak__name" data-priority-leak="primary">Your Speed to Lead</h3>
+          <p class="muted">If you only do one thing this week, start here.</p>
+          <p class="fix-week"><strong>Fix this week</strong><span data-priority-week="primary"></span></p>
+          <p class="priority-leak__fix" data-grade="hot warm"><span>What fixes it for good</span><span data-priority-fix="primary"></span></p>
+        </article>
+        <article class="priority-leak">
+          <p class="priority-leak__rank">Fix second</p>
+          <h3 class="priority-leak__name" data-priority-leak="secondary">Your Follow-Up</h3>
+          <p class="muted">Once the first one is moving, this is next. Together, these two are where most of your leak lives.</p>
+          <p class="fix-week"><strong>Fix this week</strong><span data-priority-week="secondary"></span></p>
+          <p class="priority-leak__fix" data-grade="hot warm"><span>What fixes it for good</span><span data-priority-fix="secondary"></span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ALL FIVE -->
+  <section class="section section--alt">
+    <div class="container container--narrow">
+      <div class="section-header center">
+        <h2 class="display display--l">How you scored on all five.</h2>
+        <p class="lede lede--muted">Where you landed, plus one fix you can make this week. Your two priority leaks are highlighted.</p>
+      </div>
+      <div class="category-breakdown">
+        <div class="category-breakdown__item" data-category="ads">
+          <div class="category-breakdown__header">
+            <h3 class="category-breakdown__title">Your Ads</h3>
+            <span class="category-breakdown__state" data-category-state></span>
+          </div>
+          <div class="cat-variant" data-variant="needs-work"><p>Your leads come from sources you don't control, or your ads lead with discounts. Shared leads mean you're racing other businesses to the same person. Discount ads bring in people who leave when the discount does.</p></div>
+          <div class="cat-variant" data-variant="developing"><p>Your ads have some structure, but they're leaving money on the table. Usually the creative has gone stale, or it's aimed so wide that the right people scroll past.</p></div>
+          <div class="cat-variant" data-variant="solid"><p>Your ads run in your own account, show your real work and bring in the people you want. That's an asset. Your leak is further down the funnel.</p></div>
+          <p class="fix-week"><strong>Fix this week</strong>Pick your most profitable offer. Make one new ad with a real photo or a 20-second phone video of your work or your team, and say who it's for in the first line.</p>
+        </div>
+        <div class="category-breakdown__item" data-category="quality">
+          <div class="category-breakdown__header">
+            <h3 class="category-breakdown__title">Your Landing Page</h3>
+            <span class="category-breakdown__state" data-category-state></span>
+          </div>
+          <div class="cat-variant" data-variant="needs-work"><p>You're spending real hours on people who were never going to buy. Every <span data-noun>appointment</span> with a bad fit is time you could have spent with a good one, and it makes your marketing look worse than it is.</p></div>
+          <div class="cat-variant" data-variant="developing"><p>Some good customers get through, but so do a lot of tire kickers. Usually you find out budget and timeline during the <span data-noun>appointment</span>, not before it.</p></div>
+          <div class="cat-variant" data-variant="solid"><p>The click lands on a page made to book, and it asks the right questions first. Most businesses don't have that.</p></div>
+          <p class="fix-week"><strong>Fix this week</strong>Make one page for your top offer: what you do, one line of proof and a Book button above the fold. Add two questions before the calendar: budget range and timeline.</p>
+        </div>
+        <div class="category-breakdown__item" data-category="booking">
+          <div class="category-breakdown__header">
+            <h3 class="category-breakdown__title">Your Speed to Lead</h3>
+            <span class="category-breakdown__state" data-category-state></span>
+          </div>
+          <div class="cat-variant" data-variant="needs-work"><p>Someone's interested, and then they have to call, message or wait for you. That's the moment you lose them. In a Harvard Business Review study of 2,241 companies, the average reply to a web lead took 42 hours. By then they've booked with someone else, and you paid for that lead. Companies that replied within an hour were nearly 7 times as likely to qualify the lead.</p></div>
+          <div class="cat-variant" data-variant="developing"><p>People can reach you and book, but it depends on who's free. The ones you lose are the ones who were ready right then.</p></div>
+          <div class="cat-variant" data-variant="solid"><p>Booking is fast and easy, even after hours. That's what lets every ad dollar count.</p></div>
+          <p class="fix-week"><strong>Fix this week</strong>Open your page on your phone and time yourself booking a <span data-noun>appointment</span>. If it takes more than a minute, or you have to call, that's your leak. Put a booking link in your form auto-reply and in every DM reply.</p>
+        </div>
+        <div class="category-breakdown__item" data-category="followup">
+          <div class="category-breakdown__header">
+            <h3 class="category-breakdown__title">Your Follow-Up</h3>
+            <span class="category-breakdown__state" data-category-state></span>
+          </div>
+          <div class="cat-variant" data-variant="needs-work"><p>Every no-show is a slot you could have filled and a lead you paid for. People who reached out but didn't book get one try, then nothing. Those losses get written off as "the cost of doing business." They don't have to be.</p></div>
+          <div class="cat-variant" data-variant="developing"><p>You confirm, but reminders stop short, and people who didn't book or didn't show mostly don't get a second chance.</p></div>
+          <div class="cat-variant" data-variant="solid"><p>People show up, the ones who don't get rebooked and the ones who weren't ready keep hearing from you. That's where predictable revenue comes from.</p></div>
+          <p class="fix-week"><strong>Fix this week</strong>Add a reminder a few hours before every <span data-noun>appointment</span>, and send every no-show a same-day message with a link to rebook.</p>
+        </div>
+        <div class="category-breakdown__item" data-category="visibility">
+          <div class="category-breakdown__header">
+            <h3 class="category-breakdown__title">Your Numbers</h3>
+            <span class="category-breakdown__state" data-category-state></span>
+          </div>
+          <div class="cat-variant" data-variant="needs-work"><p>You can't fix what you can't see. If you don't know where customers come from or what one costs, every marketing decision is a guess, and it's easy for an agency (or a gut feeling) to tell you it's working when it isn't.</p></div>
+          <div class="cat-variant" data-variant="developing"><p>You track some of it, usually leads, but not what happens after. Until you see booked <span data-nouns>appointments</span> and sales by source, you can't tell which dollars work.</p></div>
+          <div class="cat-variant" data-variant="solid"><p>You know your numbers from lead to booked to paid. That's rare.</p></div>
+          <p class="fix-week"><strong>Fix this week</strong>Start a 10-minute Friday check-in with three numbers: new leads, booked <span data-nouns>appointments</span>, shows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4b. THE ANSWERS PROMISED ON THE LANDING PAGE -->
+  <section class="section">
+    <div class="container container--narrow">
+      <div class="section-header center">
+        <p class="eyebrow">The Answers I Promised</p>
+        <h2 class="display display--l">What the landing page didn't tell you.</h2>
+      </div>
+      <ul class="check-list">
+        <li><strong>Why more ads can make it worse.</strong> Ads only fill the top of the funnel. If leads slip out after the click, more spend means paying to lose more of them. Fix your top leak first, then scale the ads.</li>
+        <li><strong>The ad offer that brings the wrong people.</strong> Discounts and "free" offers. They attract people shopping for the deal, and those people leave when the deal does. Lead with your real work and who it's for instead.</li>
+        <li><strong>How to tell if your leads are really bad.</strong> Look at what happened after they reached out. If most waited hours for a reply, got no reminder or heard from you once, fix the follow-through first, then judge the leads.</li>
+        <li><strong>The "we answer every inquiry" myth.</strong> Timing matters as much as answering. A form filled out at 9pm on a Friday usually waits until Monday, and by then they've moved on. An instant reply with a booking link closes that gap.</li>
+        <li><strong>The 9pm Sunday test.</strong> Pretend you're a customer ready to buy at 9pm on a Sunday. If you can't book right then, without calling or waiting, that's where your money slips out.</li>
+        <li><strong>The reply window.</strong> In a Harvard Business Review study of 2,241 companies, those that reached out within an hour were nearly 7 times as likely to qualify the lead as those that waited even an hour longer. Aim for minutes, not hours.</li>
+        <li><strong>The 3 numbers to check every Friday.</strong> New leads, booked <span data-nouns>appointments</span> and new customers. When one drops, you'll know which part of the funnel to look at.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. THREE MOVES -->
+  <section class="section">
+    <div class="container container--narrow">
+      <div class="section-header center">
+        <p class="eyebrow">What to Do First</p>
+        <h2 class="display display--l">Three moves, in order.</h2>
+      </div>
+      <ol class="fix-list" data-tier="critical" hidden>
+        <li><strong>Fix <span data-priority-leak="primary"></span> first, all the way.</strong><p>Don't touch the second leak until the first one moves.</p></li>
+        <li><strong>Make sure every lead gets an instant reply with a booking link.</strong><p>Every other fix assumes someone answers.</p></li>
+        <li><strong>Hold off on spending more on ads.</strong><p>Wait until the first two are done. Right now, more ads means paying to lose more customers.</p></li>
+      </ol>
+      <ol class="fix-list" data-tier="heavy" hidden>
+        <li><strong>Fix <span data-priority-leak="primary"></span> first.</strong><p>It's where the most money is slipping out.</p></li>
+        <li><strong>Then fix <span data-priority-leak="secondary"></span>.</strong><p>They feed each other.</p></li>
+        <li><strong>Track three numbers every Friday.</strong><p>Leads, booked, paid.</p></li>
+      </ol>
+      <ol class="fix-list" data-tier="moderate" hidden>
+        <li><strong>Tighten <span data-priority-leak="primary"></span>.</strong><p>One small change here usually beats any new campaign.</p></li>
+        <li><strong>Make your ads match your best customers.</strong><p>Real work, aimed at the offer you want more of.</p></li>
+        <li><strong>Watch cost per paying customer, not cost per lead.</strong><p>That's the number that tells you where to put more money.</p></li>
+      </ol>
+      <ol class="fix-list" data-tier="sealed" hidden>
+        <li><strong>Protect what's working.</strong><p>Write down how your follow-up and booking run so they don't depend on one person.</p></li>
+        <li><strong>Put more of the right people into the funnel.</strong><p>Ads aimed at your most valuable offer.</p></li>
+        <li><strong>Raise the bar on <span data-priority-leak="primary"></span>.</strong><p>Even if it's decent.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. YOUR COPY -->
+  <section class="section section--sm section--alt">
+    <div class="container container--narrow center">
+      <p class="eyebrow">Your Copy</p>
+      <h2 class="display display--m">A copy of your results is in your inbox.</h2>
+      <p class="lede lede--muted">Come back anytime or forward it to your team. Start with <span data-priority-leak="primary"></span>, then <span data-priority-leak="secondary"></span>. (Don't see it? Check your promotions tab.)</p>
+    </div>
+  </section>
+
+  <!-- 7. BRIDGE TO THE OFFER (hot + warm) -->
+  <section class="section" data-grade="hot warm" hidden>
+    <div class="container container--narrow">
+      <div class="section-header center">
+        <p class="eyebrow">How Each Leak Gets Fixed for Good</p>
+        <h2 class="display display--l">Every leak in this assessment matches one part of Booked Solid.</h2>
+        <p class="lede lede--muted">Booked Solid is the done-for-you version of everything above. Your two priority leaks are at the top.</p>
+      </div>
+      <div class="offer-map">
+        <div class="offer-map__row" data-map="ads">
+          <div><div class="offer-map__leak">Your Ads</div><div class="offer-map__tag">Your priority</div></div>
+          <div><div class="offer-map__fix">Ads made from your real work, run in your own ad account, fresh every 2 weeks</div><div class="offer-map__why">Every lead is only yours, and the ads never go stale.</div></div>
+        </div>
+        <div class="offer-map__row" data-map="quality">
+          <div><div class="offer-map__leak">Your Landing Page</div><div class="offer-map__tag">Your priority</div></div>
+          <div><div class="offer-map__fix">A page built for your top offer that asks budget, timeline and fit before anyone books</div><div class="offer-map__why">Bad fits get filtered out before they hit your calendar.</div></div>
+        </div>
+        <div class="offer-map__row" data-map="booking">
+          <div><div class="offer-map__leak">Your Speed to Lead</div><div class="offer-map__tag">Your priority</div></div>
+          <div><div class="offer-map__fix">Instant replies to forms and DMs with a link to book, 24/7</div><div class="offer-map__why">Nobody waits on a callback. Ready means booked.</div></div>
+        </div>
+        <div class="offer-map__row" data-map="followup">
+          <div><div class="offer-map__leak">Your Follow-Up</div><div class="offer-map__tag">Your priority</div></div>
+          <div><div class="offer-map__fix">Automatic confirmations, reminders, no-show rebooking and email follow-up for people who didn't book yet</div><div class="offer-map__why">The people you paid to reach show up, or come back.</div></div>
+        </div>
+        <div class="offer-map__row" data-map="visibility">
+          <div><div class="offer-map__leak">Your Numbers</div><div class="offer-map__tag">Your priority</div></div>
+          <div><div class="offer-map__fix">A weekly call where we go over every lead by name, plus Slack access</div><div class="offer-map__why">You always know what your money booked.</div></div>
+        </div>
+      </div>
+      <p class="center" style="margin-top:var(--space-4);"><a data-cta="offer-page" href="#">See how Booked Solid works &rarr;</a></p>
+    </div>
+  </section>
+
+  <!-- 8. INVITATION: HOT -->
+  <section class="result-cta" data-grade="hot" hidden>
+    <div class="container">
+      <p class="eyebrow">Want Help Plugging These?</p>
+      <h2 class="display display--l" data-tier="critical heavy moderate">Want to see exactly where your <span data-nouns>appointments</span> are slipping away?</h2>
+      <h2 class="display display--l" data-tier="sealed">Want more of the right customers in a system that already works?</h2>
+      <p><span data-est-section>Your estimated leak is about <strong data-est="monthly"></strong> a month. </span>You can fix it yourself with the steps above. If you'd rather have it done for you, apply for a free strategy call.</p>
+      <p>Here's how it works: you apply in about 3 minutes. On a 30-minute call we look at your ads, landing page and follow-up together, starting with <strong data-priority-leak="primary"></strong> and <strong data-priority-leak="secondary"></strong>. If it's a good fit, you get a written plan and proposal within 48 hours.</p>
+      <div class="founding-box">
+          <p>The Booked Solid System is <strong>$1,800 a month</strong>, plus your ad budget, which goes straight to Meta on your card. Your ad account and every lead are yours.</p>
+        </div>
+      <a class="btn btn-primary btn-lg" href="/apply">Apply for a free strategy call &rarr;</a>
+      <p class="microcopy">Takes about 3 minutes.</p>
+    </div>
+  </section>
+
+  <!-- 9. INVITATION: WARM -->
+  <section class="result-cta" data-grade="warm" hidden>
+    <div class="container">
+      <p class="eyebrow">When You're Ready</p>
+      <h2 class="display display--l">When you're ready, here's the done-for-you option.</h2>
+      <p>You said you're still looking, and that's fine. Start with <strong data-priority-leak="primary"></strong> using the fix above. Over the next week I'll send you a few short emails with the fixes that work most often for <span data-priority-leak="primary"></span>.</p>
+      <p>If you'd rather skip the trial and error, you can apply for a free strategy call anytime, and we'll look at your ads, landing page and follow-up together.</p>
+      <div class="founding-box">
+          <p>The Booked Solid System is <strong>$1,800 a month</strong>, plus your ad budget, which goes straight to Meta on your card. Your ad account and every lead are yours.</p>
+        </div>
+      <a class="btn btn-primary btn-lg" href="/apply">Apply for a free strategy call &rarr;</a>
+      <p class="microcopy">The steps above work either way.</p>
+    </div>
+  </section>
+
+  <!-- 10. NOT A FIT -->
+  <section class="section section--lg" data-grade="notfit" hidden>
+    <div class="container container--narrow center">
+      <h2 class="display display--l">Start with the fixes above.</h2>
+      <p class="lede lede--muted">Based on your answers, your best next step is to work through <span data-priority-leak="primary"></span> and then <span data-priority-leak="secondary"></span> using the "fix this week" steps. That's where your fastest wins are right now. I'll also send a few short emails with the fixes that work most often.</p>
+      <div class="note" data-why="role-manager" hidden><strong>Manage the business but don't own it?</strong> Forward this page to the owner. Your score and estimate are in the link, so they'll see exactly what you saw.</div>
+      <div class="note" data-why="books-none" hidden>This assessment is built for businesses where customers reach out or book first, so some of your results may not fit perfectly. The Ads and Numbers fixes still apply.</div>
+      <div class="note" data-why="capacity" hidden>Being booked out is a good problem. Use the Numbers fix so you know which marketing to keep when you're ready to grow again.</div>
+      <p class="muted" style="margin-top:var(--space-6);">If that changes (you take over as owner, your budget grows or you open up room on the calendar), you can <a href="/apply">apply for a free strategy call here</a>.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container site-footer__row">
+      <p class="site-footer__brand"><span data-text="business-name"></span></p>
+      <p class="site-footer__meta">&copy; <span data-text="copyright-year"></span> · <a data-text="business-email"></a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/disclaimers">Disclaimers</a></p>
+    </div>
+  </footer>
+
+  <script src="/quiz/assets/js/config.js"></script>
+  <script src="/quiz/assets/js/init.js"></script>
+  <script src="/quiz/assets/js/quiz.js"></script>
+</body>
+</html>

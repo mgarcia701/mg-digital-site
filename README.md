@@ -18,7 +18,13 @@ Then open http://localhost:8000.
 
 ```
 site/
-  index.html               Sales page (entry point — served at /)
+  index.html               Homepage (served at /): routes to the quiz and the sales page
+  booked-solid/            Booked Solid System sales page (/booked-solid)
+  quiz/                    Revenue Leak Assessment (/quiz, /quiz/start, /quiz/results)
+    assets/                Quiz-only CSS + JS (config.js holds the GHL webhook slot: forms.quizSubmit)
+  apply/                   Pre-qualifying application form (/apply)
+  privacy/ terms/ disclaimers/   Legal pages
+  fully-booked/            Older sales page, kept live
   assets/
     css/
       tokens.css           Design tokens (colors, fonts, spacing)
