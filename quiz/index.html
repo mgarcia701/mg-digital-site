@@ -20,8 +20,14 @@
 </head>
 <body class="page-landing">
 
+  <header class="site-nav">
+    <div class="container site-nav__inner">
+      <a class="site-nav__brand" href="/">MG Digital<span style="color:var(--brand-primary);">.</span></a>
+    </div>
+  </header>
+
   <!-- 1. HERO: headline, sub, CTA -->
-  <section class="section section--hero">
+  <section class="section section--hero quiz-hero">
     <div class="container container--narrow center">
       <p class="eyebrow">For Owners Who Want More Booked Appointments</p>
       <h1 class="display display--xl">Find out why your calendar <em class="accent-italic">isn't fully booked yet.</em></h1>
@@ -38,10 +44,10 @@
         <h2 class="display display--l">Does this sound familiar?</h2>
       </div>
       <ul class="problem-grid problem-grid--four">
-        <li class="problem-card">I'm putting real money into ads every month, and I still can't say what it's bringing back.</li>
-        <li class="problem-card">The leads come in, but so many are tire kickers who only wanted a price or never show up.</li>
-        <li class="problem-card">DMs, form fills and follow-ups pile up faster than I can answer them, so good people slip through.</li>
-        <li class="problem-card">Some weeks my calendar is full and some weeks it's half empty, and I never know which one is coming.</li>
+        <li class="problem-card">&ldquo;I'm putting real money into ads every month, and I still can't say what it's bringing back.&rdquo;</li>
+        <li class="problem-card">&ldquo;The leads come in, but so many are tire kickers who only wanted a price or never show up.&rdquo;</li>
+        <li class="problem-card">&ldquo;DMs, form fills and follow-ups pile up faster than I can answer them, so good people slip through.&rdquo;</li>
+        <li class="problem-card">&ldquo;Some weeks my calendar is full and some weeks it's half empty, and I never know which one is coming.&rdquo;</li>
       </ul>
     </div>
   </section>
@@ -81,13 +87,48 @@
         <p class="eyebrow">What it checks</p>
         <h2 class="display display--l">The five parts of the Booked Solid System, from ad to booked call.</h2>
       </div>
-      <ol class="method-grid">
-        <li class="method-card"><div class="method-card__visual"><img src="/assets/images/abstract-champagne.png" alt="" loading="lazy" /></div><span class="method-card__num">01</span><h3 class="method-card__title">Your Ads</h3><p>Are they reaching people who are ready to buy, or mostly people who are browsing?</p></li>
-        <li class="method-card"><div class="method-card__visual"><img src="/assets/images/abstract-peach.png" alt="" loading="lazy" /></div><span class="method-card__num">02</span><h3 class="method-card__title">Your Landing Page</h3><p>What does someone see in the first few seconds after they click, and does it sort serious buyers from the rest?</p></li>
-        <li class="method-card"><div class="method-card__visual"><img src="/assets/images/abstract-silk.png" alt="" loading="lazy" /></div><span class="method-card__num">03</span><h3 class="method-card__title">Your Speed to Lead</h3><p>How fast does a new lead hear from you, and what are they doing while they wait?</p></li>
-        <li class="method-card"><div class="method-card__visual"><img src="/assets/images/abstract-sage-ribbon.png" alt="" loading="lazy" /></div><span class="method-card__num">04</span><h3 class="method-card__title">Your Follow-Up</h3><p>What happens to people who were interested but didn't book yet, or booked and didn't show?</p></li>
-        <li class="method-card"><div class="method-card__visual"><img src="/assets/images/abstract-serum.png" alt="" loading="lazy" /></div><span class="method-card__num">05</span><h3 class="method-card__title">Your Numbers</h3><p>Can you see which ads bring booked calls, so you know where your next dollar should go?</p></li>
-      </ol>
+      <div class="components">
+        <article class="component">
+          <div class="component__visual"><img src="/assets/images/paper-sunrise.jpg" alt="" loading="lazy" /></div>
+          <div class="component__inner">
+            <div class="component__num">01</div>
+            <h3>Your Ads</h3>
+            <p>Are they reaching people who are ready to buy, or mostly people who are browsing?</p>
+          </div>
+        </article>
+        <article class="component">
+          <div class="component__visual"><img src="/assets/images/paper-arch.jpg" alt="" loading="lazy" style="object-position: center 20%;" /></div>
+          <div class="component__inner">
+            <div class="component__num">02</div>
+            <h3>Your Landing Page</h3>
+            <p>What does someone see in the first few seconds after they click, and does it sort serious buyers from the rest?</p>
+          </div>
+        </article>
+        <article class="component">
+          <div class="component__visual"><img src="/assets/images/paper-ledge.jpg" alt="" loading="lazy" /></div>
+          <div class="component__inner">
+            <div class="component__num">03</div>
+            <h3>Your Speed to Lead</h3>
+            <p>How fast does a new lead hear from you, and what are they doing while they wait?</p>
+          </div>
+        </article>
+        <article class="component">
+          <div class="component__visual"><img src="/assets/images/paper-waves.jpg" alt="" loading="lazy" /></div>
+          <div class="component__inner">
+            <div class="component__num">04</div>
+            <h3>Your Follow-Up</h3>
+            <p>What happens to people who were interested but didn't book yet, or booked and didn't show?</p>
+          </div>
+        </article>
+        <article class="component">
+          <div class="component__visual"><img src="/assets/images/paper-circles.jpg" alt="" loading="lazy" /></div>
+          <div class="component__inner">
+            <div class="component__num">05</div>
+            <h3>Your Numbers</h3>
+            <p>Can you see which ads bring booked calls, so you know where your next dollar should go?</p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -96,7 +137,7 @@
     <div class="container">
       <div class="bio-grid">
         <figure class="bio-image">
-          <img src="/assets/images/mariana-headshot.jpg" alt="Mariana Garcia" loading="lazy" />
+          <img src="/assets/images/mariana-laptop.jpg" alt="Mariana working on a laptop" loading="lazy" />
         </figure>
         <div class="bio-body">
           <p class="eyebrow">Why I made this</p>
@@ -161,12 +202,36 @@
   </section>
 
   <footer class="site-footer">
-    <div class="container site-footer__row">
-      <p class="site-footer__brand"><span data-text="business-name"></span></p>
-      <p class="site-footer__meta">&copy; <span data-text="copyright-year"></span> · <a data-text="business-email"></a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/disclaimers">Disclaimers</a></p>
+    <div class="container">
+      <nav class="site-footer__nav" aria-label="Footer">
+        <a href="/booked-solid">The Booked Solid System</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/disclaimers">Disclaimers</a>
+      </nav>
+      <p>&copy; 2026 MG Digital Studio. Meta ads systems that bring the right people to your calendar. <a href="mailto:hello@marianagarcia.co">hello@marianagarcia.co</a></p>
     </div>
   </footer>
 
+  <div class="sticky-cta" aria-hidden="true">
+    <a class="btn btn-primary" href="/quiz/start" tabindex="-1">Find my leaks &rarr;</a>
+  </div>
+  <script>
+    (function () {
+      var bar = document.querySelector('.sticky-cta');
+      if (!bar || !('IntersectionObserver' in window)) return;
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('main .btn-primary, section .btn-primary'));
+      var onScreen = new Set();
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target); });
+        var show = onScreen.size === 0 && window.scrollY > 200;
+        bar.classList.toggle('is-visible', show);
+        bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+        bar.querySelector('a').tabIndex = show ? 0 : -1;
+      });
+      buttons.forEach(function (b) { io.observe(b); });
+    })();
+  </script>
   <script src="/quiz/assets/js/config.js"></script>
   <script src="/quiz/assets/js/init.js"></script>
 </body>

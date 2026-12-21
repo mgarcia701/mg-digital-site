@@ -52,3 +52,58 @@
 
 /* Not-a-fit notes */
 .note { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); text-align: left; margin-top: var(--space-4); color: var(--text-muted); }
+
+/* ---- Match homepage + sales page (Dec 21) ---- */
+.page-landing .site-nav { background: var(--bg-base); }
+.site-nav__brand { white-space: nowrap; text-decoration: none; font-family: var(--font-heading); font-size: 1.125rem; color: var(--text-primary); }
+.quiz-hero {
+  padding-block: var(--space-9) calc(var(--space-7) + 22vw);
+  background:
+    linear-gradient(180deg, var(--bg-base) 0%, rgb(253 252 250 / 0.85) 35%, rgb(253 252 250 / 0) 65%) center bottom / 100% 56.2vw no-repeat,
+    url('/assets/images/hero-horizon.jpg') center bottom / 100% auto no-repeat,
+    var(--bg-base);
+}
+@media (max-width: 640px) {
+  .quiz-hero { padding-block: var(--space-7) calc(var(--space-6) + 36vw); background-size: 100% 78.7vw, 140% auto, auto; }
+}
+.problem-card { font-family: var(--font-heading); font-style: italic; font-weight: 300; font-size: 1.25rem; line-height: 1.45; color: var(--text-primary); }
+.components { display: grid; gap: var(--space-5); margin-top: var(--space-7); }
+@media (min-width: 720px) {
+  .components { grid-template-columns: repeat(2, 1fr); }
+  .components .component:nth-child(5) { grid-column: 1 / -1; max-width: calc((100% - var(--space-5)) / 2); margin-inline: auto; }
+}
+.component { background: var(--bg-base); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-1); transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
+.component:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+.component__visual { aspect-ratio: 3 / 2; overflow: hidden; background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle); }
+.component__visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.component__inner { padding: var(--space-6); display: flex; flex-direction: column; flex: 1; }
+.component__num { font-family: var(--font-heading); font-weight: 300; font-size: 2.5rem; color: var(--brand-primary); line-height: 1; margin-bottom: var(--space-3); }
+.component h3 { font-family: var(--font-body); font-weight: var(--fw-medium); font-size: 1.125rem; letter-spacing: var(--tracking-normal); margin-bottom: var(--space-3); }
+.component p { color: var(--text-muted); font-size: 1rem; line-height: 1.65; margin: 0; }
+.site-footer__nav { display: flex; flex-wrap: wrap; gap: var(--space-5); margin-bottom: var(--space-4); }
+.site-footer__nav a { color: var(--text-primary); text-decoration: none; }
+.site-footer__nav a:hover { color: var(--brand-primary); }
+.site-footer p a { color: inherit; }
+
+/* ---- Experience pass (Dec 21) ---- */
+.quiz-hero h1, .section-header h2, .section--cta h2 { text-wrap: balance; }
+@media (max-width: 719px) {
+  .problem-card { font-size: 1.125rem; padding: var(--space-5); }
+  /* System cards: thumbnail beside text on phones, so five parts fit in about one screen */
+  .components { gap: var(--space-4); }
+  .component { flex-direction: row; align-items: stretch; }
+  .component__visual { flex: 0 0 34%; aspect-ratio: auto; border-bottom: none; border-right: 1px solid var(--border-subtle); }
+  .component__inner { padding: var(--space-4) var(--space-5); }
+  .component__num { font-size: 1.75rem; margin-bottom: var(--space-2); }
+  .component h3 { font-size: 1rem; margin-bottom: var(--space-2); }
+  .component p { font-size: 0.9375rem; line-height: 1.55; }
+}
+/* Sticky start button on phones, shown only when no other start button is on screen */
+.sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: var(--space-3) var(--space-5) calc(var(--space-3) + env(safe-area-inset-bottom)); background: rgb(253 252 250 / 0.94); backdrop-filter: blur(8px); border-top: 1px solid var(--border-subtle); transform: translateY(110%); transition: transform var(--dur-base) var(--ease-out); }
+.sticky-cta.is-visible { transform: translateY(0); }
+.sticky-cta .btn { width: 100%; justify-content: center; }
+@media (min-width: 720px) { .sticky-cta { display: none; } }
+@media (max-width: 719px) {
+  .bio-image { max-width: 280px; margin-inline: auto; }
+  .page-landing { padding-bottom: 76px; }
+}
