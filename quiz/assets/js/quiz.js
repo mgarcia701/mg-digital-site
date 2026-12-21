@@ -52,6 +52,8 @@
     var n = NOUNS[key] || NOUNS.appointment;
     $$("[data-noun]").forEach(function (el) { el.textContent = n[0]; });
     $$("[data-nouns]").forEach(function (el) { el.textContent = n[1]; });
+    var art = /^[aeiou]/i.test(n[0]) ? "an" : "a";
+    $$("[data-article]").forEach(function (el) { el.textContent = art; });
   }
 
   var SCORED_COUNT = 15;
