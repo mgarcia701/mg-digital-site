@@ -7,7 +7,7 @@
  *      tier, priority leaks, estimate, category variants and the right CTA.
  *
  * Copy source of truth: Ads Agency project doc claude/bschool/08-quiz-lead-magnet-copy-general.md
- * (2026-11-20: generalized to the funnel: Ads > Landing Page > Speed to Lead > Follow-Up > Numbers.
+ * (2026-11-20: generalized to the funnel: Traffic (was Ads) > Landing Page > Speed to Lead > Follow-Up > Numbers.
  *  Internal keys kept: quality = Landing Page, booking = Speed to Lead, visibility = Numbers.)
  * Rebuilt 2026-11-19 for Booked Solid (any service business that books first),
  * from the med spa version in MG Digital Studio/FINAL/site.
@@ -25,8 +25,8 @@
   // ============================================================
   // Each category maps 1:1 to a part of Booked Solid.
   var CATEGORIES = [
-    { key: "ads",        qs: [1, 2, 3],    name: "Your Ads",          param: "ca",
-      fix: "Ads made from your real work, run in your own ad account, fresh every 2 weeks" },
+    { key: "ads",        qs: [1, 2, 3],    name: "Your Traffic",      param: "ca",
+      fix: "Ads made from your real work, run in your own ad account and kept updated from the data" },
     { key: "quality",    qs: [4, 5, 6],    name: "Your Landing Page", param: "cq",
       fix: "A page built for your top offer that asks budget, timeline and fit before anyone books" },
     { key: "booking",    qs: [7, 8, 9],    name: "Your Speed to Lead", param: "cb",
@@ -34,7 +34,7 @@
     { key: "followup",   qs: [10, 11, 12], name: "Your Follow-Up",    param: "cf",
       fix: "Automatic confirmations, reminders, no-show rebooking and email follow-up for people who didn't book yet" },
     { key: "visibility", qs: [13, 14, 15], name: "Your Numbers",      param: "cv",
-      fix: "A weekly call where we go over every lead by name, plus Slack access" }
+      fix: "A weekly call to go over every lead by name, plus Slack access" }
   ];
 
   // What a new customer books first (opener "books"). Swapped into the copy.
