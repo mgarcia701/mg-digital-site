@@ -150,7 +150,6 @@
     function updateHeader(step) {
       var kind = step.getAttribute("data-step-kind");
       var category = step.getAttribute("data-category");
-      var stepIndex = parseInt(step.getAttribute("data-step"), 10);
 
       if (meterFill) meterFill.style.width = (((current + 1) / total) * 100) + "%";
 
@@ -159,7 +158,7 @@
         if (stage) stage.hidden = true;
 
         var catIndex = CATEGORIES.findIndex(function (c) { return c.key === category; });
-        var qInCategory = ((stepIndex - 1) % 3) + 1;
+        var qInCategory = ((parseInt(step.getAttribute("data-q"), 10) - 1) % 3) + 1;
 
         chips.forEach(function (chip) {
           var chipIndex = CATEGORIES.findIndex(function (c) { return c.key === chip.getAttribute("data-chip"); });
