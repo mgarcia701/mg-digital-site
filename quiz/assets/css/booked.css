@@ -6,6 +6,7 @@
 
 /* Problem cards ("Sound familiar?") */
 .problem-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: var(--space-6); list-style: none; padding: 0; }
+@media (min-width: 720px) { .problem-grid--four { grid-template-columns: repeat(2, 1fr); } }
 .problem-card { background: var(--bg-base); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: var(--space-6); font-size: var(--fs-body); line-height: 1.6; color: var(--text-muted); box-shadow: var(--shadow-1); }
 
 /* Proof ("You're not the only one") */
