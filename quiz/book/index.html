@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Your Free Call · Booked Solid</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/quiz/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/quiz/assets/css/main.css" />
+  <link rel="stylesheet" href="/quiz/assets/css/final.css" />
+  <link rel="stylesheet" href="/quiz/assets/css/booked.css" />
+</head>
+<body class="page-book">
+
+  <header class="quiz-header">
+    <div class="container quiz-header__row">
+      <a class="quiz-header__brand" href="/quiz"><span data-text="business-name">Booked Solid</span></a>
+      <p class="quiz-header__title eyebrow">Free Strategy Call</p>
+    </div>
+  </header>
+
+  <!-- Hidden until quiz.js confirms they qualified in the quiz -->
+  <main hidden>
+    <section class="section book-hero">
+      <div class="container container--narrow">
+        <div class="section-header center">
+          <p class="eyebrow">You're a good fit for a free call</p>
+          <h1 class="display display--l">Let's get you <em class="accent-italic">fully booked</em>.</h1>
+          <p class="lede"><span data-perfect="no">Your biggest leak is <strong data-leak-name>one part of your system</strong>. Pick a time, and I'll show you how I'd fix it.</span><span data-perfect="yes" hidden>Your system is working. Pick a time, and I'll show you how I'd bring more of the right people into it.</span></p>
+        </div>
+        <p class="call-spots"><strong>I only take on 2 new clients a month,</strong> so pick the earliest time that works for you.</p>
+        <div class="calendly-inline-widget booking-calendar" data-booking-calendar></div>
+        <p class="microcopy center">Calendar not showing? <a href="/apply" data-booking-fallback target="_blank" rel="noopener">Open it here</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container container--narrow">
+        <div class="section-header center">
+          <h2 class="display display--m">What we'll do in 30 minutes</h2>
+        </div>
+        <div class="call-host"><img src="/assets/images/mariana-headshot-avatar.jpg" alt="" width="56" height="56" /><p><strong>You'll talk with me, Mariana.</strong> I've been running ads for more than 10 years.</p></div>
+        <ul class="check-list call-list">
+          <li>We'll go through your score and your answers</li>
+          <li>I'll look at your ads and your page, and tell you what I'd fix first</li>
+          <li>If we're a good fit, you'll get a written plan and proposal within 48 hours</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__row">
+      <p class="site-footer__brand"><span data-text="business-name"></span></p>
+      <p class="site-footer__meta">&copy; <span data-text="copyright-year"></span> · <a data-text="business-email"></a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/disclaimers">Disclaimers</a></p>
+    </div>
+  </footer>
+
+  <script src="/quiz/assets/js/config.js"></script>
+  <script src="/quiz/assets/js/init.js"></script>
+  <script src="/quiz/assets/js/quiz.js"></script>
+</body>
+</html>

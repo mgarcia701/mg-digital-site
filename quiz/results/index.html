@@ -42,11 +42,11 @@
         <span data-tier="moderate" hidden>Most of your system works, so closing this gap can make a real difference.</span>
         <span data-tier="sealed" hidden><span data-perfect="no">Most of your system is already working, so this is where you can get even more from it.</span><span data-perfect="yes" hidden>Your next step is putting more of the right people into it.</span></span>
       </p>
-      <div data-grade="hot warm" hidden>
-        <p class="cta-row"><a class="btn btn-primary btn-lg" href="#book" data-booking-link>Book my free call &rarr;</a></p>
+      <div data-grade="hot" hidden>
+        <p class="cta-row"><a class="btn btn-primary btn-lg" href="/quiz/book" data-booking-link>Book my free call &rarr;</a></p>
         <p class="microcopy">A free 30-minute call with me.</p>
       </div>
-      <div data-grade="notfit" hidden>
+      <div data-grade="warm notfit" hidden>
         <p class="cta-row"><a class="btn btn-primary btn-lg" href="#fix">Show me my fix &rarr;</a></p>
       </div>
     </div>
@@ -58,30 +58,30 @@
       <article class="priority-leak priority-leak--primary fix-card">
         <p class="priority-leak__rank">Do this first</p>
         <h2 class="fix-card__fix" data-leak-fix></h2>
-        <p class="muted" data-grade="hot warm" hidden><span data-perfect="no">This gets you started on one leak. On our call, I'll show you how all five parts work together to keep your calendar full.</span><span data-perfect="yes" hidden>On our call, I'll show you how I'd bring in more of the right people without losing what works.</span></p>
-        <p class="muted" data-grade="notfit" hidden>This is the one thing to do this week.</p>
+        <p class="muted" data-grade="hot" hidden><span data-perfect="no">This gets you started on one leak. On our call, I'll show you how all five parts work together to keep your calendar full.</span><span data-perfect="yes" hidden>On our call, I'll show you how I'd bring in more of the right people without losing what works.</span></p>
+        <p class="muted" data-grade="warm notfit" hidden>This is the one thing to do this week.</p>
       </article>
     </div>
   </section>
 
-  <!-- 3. BOOK THE CALL (everyone who qualifies) -->
-  <section class="section section--alt" id="book" data-grade="hot warm" hidden>
-    <div class="container container--narrow">
-      <div class="section-header center">
-        <p class="eyebrow">Your next step</p>
-        <h2 class="display display--l">Let's get you <em class="accent-italic">fully booked</em>.</h2>
-        <p class="lede lede--muted" data-grade="hot" hidden>You know what to work on. Pick a time, and I'll show you how I'd fix it with you.</p>
-        <p class="lede lede--muted" data-grade="warm" hidden>You don't have to be ready to start. Pick a time, and you'll know what to do when you are.</p>
-      </div>
-      <p class="call-spots"><strong>I only take on 2 new clients a month,</strong> so pick the earliest time that works for you.</p>
-      <div class="calendly-inline-widget booking-calendar" data-booking-calendar></div>
-      <p class="microcopy center">Calendar not showing? <a href="/apply" data-booking-fallback target="_blank" rel="noopener">Open it here</a>.</p>
-      <div class="call-host"><img src="/assets/images/mariana-headshot-avatar.jpg" alt="" width="56" height="56" /><p><strong>You'll talk with me, Mariana.</strong> I've been running ads for more than 10 years.</p></div>
-      <ul class="check-list call-list">
-        <li>We'll go through your score and your answers</li>
-        <li>I'll look at your ads and your page, and tell you what I'd fix first</li>
-        <li>If we're a good fit, you'll get a written plan and proposal within 48 hours</li>
-      </ul>
+  <!-- 3a. QUALIFIED: go to the book-a-call page -->
+  <section class="section section--alt next-step" data-grade="hot" hidden>
+    <div class="container container--narrow center">
+      <p class="eyebrow">Your next step</p>
+      <h2 class="display display--l">Let's get you <em class="accent-italic">fully booked</em>.</h2>
+      <p class="lede lede--muted">From your answers, it looks like I can help. Book a free call, and I'll show you <span data-perfect="no">how I'd fix this with you</span><span data-perfect="yes" hidden>how I'd bring more of the right people in</span>.</p>
+      <p class="cta-row"><a class="btn btn-primary btn-lg" href="/quiz/book" data-booking-link>Book my free call &rarr;</a></p>
+      <p class="microcopy">I only take on 2 new clients a month.</p>
+    </div>
+  </section>
+
+  <!-- 3b. MAYBE LATER: see how it works, no call -->
+  <section class="section section--alt next-step" data-grade="warm" hidden>
+    <div class="container container--narrow center">
+      <p class="eyebrow">Your next step</p>
+      <h2 class="display display--l">See what a <em class="accent-italic">fully booked</em> system looks like.</h2>
+      <p class="lede lede--muted">Start with your fix. When you're ready for the rest, here's how I build all five parts for you.</p>
+      <p class="cta-row"><a class="btn btn-primary btn-lg" href="/booked-solid">See how it works &rarr;</a></p>
     </div>
   </section>
 
@@ -139,7 +139,7 @@
           <div class="cat-variant" data-variant="solid"><p>You know your numbers from lead to booked to paid. That's rare.</p></div>
         </div>
       </div>
-      <p class="cta-row center" data-grade="hot warm" hidden style="margin-top:var(--space-7);"><a class="btn btn-primary btn-lg" href="#book" data-booking-link>Book my free call &rarr;</a></p>
+      <p class="cta-row center" data-grade="hot" hidden style="margin-top:var(--space-7);"><a class="btn btn-primary btn-lg" href="/quiz/book" data-booking-link>Book my free call &rarr;</a></p>
     </div>
   </section>
 
@@ -151,12 +151,12 @@
       <div class="note" data-why="role-manager" hidden><strong>Manage the business but don't own it?</strong> Forward this page to the owner. Your score is in the link, so they'll see exactly what you saw.</div>
       <div class="note" data-why="books-none" hidden>This assessment is built for businesses where customers reach out or book first, so some of your results may not fit perfectly.</div>
       <div class="note" data-why="capacity" hidden>Being booked out is a good problem. Save this page, and come back to your fix when you're ready to grow again.</div>
-      <p class="muted" style="margin-top:var(--space-6);">If you ever want it done for you, you can <a href="/booked-solid">see how the Booked Solid System works</a>.</p>
+      <div class="note" data-why="diy" hidden><strong>Doing it yourself?</strong> Get this one fix working before you move on to the next part.</div>
     </div>
   </section>
 
-  <div class="sticky-cta" data-grade="hot warm" aria-hidden="true" hidden>
-    <a class="btn btn-primary" href="#book" tabindex="-1" data-booking-link>Book my free call &rarr;</a>
+  <div class="sticky-cta" data-grade="hot" aria-hidden="true" hidden>
+    <a class="btn btn-primary" href="/quiz/book" tabindex="-1" data-booking-link>Book my free call &rarr;</a>
   </div>
 
   <footer class="site-footer">

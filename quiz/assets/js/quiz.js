@@ -1,10 +1,11 @@
 /* quiz.js: Revenue Leak Quiz logic + results-page wiring.
  *
- * Two roles:
+ * Three roles:
  *   1. Quiz page (/quiz/start): step-by-step flow, scoring, qualification,
  *      dollar estimate, CRM payload, redirect to /quiz/results.
  *   2. Results page (/quiz/results): read URL params and fill in the score,
  *      tier, biggest leak, estimate, category variants and the right CTA.
+ *   3. Book page (/quiz/book): the call calendar, for qualified leads only.
  *
  * Copy source of truth: Ads Agency project doc claude/bschool/08-quiz-lead-magnet-copy-general.md
  * (2026-11-20: generalized to the funnel: Traffic (was Ads) > Landing Page > Speed to Lead > Follow-Up > Numbers.
@@ -107,15 +108,19 @@
   var NOT_SURE_CLOSE = 30;   // percent
   var DEFAULT_VALUE = 1200;
 
-  // Lead grading. Gates: any one fails = not a fit.
+  // Who gets the call. Based on ScoreApp's traffic light: green / amber / red.
+  //   hot    = qualified: results page sends them to /quiz/book
+  //   warm   = could be a fit later: results page sends them to the offer page
+  //   notfit = any gate fails: they get their fix, and no call
   var HOT_TIMELINES = ["now", "soon"];
-  var HOT_AD_STATUS = ["own-ads", "lead-service", "ready"];
+  var HOT_AD_STATUS = ["own-ads", "lead-service", "boosting", "ready"];
   function gradeLead(a) {
     var reasons = [];
     if (a.books === "none") reasons.push("books-none");
     if (a.role !== "owner" && a.role !== "owner-multi") reasons.push("role-" + (a.role || "unknown"));
-    if (a.budget === "under-2k") reasons.push("budget");
+    if (!a.budget || a.budget === "under-3k") reasons.push("budget");   // the offer + minimum ad spend is just under $3,000
     if (a.capacity === "full") reasons.push("capacity");
+    if (a.help === "diy") reasons.push("diy");
     if (reasons.length) return { grade: "notfit", reasons: reasons };
     var hot = HOT_TIMELINES.indexOf(a.timeline) !== -1 && HOT_AD_STATUS.indexOf(a.adsStatus) !== -1;
     return { grade: hot ? "hot" : "warm", reasons: [] };
@@ -130,6 +135,8 @@
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
   function param(key) { return new URLSearchParams(window.location.search).get(key); }
+
+  function leakLabel(cat) { return cat.name.toLowerCase(); }   // "your speed to lead"
 
   function categoryState(score) {        // 3 questions, 3 to 12 points
     if (score <= 6) return "needs-work";
@@ -312,7 +319,8 @@
         adsStatus: fd.get("ads_status") || "",
         budget: fd.get("budget") || "",
         capacity: fd.get("capacity") || "",
-        timeline: fd.get("timeline") || ""
+        timeline: fd.get("timeline") || "",
+        help: fd.get("help") || ""
       };
       var graded = gradeLead(answers);
       var grade = graded.grade;
@@ -369,6 +377,7 @@
         "quiz-budget": answers.budget,
         "quiz-capacity": answers.capacity,
         "quiz-timeline": answers.timeline,
+        "quiz-help-wanted": answers.help,
         "quiz-lead-grade": grade,
         "quiz-notfit-reasons": graded.reasons.join(","),
         "quiz-qualified": qualified ? "yes" : "no",
@@ -410,6 +419,7 @@
           "Role: " + answers.role + " · Ads: " + answers.adsStatus,
           "Monthly budget with ad spend: " + answers.budget,
           "Room for more customers: " + answers.capacity + " · Timing: " + answers.timeline,
+          "Help wanted: " + answers.help,
           payload.businessName ? "Business: " + payload.businessName : ""
         ].filter(Boolean).join("\n")
       });
@@ -464,6 +474,10 @@
     // Lead grade: hot | warm | notfit  (data-grade="hot warm")
     var grade = param("g");
     if (["hot", "warm", "notfit"].indexOf(grade) === -1) grade = "warm";
+    // The answers they just gave win over the link, so editing the link can't unlock the call.
+    var stored = storeGet();
+    var ownResult = !!stored && stored.score === score;
+    if (ownResult && stored.grade) grade = stored.grade;
     $$("[data-grade]").forEach(function (el) {
       el.hidden = el.getAttribute("data-grade").split(" ").indexOf(grade) === -1;
     });
@@ -483,14 +497,13 @@
     var weakest = parseInt(param("w"), 10);
     if (primary.qs.indexOf(weakest) === -1) weakest = primary.qs[0];
     var match = perfect ? PERFECT : FIXES[weakest];
-    var leakName = primary.name.replace(/^Your /, "your ").replace(/ .*/, function (m) { return m.toLowerCase(); });
+    var leakName = leakLabel(primary);
     $$("[data-leak-name]").forEach(function (el) { el.textContent = leakName; });
     $$("[data-leak-why]").forEach(function (el) { el.textContent = match.why; });
     $$("[data-leak-fix]").forEach(function (el) { el.textContent = fillNoun(match.fix, param("b")); });
     $$("[data-perfect]").forEach(function (el) { el.hidden = (el.getAttribute("data-perfect") === "yes") !== perfect; });
 
     // First name (sessionStorage only)
-    var stored = storeGet();
     $$("[data-first-name]").forEach(function (el) {
       if (stored && stored.firstName) el.textContent = stored.firstName;
       else if (el.hasAttribute("data-first-name-fallback")) el.textContent = el.getAttribute("data-first-name-fallback");
@@ -546,38 +559,15 @@
       if (top) list.insertBefore(top, list.firstChild);
     }
 
-    if (grade !== "notfit") initBooking(stored);
+    if (grade === "hot") {
+      // Opened from a saved or shared link: no answers to check, so the application screens them.
+      if (!ownResult) $$("[data-booking-link]").forEach(function (a) { a.href = "/apply"; });
+      initStickyButton();
+    }
   }
 
-  // Calendar on the results page, for everyone who qualifies.
-  function initBooking(stored) {
-    var holder = $("[data-booking-calendar]");
-    var base = window.MG_CONFIG && window.MG_CONFIG.links && window.MG_CONFIG.links.calendly;
-    if (!holder) return;
-    if (!base) {   // no calendar set: the application page has one
-      holder.hidden = true;
-      $$("[data-booking-link]").forEach(function (a) { a.href = "/apply"; });
-      return;
-    }
-    var q = ["hide_gdpr_banner=1", "hide_event_type_details=1", "primary_color=e08b4c"];
-    if (stored && stored.firstName) q.push("name=" + encodeURIComponent(stored.firstName));
-    if (stored && stored.email) q.push("email=" + encodeURIComponent(stored.email));
-    if (stored && stored.callNotes) q.push("a1=" + encodeURIComponent(stored.callNotes));
-    var url = base + (base.indexOf("?") > -1 ? "&" : "?") + q.join("&");
-    holder.setAttribute("data-url", url);
-    $$("[data-booking-fallback]").forEach(function (a) { a.href = url; });
-    var s = document.createElement("script");
-    s.src = "https://assets.calendly.com/assets/external/widget.js";
-    s.async = true;
-    document.body.appendChild(s);
-
-    window.addEventListener("message", function (e) {
-      if (e.origin === "https://calendly.com" && e.data && e.data.event === "calendly.event_scheduled") {
-        track("Schedule", { content_name: "revenue-leak-quiz" });
-      }
-    });
-
-    // Phone button bar: shown when no other booking button or the calendar is on screen
+  // Phone button bar: shown when no other booking button is on screen
+  function initStickyButton() {
     var bar = $(".sticky-cta");
     if (!bar || !("IntersectionObserver" in window)) return;
     var onScreen = [];
@@ -593,13 +583,49 @@
       $("a", bar).tabIndex = on ? 0 : -1;
     });
     $$("[data-booking-link]").forEach(function (a) { if (!bar.contains(a)) io.observe(a); });
-    io.observe($("#book"));
+  }
+
+  // ============================================================
+  // Book-a-call page (/quiz/book): qualified leads only
+  // ============================================================
+  function initBook() {
+    if (!document.body.classList.contains("page-book")) return;
+    var stored = storeGet();
+    if (!stored || !stored.grade) { window.location.replace("/apply"); return; }   // no quiz answers: the application screens them
+    if (stored.grade !== "hot") { window.location.replace("/quiz"); return; }
+
+    var cat = CATEGORIES.filter(function (c) { return c.key === stored.primary; })[0];
+    var perfect = stored.score === 100;
+    $$("[data-leak-name]").forEach(function (el) { if (cat) el.textContent = leakLabel(cat); });
+    $$("[data-perfect]").forEach(function (el) { el.hidden = (el.getAttribute("data-perfect") === "yes") !== !!perfect; });
+    $("main").hidden = false;
+
+    var holder = $("[data-booking-calendar]");
+    var base = window.MG_CONFIG && window.MG_CONFIG.links && window.MG_CONFIG.links.calendly;
+    if (!base) { window.location.replace("/apply"); return; }   // no calendar set: the application page has one
+    var q = ["hide_gdpr_banner=1", "hide_event_type_details=1", "primary_color=e08b4c"];
+    if (stored.firstName) q.push("name=" + encodeURIComponent(stored.firstName));
+    if (stored.email) q.push("email=" + encodeURIComponent(stored.email));
+    if (stored.callNotes) q.push("a1=" + encodeURIComponent(stored.callNotes));
+    var url = base + (base.indexOf("?") > -1 ? "&" : "?") + q.join("&");
+    holder.setAttribute("data-url", url);
+    $$("[data-booking-fallback]").forEach(function (a) { a.href = url; });
+    var s = document.createElement("script");
+    s.src = "https://assets.calendly.com/assets/external/widget.js";
+    s.async = true;
+    document.body.appendChild(s);
+
+    window.addEventListener("message", function (e) {
+      if (e.origin === "https://calendly.com" && e.data && e.data.event === "calendly.event_scheduled") {
+        track("Schedule", { content_name: "revenue-leak-quiz" });
+      }
+    });
   }
 
   // ============================================================
   // Boot
   // ============================================================
-  function boot() { initQuiz(); initResults(); }
+  function boot() { initQuiz(); initResults(); initBook(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();

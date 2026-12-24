@@ -11,13 +11,8 @@ window.MG_CONFIG = {
   },
 
 
-  /* Lead grading gates (see quiz.js). */
-  qualify: {
-    minBudget: "2-4k",   /* anything below "under-2k" passes */
-  },
-
   links: {
-    calendly: "https://calendly.com/marianagarcia0701/30min",  /* 30-min strategy call, shown on the results page. Same link as /assets/js/config.js */
+    calendly: "https://calendly.com/marianagarcia0701/30min",  /* 30-min strategy call, shown on /quiz/book. Same link as /assets/js/config.js */
     offerPage: "/booked-solid",       /* Booked Solid sales page, e.g. https://bookedsolid.co */
     instagram: "",
     facebook: "",
