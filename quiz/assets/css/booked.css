@@ -107,3 +107,16 @@
   .bio-image { max-width: 280px; margin-inline: auto; }
   .page-landing { padding-bottom: 76px; }
 }
+
+/* ---- Hero 1 + one-leak results (Dec 24) ---- */
+/* Dark text on the orange button: the pale text was hard to read (2.6:1) */
+.btn-primary, .btn-primary:hover { color: var(--text-primary); }
+.quiz-hero .eyebrow, .quiz-hero .accent-italic { color: #A8551F; } /* darker terracotta from the approved hero design */
+.quiz-hero .eyebrow { text-wrap: balance; }
+.hero-checks { list-style: none; padding: 0; margin: var(--space-5) auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3) var(--space-6); text-align: left; color: var(--text-primary); }
+.hero-checks li { position: relative; padding-left: 1.75em; font-size: 1.0625rem; line-height: 1.5; }
+.hero-checks li::before { content: "\2713"; position: absolute; left: 0; color: #A8551F; font-weight: var(--fw-semibold); }
+@media (min-width: 960px) { .hero-checks { flex-wrap: nowrap; white-space: nowrap; margin-inline: -80px; } }
+@media (max-width: 719px) { .hero-checks { flex-direction: column; width: max-content; max-width: 100%; } }
+.priority-leak-grid--one { grid-template-columns: minmax(0, 1fr); max-width: 720px; margin-inline: auto; }
+.fix-week[hidden] { display: none; }

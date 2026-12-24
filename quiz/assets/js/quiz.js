@@ -4,7 +4,7 @@
  *   1. Quiz page (/quiz/start): step-by-step flow, scoring, qualification,
  *      dollar estimate, CRM payload, redirect to /quiz/results.
  *   2. Results page (/quiz/results): read URL params and fill in the score,
- *      tier, priority leaks, estimate, category variants and the right CTA.
+ *      tier, biggest leak, estimate, category variants and the right CTA.
  *
  * Copy source of truth: Ads Agency project doc claude/bschool/08-quiz-lead-magnet-copy-general.md
  * (2026-11-20: generalized to the funnel: Traffic (was Ads) > Landing Page > Speed to Lead > Follow-Up > Numbers.
@@ -405,24 +405,21 @@
       el.hidden = why.indexOf(el.getAttribute("data-why")) === -1;
     });
 
-    // Priority leaks + what fixes them
+    // Biggest leak + what fixes it. The page gives one recommendation, so the
+    // runner-up (URL param "s") only goes to the CRM and isn't shown here.
     var byKey = {};
     CATEGORIES.forEach(function (c) { byKey[c.key] = c; });
     var primary = byKey[param("p")] || byKey.booking;
-    var secondary = byKey[param("s")] || byKey.followup;
     $$("[data-priority-leak='primary']").forEach(function (el) { el.textContent = primary.name; });
-    $$("[data-priority-leak='secondary']").forEach(function (el) { el.textContent = secondary.name; });
     $$("[data-priority-fix='primary']").forEach(function (el) { el.textContent = primary.fix; });
-    $$("[data-priority-fix='secondary']").forEach(function (el) { el.textContent = secondary.fix; });
-    // Copy each priority leak's "Fix this week" step into its card (already word-swapped above).
-    [["primary", primary], ["secondary", secondary]].forEach(function (pair) {
-      var src = $(".category-breakdown__item[data-category='" + pair[1].key + "'] .fix-week");
-      if (!src) return;
-      var copy = src.cloneNode(true);
-      var label = copy.querySelector("strong");
-      if (label) label.remove();
-      $$("[data-priority-week='" + pair[0] + "']").forEach(function (el) { el.innerHTML = copy.innerHTML; });
-    });
+    // Copy its "Fix this week" step into the card (already word-swapped above).
+    var weekSrc = $(".category-breakdown__item[data-category='" + primary.key + "'] .fix-week");
+    if (weekSrc) {
+      var week = weekSrc.cloneNode(true);
+      var weekLabel = week.querySelector("strong");
+      if (weekLabel) weekLabel.remove();
+      $$("[data-priority-week='primary']").forEach(function (el) { el.innerHTML = week.innerHTML; });
+    }
 
     // First name (sessionStorage only)
     var stored = storeGet();
@@ -471,25 +468,24 @@
         stateEl.className = "category-breakdown__state category-breakdown__state--" + state;
       }
 
-      if (cat.key === primary.key || cat.key === secondary.key) item.classList.add("is-priority");
+      if (cat.key === primary.key) item.classList.add("is-priority");
+      // The one fix lives in the biggest-leak card. These stay hidden as its source text.
+      var fixWeek = $(".fix-week", item);
+      if (fixWeek) fixWeek.hidden = true;
     });
 
-    // Offer map: highlight the two priority leaks and move them to the top
+    // Offer map: highlight the biggest leak and move it to the top
     var map = $(".offer-map");
     if (map) {
-      [secondary, primary].forEach(function (cat) {
-        var row = $("[data-map='" + cat.key + "']", map);
-        if (row) { row.classList.add("is-priority"); map.insertBefore(row, map.firstChild); }
-      });
+      var row = $("[data-map='" + primary.key + "']", map);
+      if (row) { row.classList.add("is-priority"); map.insertBefore(row, map.firstChild); }
     }
 
-    // Put the two priority categories first in the breakdown
+    // Put the biggest leak first in the breakdown
     var list = $(".category-breakdown");
     if (list) {
-      [secondary, primary].forEach(function (cat) {
-        var item = $("[data-category='" + cat.key + "']", list);
-        if (item) list.insertBefore(item, list.firstChild);
-      });
+      var top = $("[data-category='" + primary.key + "']", list);
+      if (top) list.insertBefore(top, list.firstChild);
     }
   }
 
