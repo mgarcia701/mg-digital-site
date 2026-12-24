@@ -140,6 +140,7 @@
     var total = steps.length;
     var current = 0;
     var started = false;
+    var advancing = false;
 
     var banner    = $("[data-quiz-banner]");
     var stage     = $("[data-quiz-stage]");
@@ -202,7 +203,13 @@
       input.addEventListener("change", function () {
         if (input.name === "books") applyNoun(input.value);
         if (!started) { started = true; track("QuizStart"); }
-        setTimeout(advance, 180);
+      });
+      // Click, not change: after going Back, tapping the answer already picked
+      // fires no change event, and the quiz would sit there.
+      input.addEventListener("click", function () {
+        if (advancing) return;
+        advancing = true;
+        setTimeout(function () { advancing = false; advance(); }, 180);
       });
     });
 
@@ -220,7 +227,13 @@
       var email = (fd.get("email") || "").trim();
       if (!firstName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         var field = !firstName ? $("#firstName") : $("#email");
-        if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); }
+        ["#firstName", "#email"].forEach(function (id) {
+          var f = $(id);
+          var bad = f === field;
+          f.setAttribute("aria-invalid", bad ? "true" : "false");
+          $(id + "-error").hidden = !bad;
+        });
+        if (field) field.focus();
         return;
       }
 
@@ -377,6 +390,8 @@
 
     var tier = param("tier");
     var score = parseInt(param("score"), 10);
+    // No answers in the link: send them to the quiz instead of made-up results.
+    if (!tier && isNaN(score)) { window.location.replace("/quiz"); return; }
     if (!tier && !isNaN(score)) tier = tierFromScore(score);
     if (["critical", "heavy", "moderate", "sealed"].indexOf(tier) === -1) tier = "heavy";
 

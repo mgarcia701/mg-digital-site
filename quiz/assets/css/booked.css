@@ -120,3 +120,6 @@
 @media (max-width: 719px) { .hero-checks { flex-direction: column; width: max-content; max-width: 100%; } }
 .priority-leak-grid--one { grid-template-columns: minmax(0, 1fr); max-width: 720px; margin-inline: auto; }
 .fix-week[hidden] { display: none; }
+.form-error { margin: var(--space-2) 0 0; font-size: var(--fs-small); color: #A32C1C; }
+.form-error[hidden] { display: none; }
+.form-field[aria-invalid="true"] { border-color: #A32C1C; }

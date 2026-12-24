@@ -283,11 +283,13 @@
           <div class="quiz-email-fields">
             <div>
               <label class="form-label" for="firstName">First name</label>
-              <input class="form-field" type="text" id="firstName" name="firstName" autocomplete="given-name" required />
+              <input class="form-field" type="text" id="firstName" name="firstName" autocomplete="given-name" aria-describedby="firstName-error" required />
+              <p class="form-error" id="firstName-error" role="alert" hidden>Add your first name so I can send your copy.</p>
             </div>
             <div>
               <label class="form-label" for="email">Email</label>
-              <input class="form-field" type="email" id="email" name="email" autocomplete="email" required />
+              <input class="form-field" type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error" required />
+              <p class="form-error" id="email-error" role="alert" hidden>That email doesn't look right. Check it and try again.</p>
             </div>
             <div>
               <label class="form-label" for="phone">Mobile <span class="quiz-optional">(optional)</span></label>
