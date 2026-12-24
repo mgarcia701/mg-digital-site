@@ -17,7 +17,7 @@ window.MG_CONFIG = {
   },
 
   links: {
-    calendly: "",          /* GHL calendar link for the 30-min strategy call (shown after /apply) */
+    calendly: "https://calendly.com/marianagarcia0701/30min",  /* 30-min strategy call, shown on the results page. Same link as /assets/js/config.js */
     offerPage: "/booked-solid",       /* Booked Solid sales page, e.g. https://bookedsolid.co */
     instagram: "",
     facebook: "",

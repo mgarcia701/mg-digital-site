@@ -25,17 +25,51 @@
   // ============================================================
   // Each category maps 1:1 to a part of Booked Solid.
   var CATEGORIES = [
-    { key: "ads",        qs: [1, 2, 3],    name: "Your Traffic",      param: "ca",
-      fix: "Ads made from your real work, run in your own ad account and kept updated from the data" },
-    { key: "quality",    qs: [4, 5, 6],    name: "Your Landing Page", param: "cq",
-      fix: "A page built for your top offer that asks budget, timeline and fit before anyone books" },
-    { key: "booking",    qs: [7, 8, 9],    name: "Your Speed to Lead", param: "cb",
-      fix: "Instant replies to forms and DMs with a link to book, 24/7" },
-    { key: "followup",   qs: [10, 11, 12], name: "Your Follow-Up",    param: "cf",
-      fix: "Automatic confirmations, reminders, no-show rebooking and email follow-up for people who didn't book yet" },
-    { key: "visibility", qs: [13, 14, 15], name: "Your Numbers",      param: "cv",
-      fix: "A weekly call to go over every lead by name, plus Slack access" }
+    { key: "ads",        qs: [1, 2, 3],    name: "Your Traffic",      param: "ca" },
+    { key: "quality",    qs: [4, 5, 6],    name: "Your Landing Page", param: "cq" },
+    { key: "booking",    qs: [7, 8, 9],    name: "Your Speed to Lead", param: "cb" },
+    { key: "followup",   qs: [10, 11, 12], name: "Your Follow-Up",    param: "cf" },
+    { key: "visibility", qs: [13, 14, 15], name: "Your Numbers",      param: "cv" }
   ];
+
+  // One fix per scored question. Results show the one for the weakest answer
+  // inside the biggest leak. why = what's going wrong, fix = what to do this week.
+  // {noun} becomes their word for a booking (call, estimate, appointment...).
+  var FIXES = {
+    1:  { why: "You don't fully control where your leads come from yet.",
+          fix: "Run one ad from your own ad account that goes straight to your booking page." },
+    2:  { why: "Your ads aren't giving the right people a fresh reason to stop and look.",
+          fix: "Make one new ad with a real photo or a 20-second phone video of your work." },
+    3:  { why: "Your marketing isn't reliably bringing in the customers you want.",
+          fix: "Think of your 5 best customers. Use the words they used in the first line of your next ad." },
+    4:  { why: "People click, and then there's an extra step before they can book.",
+          fix: "Send your best ad to a page where people can book right there." },
+    5:  { why: "People open your page and can't tell right away how to book.",
+          fix: "Put what you do, one line of proof and a Book button at the top, before any scrolling." },
+    6:  { why: "You find out who's a good fit after you've already spent time on them.",
+          fix: "Add two questions before your calendar: budget and timeline." },
+    7:  { why: "When someone's ready to book after hours, they have to wait for you.",
+          fix: "Turn on online booking and put the link at the top of your page and in your bio." },
+    8:  { why: "People reach out, and how fast they hear back depends on who's free.",
+          fix: "Set up an automatic reply with your booking link that goes out right away." },
+    9:  { why: "People ask about price in your DMs, and the reply depends on someone being there to send it.",
+          fix: "Save one reply with a short answer and your booking link, so it takes seconds to send." },
+    10: { why: "People book, and they don't get enough reminders to make sure they show up.",
+          fix: "Before every {noun}, send one reminder the day before and one a few hours before." },
+    11: { why: "When someone doesn't show up, not enough brings them back to your calendar.",
+          fix: "Send every no-show a same-day \"missed you\" message with a link to rebook, and a second one 2 days later." },
+    12: { why: "People who are interested but don't book right away don't hear enough from you.",
+          fix: "Write 3 short emails that answer the questions people ask before they book, and send them over 2 weeks." },
+    13: { why: "You can't say for sure what one new customer costs you.",
+          fix: "Divide last month's ad spend by the new customers it brought in." },
+    14: { why: "You can't say for sure where your new customers came from.",
+          fix: "Ask every new customer how they found you and write it next to their name." },
+    15: { why: "Your reports don't show you how many people booked and bought.",
+          fix: "Every Friday, write down 4 numbers: spend, leads, booked and sales." }
+  };
+  // Every answer was the best one, so there's no leak to name.
+  var PERFECT = { why: "Every part of your system is working, and that's rare.",
+                  fix: "Every Friday, check 4 numbers: spend, leads, booked and sales. If one drops, you'll catch the leak early." };
 
   // What a new customer books first (opener "books"). Swapped into the copy.
   var NOUNS = {
@@ -54,6 +88,10 @@
     $$("[data-nouns]").forEach(function (el) { el.textContent = n[1]; });
     var art = /^[aeiou]/i.test(n[0]) ? "an" : "a";
     $$("[data-article]").forEach(function (el) { el.textContent = art; });
+  }
+
+  function fillNoun(text, key) {
+    return text.replace("{noun}", (NOUNS[key] || NOUNS.appointment)[0]);
   }
 
   var SCORED_COUNT = 15;
@@ -262,6 +300,10 @@
       });
       var primary = ranked[0];
       var secondary = ranked[1];
+      // Weakest answer inside the biggest leak. A tie goes to the earlier question.
+      var weakest = primary.qs.slice().sort(function (a, b) {
+        return (parseInt(fd.get("q" + a), 10) - parseInt(fd.get("q" + b), 10)) || a - b;
+      })[0];
 
       // -------- Qualification + grade --------
       var answers = {
@@ -295,6 +337,7 @@
       p.set("tier", tier);
       p.set("p", primary.key);
       p.set("s", secondary.key);
+      p.set("w", String(weakest));
       CATEGORIES.forEach(function (cat) { p.set(cat.param, catStates[cat.key]); });
       p.set("g", grade);
       if (graded.reasons.length) p.set("why", graded.reasons.join(","));
@@ -316,6 +359,8 @@
         "quiz-books-first": answers.books,
         "quiz-leak-primary": primary.key,
         "quiz-leak-secondary": secondary.key,
+        "quiz-weakest-question": String(weakest),
+        "quiz-fix": fillNoun((score === 100 ? PERFECT : FIXES[weakest]).fix, answers.books),
         "quiz-role": answers.role,
         "quiz-ads-status": answers.adsStatus,
         "quiz-inquiries": notSure ? "not-sure" : String(inquiries),
@@ -357,7 +402,16 @@
         score: score,
         primary: primary.key,
         secondary: secondary.key,
-        est: monthly
+        est: monthly,
+        // Goes into the calendar booking, so the call starts from their answers.
+        callNotes: [
+          "Quiz score: " + score + " (" + tier + ")",
+          "Biggest leak: " + (score === 100 ? "none" : primary.name.replace(/^Your /, "")),
+          "Role: " + answers.role + " · Ads: " + answers.adsStatus,
+          "Monthly budget with ad spend: " + answers.budget,
+          "Room for more customers: " + answers.capacity + " · Timing: " + answers.timeline,
+          payload.businessName ? "Business: " + payload.businessName : ""
+        ].filter(Boolean).join("\n")
       });
 
       var endpoint = window.MG_CONFIG && window.MG_CONFIG.forms && window.MG_CONFIG.forms.quizSubmit;
@@ -425,16 +479,15 @@
     var byKey = {};
     CATEGORIES.forEach(function (c) { byKey[c.key] = c; });
     var primary = byKey[param("p")] || byKey.booking;
-    $$("[data-priority-leak='primary']").forEach(function (el) { el.textContent = primary.name; });
-    $$("[data-priority-fix='primary']").forEach(function (el) { el.textContent = primary.fix; });
-    // Copy its "Fix this week" step into the card (already word-swapped above).
-    var weekSrc = $(".category-breakdown__item[data-category='" + primary.key + "'] .fix-week");
-    if (weekSrc) {
-      var week = weekSrc.cloneNode(true);
-      var weekLabel = week.querySelector("strong");
-      if (weekLabel) weekLabel.remove();
-      $$("[data-priority-week='primary']").forEach(function (el) { el.innerHTML = week.innerHTML; });
-    }
+    var perfect = score === 100;
+    var weakest = parseInt(param("w"), 10);
+    if (primary.qs.indexOf(weakest) === -1) weakest = primary.qs[0];
+    var match = perfect ? PERFECT : FIXES[weakest];
+    var leakName = primary.name.replace(/^Your /, "your ").replace(/ .*/, function (m) { return m.toLowerCase(); });
+    $$("[data-leak-name]").forEach(function (el) { el.textContent = leakName; });
+    $$("[data-leak-why]").forEach(function (el) { el.textContent = match.why; });
+    $$("[data-leak-fix]").forEach(function (el) { el.textContent = fillNoun(match.fix, param("b")); });
+    $$("[data-perfect]").forEach(function (el) { el.hidden = (el.getAttribute("data-perfect") === "yes") !== perfect; });
 
     // First name (sessionStorage only)
     var stored = storeGet();
@@ -483,18 +536,8 @@
         stateEl.className = "category-breakdown__state category-breakdown__state--" + state;
       }
 
-      if (cat.key === primary.key) item.classList.add("is-priority");
-      // The one fix lives in the biggest-leak card. These stay hidden as its source text.
-      var fixWeek = $(".fix-week", item);
-      if (fixWeek) fixWeek.hidden = true;
+      if (cat.key === primary.key && !perfect) item.classList.add("is-priority");
     });
-
-    // Offer map: highlight the biggest leak and move it to the top
-    var map = $(".offer-map");
-    if (map) {
-      var row = $("[data-map='" + primary.key + "']", map);
-      if (row) { row.classList.add("is-priority"); map.insertBefore(row, map.firstChild); }
-    }
 
     // Put the biggest leak first in the breakdown
     var list = $(".category-breakdown");
@@ -502,6 +545,55 @@
       var top = $("[data-category='" + primary.key + "']", list);
       if (top) list.insertBefore(top, list.firstChild);
     }
+
+    if (grade !== "notfit") initBooking(stored);
+  }
+
+  // Calendar on the results page, for everyone who qualifies.
+  function initBooking(stored) {
+    var holder = $("[data-booking-calendar]");
+    var base = window.MG_CONFIG && window.MG_CONFIG.links && window.MG_CONFIG.links.calendly;
+    if (!holder) return;
+    if (!base) {   // no calendar set: the application page has one
+      holder.hidden = true;
+      $$("[data-booking-link]").forEach(function (a) { a.href = "/apply"; });
+      return;
+    }
+    var q = ["hide_gdpr_banner=1", "hide_event_type_details=1", "primary_color=e08b4c"];
+    if (stored && stored.firstName) q.push("name=" + encodeURIComponent(stored.firstName));
+    if (stored && stored.email) q.push("email=" + encodeURIComponent(stored.email));
+    if (stored && stored.callNotes) q.push("a1=" + encodeURIComponent(stored.callNotes));
+    var url = base + (base.indexOf("?") > -1 ? "&" : "?") + q.join("&");
+    holder.setAttribute("data-url", url);
+    $$("[data-booking-fallback]").forEach(function (a) { a.href = url; });
+    var s = document.createElement("script");
+    s.src = "https://assets.calendly.com/assets/external/widget.js";
+    s.async = true;
+    document.body.appendChild(s);
+
+    window.addEventListener("message", function (e) {
+      if (e.origin === "https://calendly.com" && e.data && e.data.event === "calendly.event_scheduled") {
+        track("Schedule", { content_name: "revenue-leak-quiz" });
+      }
+    });
+
+    // Phone button bar: shown when no other booking button or the calendar is on screen
+    var bar = $(".sticky-cta");
+    if (!bar || !("IntersectionObserver" in window)) return;
+    var onScreen = [];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var i = onScreen.indexOf(en.target);
+        if (en.isIntersecting && i === -1) onScreen.push(en.target);
+        if (!en.isIntersecting && i !== -1) onScreen.splice(i, 1);
+      });
+      var on = onScreen.length === 0;
+      bar.classList.toggle("is-visible", on);
+      bar.setAttribute("aria-hidden", on ? "false" : "true");
+      $("a", bar).tabIndex = on ? 0 : -1;
+    });
+    $$("[data-booking-link]").forEach(function (a) { if (!bar.contains(a)) io.observe(a); });
+    io.observe($("#book"));
   }
 
   // ============================================================
