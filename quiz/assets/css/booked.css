@@ -86,7 +86,7 @@
 .site-footer p a { color: inherit; }
 
 /* ---- Experience pass (Dec 21) ---- */
-.quiz-hero h1, .section-header h2, .section--cta h2 { text-wrap: balance; }
+.quiz-hero h1, .quiz-hero .lede, .section-header h2, .section--cta h2 { text-wrap: balance; }
 @media (max-width: 719px) {
   .problem-card { font-size: 1.125rem; padding: var(--space-5); }
   /* System cards: thumbnail beside text on phones, so five parts fit in about one screen */
