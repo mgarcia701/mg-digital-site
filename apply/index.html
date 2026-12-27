@@ -261,7 +261,7 @@
                             body: JSON.stringify(data), keepalive: true }).catch(function () {});
         } catch (err) {}
       }
-      if (typeof window.fbq === "function") { try { window.fbq("track", fit ? "SubmitApplication" : "Lead"); } catch (e2) {} }
+      if (typeof window.fbq === "function") { try { window.fbq(fit ? "track" : "trackCustom", fit ? "SubmitApplication" : "ApplyNotYet"); } catch (e2) {} }
 
       document.querySelectorAll("[data-name]").forEach(function (el) { el.textContent = data.firstName || "there"; });
       form.hidden = true;
