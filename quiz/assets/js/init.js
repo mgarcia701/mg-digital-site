@@ -113,7 +113,7 @@
   try {
     var qp = new URLSearchParams(window.location.search);
     var utm = {};
-    ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) {
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ad_id"].forEach(function (k) {
       if (qp.get(k)) utm[k] = qp.get(k).slice(0, 100);
     });
     if (Object.keys(utm).length && !sessionStorage.getItem("mg_utm")) {

@@ -69,7 +69,7 @@
           fix: "Every Friday, write down 4 numbers: spend, leads, booked and sales." }
   };
   // Every answer was the best one, so there's no leak to name.
-  var PERFECT = { why: "Every part of your system is working, and that's rare.",
+  var PERFECT = { why: "Every part of your system is working.",
                   fix: "Every Friday, check 4 numbers: spend, leads, booked and sales. If one drops, you'll catch the leak early." };
 
   // What a new customer books first (opener "books"). Swapped into the copy.
@@ -169,6 +169,13 @@
     }
   }
 
+  // Meta only accepts its own event names in "track". Ours go through "trackCustom".
+  function trackCustom(event, data) {
+    if (typeof window.fbq === "function") {
+      try { window.fbq("trackCustom", event, data || {}); } catch (e) { /* ignore */ }
+    }
+  }
+
   // Exposed so /apply can read quiz context.
   window.MG_QUIZ = { storeGet: storeGet, CATEGORIES: CATEGORIES, gradeLead: gradeLead };
 
@@ -186,6 +193,7 @@
     var current = 0;
     var started = false;
     var advancing = false;
+    var sectionsSeen = {};
 
     var banner    = $("[data-quiz-banner]");
     var stage     = $("[data-quiz-stage]");
@@ -229,6 +237,12 @@
       steps.forEach(function (step, i) { step.classList.toggle("is-active", i === index); });
       current = index;
       updateHeader(steps[index]);
+      // Once per part, so we can see where people stop.
+      var section = steps[index].getAttribute("data-category");
+      if (section && !sectionsSeen[section]) {
+        sectionsSeen[section] = true;
+        trackCustom("QuizSection", { section: section });
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
       var firstInput = $("input", steps[index]);
       if (firstInput) firstInput.focus({ preventScroll: true });
@@ -247,7 +261,7 @@
     $$("input[type='radio']", form).forEach(function (input) {
       input.addEventListener("change", function () {
         if (input.name === "books") applyNoun(input.value);
-        if (!started) { started = true; track("QuizStart"); }
+        if (!started) { started = true; trackCustom("QuizStart"); }
       });
       // Click, not change: after going Back, tapping the answer already picked
       // fires no change event, and the quiz would sit there.
@@ -386,7 +400,7 @@
         email: email,
         phone: (fd.get("phone") || "").trim(),
         businessName: (fd.get("businessName") || "").trim(),
-        smsConsent: fd.get("smsConsent") === "yes" ? "yes" : "no",
+        emailConsent: fd.get("emailConsent") === "yes" ? "yes" : "no",
         "quiz-leak-primary-name": primary.name.replace(/^Your /, ""),
         "quiz-leak-secondary-name": secondary.name.replace(/^Your /, ""),
         "quiz-est-monthly-leak-display": money(monthly),
@@ -429,7 +443,10 @@
         try {
           fetch(endpoint, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            // Google Apps Script can't answer the browser check that a JSON
+            // content type triggers, so this is sent as plain text (same as /apply).
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(payload),
             keepalive: true
           }).catch(function () {});
@@ -439,6 +456,7 @@
       }
 
       track("Lead", { content_name: "revenue-leak-quiz", status: grade });
+      if (grade === "hot") trackCustom("QualifiedLead", { content_name: "revenue-leak-quiz" });
 
       window.location.assign("/quiz/results?" + p.toString());
     });

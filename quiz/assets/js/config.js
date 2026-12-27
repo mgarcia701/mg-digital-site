@@ -26,7 +26,7 @@ window.MG_CONFIG = {
   },
 
   forms: {
-    quizSubmit: "",         /* CRM webhook: quiz answers, score, lead_grade, tags */
+    quizSubmit: "",         /* Google Apps Script web app URL, ends in /exec. Empty = answers are NOT saved */
     applicationSubmit: "",  /* CRM webhook: audit applications */
   },
 
